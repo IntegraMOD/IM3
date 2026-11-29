@@ -4352,7 +4352,8 @@ function msg_handler($errno, $msg_text, $errfile, $errline)
 			// We re-init the auth array to get correct results on login/logout
 			$auth->acl($user->data);
 
-			if (empty($user->lang))
+			// add_lang() may have populated $user->lang before setup(), so check for a common.php key
+			if (empty($user->lang) || !isset($user->lang['USER_LANG']))
 			{
 				$user->setup();
 			}
