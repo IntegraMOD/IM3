@@ -849,10 +849,21 @@ class session
 		$db->sql_return_on_error(true);
 
 		$acm_guest = (phpbb_acm_stores_guest_sessions() && phpbb_acm_session_user($this->data['user_id'], !empty($this->data['is_bot'])));
+		$reuse_guest_session = false;
 
 		if ($acm_guest)
 		{
-			if ($this->session_id)
+			$existing_guest_session = ($this->session_id) ? phpbb_guest_session_get($this->session_id) : false;
+			if (is_array($existing_guest_session) && (int) $existing_guest_session['session_user_id'] === (int) $this->data['user_id'])
+			{
+				$reuse_guest_session = true;
+				$this->data['session_id'] = $this->session_id;
+				if (!empty($existing_guest_session['session_start']))
+				{
+					$this->data['session_start'] = (int) $existing_guest_session['session_start'];
+				}
+			}
+			else if ($this->session_id)
 			{
 				phpbb_guest_session_destroy($this->session_id);
 			}
@@ -928,9 +939,16 @@ class session
 			$this->data['session_created'] = true;
 		}
 
-		$this->session_id = $this->data['session_id'] = md5(unique_id());
+		if (!$reuse_guest_session)
+		{
+			$this->session_id = $this->data['session_id'] = md5(unique_id());
+		}
 
 		$sql_ary['session_id'] = (string) $this->session_id;
+		if ($reuse_guest_session && !empty($this->data['session_start']))
+		{
+			$sql_ary['session_start'] = (int) $this->data['session_start'];
+		}
 		$sql_ary['session_page'] = (string) substr($this->page['page'], 0, 199);
 		$sql_ary['session_forum_id'] = $this->page['forum'];
 		$sql_ary['session_album_id'] = $this->page['album'];
@@ -1810,8 +1828,31 @@ class user extends session
 		}
 		else
 		{
+			// Style chosen via the style select block persists for the browser session
+			$session_style = 0;
+			if (!$style && !$config['override_user_style'] && $this->data['user_id'] != ANONYMOUS && !$this->data['is_bot'] && !defined('ADMIN_START'))
+			{
+				$requested_style = (!empty($_GET['style'])) ? request_var('style', 0) : request_var($config['cookie_name'] . '_style', 0, false, true);
+
+				if ($requested_style && $requested_style != $this->data['user_style'])
+				{
+					$sql = 'SELECT style_id
+						FROM ' . STYLES_TABLE . '
+						WHERE style_id = ' . (int) $requested_style . '
+							AND style_active = 1';
+					$result = $db->sql_query($sql, 3600);
+					$session_style = (int) $db->sql_fetchfield('style_id');
+					$db->sql_freeresult($result);
+				}
+
+				if (!empty($_GET['style']))
+				{
+					$this->set_cookie('style', $session_style, 0);
+				}
+			}
+
 			// Set up style
-			$style = ($style) ? $style : ((!$config['override_user_style']) ? $this->data['user_style'] : $config['default_style']);
+			$style = ($style) ? $style : (($session_style) ? $session_style : ((!$config['override_user_style']) ? $this->data['user_style'] : $config['default_style']));
 		}
 
 		$sql = 'SELECT s.style_id, t.template_storedb, t.template_path, t.template_id, t.bbcode_bitfield, t.template_inherits_id, t.template_inherit_path, c.theme_path, c.theme_name, c.theme_storedb, c.theme_id, i.imageset_path, i.imageset_id, i.imageset_name
