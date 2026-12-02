@@ -244,6 +244,8 @@ h3 { font-size: 1.4em; border-bottom: 1px solid var(--border-ad-panel); padding-
 .portal-container { width: 100%; }
 .portal-row { display: flex; gap: 20px; align-items: flex-start; }
 .portal-column { flex: 0 0 220px; min-width: 0; }
+.portal-column-left { flex-basis: var(--block-width-left, 220px); }
+.portal-column-right { flex-basis: var(--block-width-right, 220px); }
 #center { flex: 1 1 auto; min-width: 0; }
 .portal-block { margin-bottom: 12px; padding: 0; border: 1px solid var(--surface-border); border-radius: 6px; background: var(--bg-main); overflow: hidden; }
 .portal-block.has-language-select,

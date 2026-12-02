@@ -232,8 +232,9 @@ function notes() {
 			<!-- ENDIF -->
 			<!-- INCLUDE oa_social_login_widget.html -->
 			<ul id="phpbb-menu" class="phpbb-menu">
-				<!-- IF STARGATE --><li class="nav-button but-home"><a href="{U_PORTAL}">{L_HOME}</a></li><!-- ENDIF -->
-				<li class="nav-button but-home"><a href="{U_INDEX}">{L_FORUM}</a></li>
+				<!-- BEGIN nav_primary -->
+				<li class="nav-button but-home"><a href="{nav_primary.U_LINK}"<!-- IF nav_primary.S_INDEX --> accesskey="h"<!-- ENDIF --><!-- IF nav_primary.S_ACTIVE --> aria-current="page"<!-- ENDIF -->>{nav_primary.LINK_LABEL}</a></li>
+				<!-- END nav_primary -->
 				<li id="quick-links" class="nav-button quick-links dropdown-container responsive-menu<!-- IF not S_USER_LOGGED_IN -->  hidden<!-- ENDIF -->" data-skip-responsive="true">
 					<a href="#" class="dropdown-trigger">
 						<i class="fa-solid fa-bars"></i><span> {L_QUICK_LINKS}</span>

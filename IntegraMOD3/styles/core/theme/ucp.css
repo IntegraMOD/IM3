@@ -290,6 +290,37 @@ form#confirm .button2 {
     box-sizing: border-box;
 }
 
+#password_strength,
+#usernamecheck,
+#passwordcheck,
+#emailcheck {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-secondary);
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.ajax-check-result {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.ajax-check-result.is-valid {
+    color: var(--state-sticky);
+}
+
+.ajax-check-result.is-invalid {
+    color: var(--state-announce);
+}
+
+.ajax-check-result .css-icon {
+    width: 1em;
+    height: 1em;
+}
+
 .ucp-form-inline {
     display: flex;
     flex-wrap: wrap;

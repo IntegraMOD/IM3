@@ -565,9 +565,14 @@ dl.codebox {
   vertical-align:top;
 }
 
-#left, #right  {
-  width: 23%;
-  max-width: 300px;
+#left  {
+  width: var(--block-width-left, 23%);
+  max-width: var(--block-width-left, 300px);
+}
+
+#right  {
+  width: var(--block-width-right, 23%);
+  max-width: var(--block-width-right, 300px);
 }
 
 @media (max-width: 768px) { /*breakpoint*/
@@ -713,4 +718,27 @@ table.table1 .flag { text-align: center; width: 30px; }
 .phpbb .codebox {max-width: inherit}
 
 .l_block_vert_gap { padding-right:15px; }
+
+/* Keep side block form controls inside narrow columns */
+#left, #right {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#left :is(input:not([type="checkbox"]):not([type="radio"]):not([type="image"]), select, textarea, fieldset),
+#right :is(input:not([type="checkbox"]):not([type="radio"]):not([type="image"]), select, textarea, fieldset) {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#left select,
+#right select {
+  width: 100%;
+}
+
+#left :is(img, table),
+#right :is(img, table) {
+  max-width: 100%;
+}
 .r_block_vert_gap { padding-left:15px; }
