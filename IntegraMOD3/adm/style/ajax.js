@@ -328,18 +328,6 @@ $('[data-ajax]').each(function() {
 $(function() {
 	phpbb.resizeTextArea($('textarea:not(.no-auto-resize)'), {minHeight: 75});
 
-	var $setPermissionsForm = $('form#set-permissions');
-	if ($setPermissionsForm.length) {
-		$setPermissionsForm.on('submit', function (e) {
-			submitPermissions();
-			e.preventDefault();
-		});
-		$setPermissionsForm.find('input[type=submit]').click(function() {
-			$('input[type=submit]', $(this).parents($('form#set-permissions'))).removeAttr('data-clicked');
-			$(this).attr('data-clicked', true);
-		});
-	}
-
 	if ($('#acp_help_phpbb')) {
 		phpbb.prepareSendStats();
 	}
