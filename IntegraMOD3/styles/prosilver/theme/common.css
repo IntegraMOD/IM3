@@ -217,6 +217,12 @@ a#logo:hover {
 	border-radius: 7px;
 }
 
+.panel > .inner::after {
+	content: "";
+	display: block;
+	clear: both;
+}
+
 .catpanel {
 	margin-bottom: 4px;
 	padding: 4px 4px 2px 4px;

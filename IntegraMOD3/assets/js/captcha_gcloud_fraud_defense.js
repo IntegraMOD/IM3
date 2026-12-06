@@ -17,20 +17,42 @@
         return parent;
     }
 
-    function executeToken(siteKey, action, tokenInput, form) {
+    function submitterName(submitter) {
+        if (!submitter || !submitter.name || submitter.tagName === 'BUTTON') {
+            return false;
+        }
+
+        return submitter.type === 'submit' || submitter.type === 'image';
+    }
+
+    function ensureSubmitValue(form, submitter) {
+        if (!submitterName(submitter) || form.querySelector('input[type="hidden"][name="' + submitter.name + '"]')) {
+            return;
+        }
+
+        var submitted = document.createElement('input');
+        submitted.type = 'hidden';
+        submitted.name = submitter.name;
+        submitted.value = submitter.value || '1';
+        form.appendChild(submitted);
+    }
+
+    function executeToken(siteKey, action, tokenInput, form, submitter) {
         var run = function () {
+            ensureSubmitValue(form, submitter);
             grecaptcha.enterprise.execute(siteKey, { action: action }).then(function (token) {
                 tokenInput.value = token;
                 form.setAttribute('data-gcloud-fd-ok', '1');
                 if (typeof form.requestSubmit === 'function') {
-                    form.requestSubmit();
+                    form.requestSubmit(submitter || undefined);
                 } else {
                     HTMLFormElement.prototype.submit.call(form);
                 }
             }).catch(function () {
                 tokenInput.value = '';
+                form.setAttribute('data-gcloud-fd-ok', '1');
                 if (typeof form.requestSubmit === 'function') {
-                    form.requestSubmit();
+                    form.requestSubmit(submitter || undefined);
                 } else {
                     HTMLFormElement.prototype.submit.call(form);
                 }
@@ -74,7 +96,7 @@
             }
 
             event.preventDefault();
-            executeToken(siteKey, action, tokenInput, form);
+            executeToken(siteKey, action, tokenInput, form, event.submitter || null);
         });
     }
 

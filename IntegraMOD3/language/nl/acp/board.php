@@ -768,6 +768,33 @@ $lang = array_merge($lang, array(
     'SHOW_RULES_EXPLAIN'        => 'Toon link naar het Reglement in de navigatie',
 ));
 
+$lang = array_merge($lang, array(
+    'MOD_LINKS'			=> 'Mods en navigatielinks',
+    'ACTIVITY_ENABLED'	=> 'Sociaal netwerk ingeschakeld',
+    'BLOG_ENABLED'		=> 'Blog ingeschakeld',
+    'KB_ENABLED'		=> 'Kennisbank ingeschakeld',
+    'CAL_ENABLED'		=> 'Kalender ingeschakeld',
+    'GALL_ENABLED'		=> 'Galerij ingeschakeld',
+    'CHT_ENABLED'		=> 'Chat ingeschakeld',
+    'DLS_ENABLED'		=> 'Downloads ingeschakeld',
+    'NOTES_ENABLED'		=> 'Notities ingeschakeld',
+    'MEETING_ENABLED'	=> 'Vergaderingen ingeschakeld',
+    'CONTACT_ENABLED'	=> 'Contact ingeschakeld',
+    'SHOW_ACTIVITY'		=> 'Toon Sociaal netwerk-link in de navigatie',
+    'SHOW_BLOG'			=> 'Toon Blog-link in de navigatie',
+    'SHOW_KB'			=> 'Toon Kennisbank-link in de navigatie',
+    'SHOW_CAL'			=> 'Toon Kalender-link in de navigatie',
+    'SHOW_GALL'			=> 'Toon Galerij-link in de navigatie',
+    'SHOW_CHT'			=> 'Toon Chat-link in de navigatie',
+    'SHOW_DLS'			=> 'Toon Downloads-link in de navigatie',
+    'SHOW_FAQ'			=> 'Toon FAQ-link in de navigatie',
+    'SHOW_MEM'			=> 'Toon Ledenlijst-link in de navigatie',
+    'SHOW_NOTES'		=> 'Toon Notities-link in de navigatie',
+    'SHOW_MEETING'		=> 'Toon Vergaderingen-link in de navigatie',
+    'SHOW_CONTACT'		=> 'Toon Contact-link in de navigatie',
+    'SHOW_RULES'		=> 'Toon Reglement-link in de navigatie',
+));
+
 
 // Notes settings by OXPUS
 $lang = array_merge($lang, array(

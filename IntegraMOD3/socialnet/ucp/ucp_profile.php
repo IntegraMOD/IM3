@@ -45,6 +45,7 @@ class ucp_profile
                     'interested_in'		 => request_var('interested_in', $row['interested_in']),
                     'privacy_level'		 => request_var('privacy_level', isset($row['sn_privacy_level']) ? (int) $row['sn_privacy_level'] : (isset($config['sn_default_privacy_level']) ? (int) $config['sn_default_privacy_level'] : 1)),
                     'allow_friend_requests' => request_var('allow_friend_requests', isset($row['sn_allow_friend_requests']) ? (int) $row['sn_allow_friend_requests'] : 1),
+                    'allow_followers'	 => request_var('allow_followers', isset($row['sn_allow_followers']) ? (int) $row['sn_allow_followers'] : 1),
                     'languages'			 => utf8_normalize_nfc(request_var('languages', $row['languages'], true)),
                     'about_me'			 => utf8_normalize_nfc(request_var('about_me', $row['about_me'], true)),
                     'employer'			 => utf8_normalize_nfc(request_var('employer', $row['employer'], true)),
@@ -74,12 +75,17 @@ class ucp_profile
                 // effective policy, so that is what the static radios must show.
                 $sn_display_privacy_level = $sn_allow_privacy_change ? (int) $data['privacy_level'] : $sn_default_privacy_level;
 
+                include_once($phpbb_root_path . 'includes/functions_sn_follow.' . $phpEx);
+                $sn_follow_available = sn_follow_available();
+
                 $template->assign_vars(array(
                     'HOMETOWN'			 => $data['hometown'],
                     'SEX'				 => $data['sex'],
                     'INTERESTED_IN'		 => $data['interested_in'],
                     'SN_PRIVACY_LEVEL'	 => $sn_display_privacy_level,
                     'SN_ALLOW_FRIEND_REQUESTS' => $data['allow_friend_requests'],
+                    'SN_ALLOW_FOLLOWERS'	 => $data['allow_followers'],
+                    'S_SN_FOLLOW_AVAILABLE' => $sn_follow_available,
                     'S_SN_ALLOW_PRIVACY_CHANGE' => $sn_allow_privacy_change,
                     'LANGUAGES'			 => $data['languages'],
                     'ABOUT_ME'			 => $data['about_me'],
@@ -145,6 +151,7 @@ class ucp_profile
                         'skype'				 => array('string', true, 6, 32),
                         'privacy_level'		 => array('num', false, 0, 2),
                         'allow_friend_requests' => array('num', false, 0, 1),
+                        'allow_followers'	 => array('num', false, 0, 1),
                     );
 
                     $error = validate_data($data, $validate_array);
@@ -177,6 +184,10 @@ class ucp_profile
                         'sn_privacy_level' => (int) $data['privacy_level'],
                         'sn_allow_friend_requests' => (int) $data['allow_friend_requests'],
                     ));
+
+                    if ($sn_follow_available) {
+                        $sql_ary['sn_allow_followers'] = ((int) $data['allow_followers']) ? 1 : 0;
+                    }
 
                     if (!sizeof($error)) {
                         $socialnet->modules_obj['profile']->last_profile_change();

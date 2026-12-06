@@ -1637,9 +1637,12 @@ CREATE TABLE phpbb_likes (
 	user_id INTEGER UNSIGNED NOT NULL DEFAULT '0',
 	like_date int(11) NOT NULL DEFAULT '0',
 	like_state INTEGER UNSIGNED NOT NULL DEFAULT '0',
-	like_read INTEGER UNSIGNED NOT NULL DEFAULT '0'
+	like_read INTEGER UNSIGNED NOT NULL DEFAULT '0',
+	reaction_type tinyint(1) NOT NULL DEFAULT '1'
 );
 
+CREATE INDEX phpbb_likes_post_user ON phpbb_likes (post_id, user_id);
+CREATE INDEX phpbb_likes_post_reaction ON phpbb_likes (post_id, reaction_type);
 
 # Table: 'phpbb_log'
 CREATE TABLE phpbb_log (
@@ -2541,6 +2544,16 @@ CREATE INDEX phpbb_sn_fms_users_group_b ON phpbb_sn_fms_users_group (fms_gid);
 CREATE INDEX phpbb_sn_fms_users_group_c ON phpbb_sn_fms_users_group (fms_gid, owner_id);
 CREATE INDEX phpbb_sn_fms_users_group_d ON phpbb_sn_fms_users_group (owner_id, user_id);
 
+# Table: 'phpbb_sn_followers'
+CREATE TABLE phpbb_sn_followers (
+	user_id INTEGER UNSIGNED NOT NULL DEFAULT '0',
+	follower_id INTEGER UNSIGNED NOT NULL DEFAULT '0',
+	follow_time INTEGER UNSIGNED NOT NULL DEFAULT '0',
+	PRIMARY KEY (user_id, follower_id)
+);
+
+CREATE INDEX phpbb_sn_followers_follower_id ON phpbb_sn_followers (follower_id);
+
 # Table: 'phpbb_sn_im'
 CREATE TABLE phpbb_sn_im (
 	im_id INTEGER PRIMARY KEY NOT NULL ,
@@ -2693,6 +2706,7 @@ CREATE TABLE phpbb_sn_users (
 	profile_last_change INTEGER UNSIGNED NOT NULL DEFAULT '0',
 	sn_privacy_level INTEGER UNSIGNED NOT NULL DEFAULT '0',
 	sn_allow_friend_requests INTEGER UNSIGNED NOT NULL DEFAULT '1',
+	sn_allow_followers INTEGER UNSIGNED NOT NULL DEFAULT '1',
 	PRIMARY KEY (user_id)
 );
 

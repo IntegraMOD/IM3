@@ -71,6 +71,11 @@ while ($row = $db->sql_fetchrow($result))
 			$my_title = sgp_checksize ($my_title, 14);
 		}
 
+		if (function_exists('im3_seo_register'))
+		{
+			im3_seo_register('t', $row['topic_id'], $row['topic_title']);
+		}
+
 		$template->assign_block_vars('top_topics', array(
 			'TOPIC_TITLE'		=> $my_title,
 			'FULL_T_TITLE'		=> $row['topic_title'],

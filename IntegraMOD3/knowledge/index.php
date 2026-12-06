@@ -30,6 +30,11 @@ $user->session_begin();
 $auth->acl($user->data);
 $user->setup('mods/kb', empty($kb_config['overwrite_style']) ? $user->data['user_style'] : $kb_config['style']);
 
+if (isset($config['kb_enable']) && !$config['kb_enable'])
+{
+	trigger_error('MODULE_NOT_ACCESS');
+}
+
 
 
 //delete

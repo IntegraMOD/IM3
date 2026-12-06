@@ -44,6 +44,26 @@ $auth->acl($user->data);
 $user->setup('mods/ajaxchecks');
 $user->add_lang('ucp');
 
+/**
+* Build a registration check result that works with both legacy imagesets and SVG styles.
+*/
+function ajaxchecks_result($status, $message, $lang_key)
+{
+	global $user;
+
+	$legacy_icon = ($status === 'valid') ? 'icon_ajax_true' : 'icon_ajax_false';
+	$icon = $user->img($legacy_icon, $lang_key);
+	$class = ($status === 'valid') ? 'is-valid' : 'is-invalid';
+	$symbol = ($status === 'valid') ? 'icon-check' : 'icon-close';
+
+	if ($icon === '')
+	{
+		$icon = '<svg class="css-icon" aria-hidden="true" focusable="false"><use href="#' . $symbol . '"></use></svg>';
+	}
+
+	return '<span class="ajax-check-result ' . $class . '">' . $icon . '&nbsp;' . $message . '</span>';
+}
+
 // Check that the $_GET['mode'] variable has been set
 if (!isset($_GET['mode']))
 {
@@ -69,9 +89,9 @@ if ($mode == 'usernamecheck')
 	// Check if it the username is ok (false means it is)
 	if ($usernamecheckresult === false)
 	{
-		$return = 'usernamecheck|' . $user->img('icon_ajax_true', 'AJAX_CHECK_USERNAME_TRUE') . '&nbsp;<span style="color: #008000;">' . $user->lang['AJAX_CHECK_USERNAME_TRUE'] . '</span>';
+		$return = 'usernamecheck|' . ajaxchecks_result('valid', $user->lang['AJAX_CHECK_USERNAME_TRUE'], 'AJAX_CHECK_USERNAME_TRUE');
 	} else {
-		$return = 'usernamecheck|' . $user->img('icon_ajax_false', 'AJAX_CHECK_USERNAME_FALSE') . '&nbsp;<span style="color: #FF0000;">' . $user->lang[$usernamecheckresult . '_USERNAME'] . '</span>';
+		$return = 'usernamecheck|' . ajaxchecks_result('invalid', $user->lang[$usernamecheckresult . '_USERNAME'], 'AJAX_CHECK_USERNAME_FALSE');
 	}
 	
 	// Stop execution and show the result
@@ -98,7 +118,7 @@ elseif ($mode == 'passwordcheck')
 		if ($password1 == $password2)
 		{
 			// Passwords are the same, show a correct message
-			$return = 'passwordcheck|' . $user->img('icon_ajax_true', 'AJAX_CHECK_PASSWORD_TRUE') . '&nbsp;<span style="color: #008000;">' . $user->lang['AJAX_CHECK_PASSWORD_TRUE'] . '</span>';
+			$return = 'passwordcheck|' . ajaxchecks_result('valid', $user->lang['AJAX_CHECK_PASSWORD_TRUE'], 'AJAX_CHECK_PASSWORD_TRUE');
 			
 			// Now, check the "strength" of the password and show an image accordingly
 			function check_password_strength($password)
@@ -130,19 +150,21 @@ elseif ($mode == 'passwordcheck')
 			
 			// Why not actually do the check now that we've got the function done :-)
 			$passwordstrength = check_password_strength($password1);
-			$return = $return . '<br /><br />' . $user->img('icon_ajax_password_strength_' . $passwordstrength, 'AJAX_CHECK_PASSWORD_STRENGTH') . '&nbsp;' . $user->lang['AJAX_CHECK_PASSWORD_STRENGTH_' . $passwordstrength];
+			$strength_icon = $user->img('icon_ajax_password_strength_' . $passwordstrength, 'AJAX_CHECK_PASSWORD_STRENGTH');
+			$strength_label = isset($user->lang['AJAX_CHECK_PASSWORD_STRENGTH_' . $passwordstrength]) ? $user->lang['AJAX_CHECK_PASSWORD_STRENGTH_' . $passwordstrength] : $user->lang['AJAX_CHECK_PASSWORD_STRENGTH'];
+			$return = $return . '<br /><br />' . $strength_icon . (($strength_icon !== '') ? '&nbsp;' : '') . $strength_label;
 
 		}
 		else
 		{
 			// Passwords not the same, show the error
-			$return = 'passwordcheck|' . $user->img('icon_ajax_false', 'AJAX_CHECK_PASSWORD_FALSE') . '&nbsp;<span style="color: #FF0000;">' . $user->lang['AJAX_CHECK_PASSWORD_FALSE'] . '</span>';
+			$return = 'passwordcheck|' . ajaxchecks_result('invalid', $user->lang['AJAX_CHECK_PASSWORD_FALSE'], 'AJAX_CHECK_PASSWORD_FALSE');
 		}
 	}
 	else
 	{
 		// Failed the password validation
-		$return = 'passwordcheck|' . $user->img('icon_ajax_false', 'AJAX_CHECK_PASSWORD_FALSE') . '&nbsp;<span style="color: #FF0000;">' . $user->lang[$passwordcheckresult . '_PASSWORD'] . '</span>';
+		$return = 'passwordcheck|' . ajaxchecks_result('invalid', $user->lang[$passwordcheckresult . '_PASSWORD'], 'AJAX_CHECK_PASSWORD_FALSE');
 	}
 	
 	// Stop execution and show the result
@@ -167,17 +189,17 @@ elseif (($mode == 'emailcheck'))
 		// Now check both are the same
 		if ($email1 == $email2)
 		{
-			$return = 'emailcheck|' . $user->img('icon_ajax_true', 'AJAX_CHECK_EMAIL_TRUE') . '&nbsp;<span style="color: #008000;">' . $user->lang['AJAX_CHECK_EMAIL_TRUE'] . '</span>';
+			$return = 'emailcheck|' . ajaxchecks_result('valid', $user->lang['AJAX_CHECK_EMAIL_TRUE'], 'AJAX_CHECK_EMAIL_TRUE');
 		}
 		else
 		{
-			$return = 'emailcheck|' . $user->img('icon_ajax_false', 'AJAX_CHECK_EMAIL_FALSE') . '&nbsp;<span style="color: #FF0000;">' . $user->lang['AJAX_CHECK_EMAIL_FALSE'] . '</span>';
+			$return = 'emailcheck|' . ajaxchecks_result('invalid', $user->lang['AJAX_CHECK_EMAIL_FALSE'], 'AJAX_CHECK_EMAIL_FALSE');
 		}
 	}
 	else
 	{
 		// Failed the email validation
-		$return = 'emailcheck|' . $user->img('icon_ajax_false', 'AJAX_CHECK_EMAIL_FALSE') . '&nbsp;<span style="color: #FF0000;">' . $user->lang[$emailcheckresult . '_EMAIL'] . '</span>';
+		$return = 'emailcheck|' . ajaxchecks_result('invalid', $user->lang[$emailcheckresult . '_EMAIL'], 'AJAX_CHECK_EMAIL_FALSE');
 	}
 	
 	// Stop execution and show the result

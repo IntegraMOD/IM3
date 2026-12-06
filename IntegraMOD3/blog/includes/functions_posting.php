@@ -395,7 +395,7 @@ function inform_approve_report($mode, $id)
 		$message_parser->parse(true, true, true, true, true, true, true);
 
 		$pm_data = array(
-			'from_user_id'		=> $config['user_blog_message_from'],
+			'from_user_id'		=> (isset($config['user_blog_message_from'])) ? (int) $config['user_blog_message_from'] : (int) $user->data['user_id'],
 			'from_username'		=> $user->lang['ADMINISTRATOR'],
 			'address_list'		=> array('u' => $address_list),
 			'icon_id'			=> 10,
@@ -626,7 +626,8 @@ function handle_subscription($mode, $post_subject, $uid = 0, $bid = 0, $rid = 0)
 		$message = sprintf($user->lang['USER_SUBSCRIPTION_NOTICE'], $user->data['username'], $view_url, $unsubscribe_url);
 	}
 
-	$blog_data->get_user_data($config['user_blog_message_from']);
+	$blog_message_from = (isset($config['user_blog_message_from'])) ? (int) $config['user_blog_message_from'] : (int) $user->data['user_id'];
+	$blog_data->get_user_data($blog_message_from);
 
 	// Send the PM
 	if (isset($send[1]) && sizeof($send[1]))
@@ -655,8 +656,8 @@ function handle_subscription($mode, $post_subject, $uid = 0, $bid = 0, $rid = 0)
 		}
 
 		$pm_data = array(
-			'from_user_id'		=> $config['user_blog_message_from'],
-			'from_username'		=> blog_data::$user[$config['user_blog_message_from']]['username'],
+			'from_user_id'		=> $blog_message_from,
+			'from_username'		=> blog_data::$user[$blog_message_from]['username'],
 			'address_list'		=> array('u' => $address_list),
 			'icon_id'			=> 10,
 			'from_user_ip'		=> '0.0.0.0',
@@ -693,9 +694,9 @@ function handle_subscription($mode, $post_subject, $uid = 0, $bid = 0, $rid = 0)
 			$messenger->to(blog_data::$user[$uid]['user_email'], blog_data::$user[$uid]['username']);
 
 			$messenger->headers('X-AntiAbuse: Board servername - ' . $config['server_name']);
-			$messenger->headers('X-AntiAbuse: User_id - ' . blog_data::$user[$config['user_blog_message_from']]['user_id']);
-			$messenger->headers('X-AntiAbuse: Username - ' . blog_data::$user[$config['user_blog_message_from']]['username']);
-			$messenger->headers('X-AntiAbuse: User IP - ' . blog_data::$user[$config['user_blog_message_from']]['user_ip']);
+			$messenger->headers('X-AntiAbuse: User_id - ' . blog_data::$user[$blog_message_from]['user_id']);
+			$messenger->headers('X-AntiAbuse: Username - ' . blog_data::$user[$blog_message_from]['username']);
+			$messenger->headers('X-AntiAbuse: User IP - ' . blog_data::$user[$blog_message_from]['user_ip']);
 
 			$messenger->assign_vars(array(
 				'BOARD_CONTACT'	=> $config['board_contact'],

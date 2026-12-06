@@ -68,7 +68,7 @@ class acp_push
                     set_config('twilio_from_number', request_var('twilio_from_number', ''));
 
                     // Save global notification toggles
-                    $events = array('friend_req', 'friend_acc', 'pm', 'like', 'activity', 'sub_post', 'sub_topic', 'news', 'announce', 'register', 'new_post', 'mention');
+                    $events = array('friend_req', 'friend_acc', 'pm', 'like', 'activity', 'sub_post', 'sub_topic', 'news', 'announce', 'register', 'new_post', 'mention', 'profile');
                     foreach ($events as $event)
                     {
                         set_config('push_allow_web_' . $event, request_var('push_allow_web_' . $event, 0));
@@ -102,7 +102,7 @@ class acp_push
                     'TWILIO_FROM_NUMBER'		=> isset($config['twilio_from_number']) ? $config['twilio_from_number'] : '',
                 );
 
-                $events = array('friend_req', 'friend_acc', 'pm', 'like', 'activity', 'sub_post', 'sub_topic', 'news', 'announce', 'register', 'new_post', 'mention');
+                $events = array('friend_req', 'friend_acc', 'pm', 'like', 'activity', 'sub_post', 'sub_topic', 'news', 'announce', 'register', 'new_post', 'mention', 'profile');
                 foreach ($events as $event)
                 {
                     $template_vars['PUSH_ALLOW_WEB_' . strtoupper($event)] = isset($config['push_allow_web_' . $event]) ? $config['push_allow_web_' . $event] : 0;

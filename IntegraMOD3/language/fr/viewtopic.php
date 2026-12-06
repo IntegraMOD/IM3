@@ -144,5 +144,14 @@ $lang = array_merge($lang, array(
 	'AL_POST_TEXT'						=> 'message',
 	'AL_LIKE_AT_TEXT'					=> 'Aimé le',					// like date
 	'AL_ERROR_INVALID_REQUEST'			=> 'Requête invalide !',
+		'AL_REACTION_LIKE'					=> 'J’aime',
+		'AL_REACTION_LOVE'					=> 'J’adore',
+		'AL_REACTION_AGREE'					=> 'D’accord',
+		'AL_REACTION_DISAGREE'				=> 'Pas d’accord',
+		'AL_REACTION_ANGRY'					=> 'En colère',
+		'AL_REACTION_SAD'					=> 'Triste',
+		'AL_REACT_TEXT'						=> 'Réagir',
+		'AL_REACTIONS_TEXT'					=> 'Réactions',
+		'AL_REACTED_PUSH'					=> '%1$s a réagi à votre message : %2$s',
 	'AL_ERROR_ACCESS_DENIED'			=> 'Accès refusé !',
 ));

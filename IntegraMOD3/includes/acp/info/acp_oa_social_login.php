@@ -37,7 +37,7 @@ class acp_oa_social_login_info
             'version' => '3.11.0',
             'modes' => array(
                 'index' => array(
-                    'title' => 'ACP_OA_SOCIAL_LOGIN_SETTINGS', 'auth' => 'acl_a_server', 'cat' => array('ACP_CLIENT_COMMUNICATION'))
+                    'title' => 'ACP_OA_SOCIAL_LOGIN_SETTINGS', 'auth' => 'acl_a_server', 'cat' => array('ACP_BOARD_CONFIGURATION'))
             )
         );
     }

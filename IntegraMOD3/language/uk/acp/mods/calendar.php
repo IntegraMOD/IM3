@@ -35,6 +35,8 @@ if (empty($lang) || !is_array($lang))
 //
 // Board Settings
 $lang = array_merge($lang, array(
+	'ENABLE_CALENDAR'						=> 'Увімкнути календар',
+	'ENABLE_CALENDAR_EXPLAIN'				=> 'Вмикає або вимикає календар для всього форуму. Якщо вимкнено, сторінку календаря, посилання навігації, мінікалендар, блок порталу та події тем буде приховано.',
 	'ACP_CALENDAR_SETTINGS'					=> 'Calendar Settings',
 	'ACP_CALENDAR_SETTINGS_EXPLAIN'			=> 'Here you can define general settings for the calendar.<br />Some of these options will be available to users also, on a per user basis. However, you have the option of overriding user\'s settings',
 	'ACP_CALENDAR_USER_SETTINGS'			=> 'Calendar User Settings',

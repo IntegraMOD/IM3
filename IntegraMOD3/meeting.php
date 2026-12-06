@@ -26,6 +26,11 @@ $user->session_begin();
 $auth->acl($user->data);
 $user->setup();
 
+if (isset($config['meeting_enable']) && !$config['meeting_enable'])
+{
+	trigger_error('MODULE_NOT_ACCESS');
+}
+
 if (!$auth->acl_get('u_meeting'))
 {
 	redirect(append_sid("{$phpbb_root_path}index.$phpEx"));

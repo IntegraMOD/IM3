@@ -2584,6 +2584,10 @@ class user extends session
 
 			// Use URL if told so
 			$root_path = (defined('PHPBB_USE_BOARD_URL_PATH') && PHPBB_USE_BOARD_URL_PATH) ? generate_board_url() . '/' : $phpbb_root_path;
+			if ($root_path === $phpbb_root_path && !empty($GLOBALS['im3_seo_route']['type']) && function_exists('im3_seo_web_root'))
+			{
+				$root_path = im3_seo_web_root();
+			}
 
 			$path = 'styles/' . rawurlencode($this->theme['imageset_path']) . '/imageset/' . ($this->img_array[$img]['image_lang'] ? $this->img_array[$img]['image_lang'] .'/' : '') . $this->img_array[$img]['image_filename'];
 

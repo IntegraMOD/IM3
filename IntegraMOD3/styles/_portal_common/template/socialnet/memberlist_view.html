@@ -47,6 +47,13 @@
 				<!-- ENDIF -->
 			<!-- ENDIF -->
 		<!-- ENDIF -->
+				<!-- IF S_SN_FOLLOW_ENABLED -->
+				<dt>{L_SN_FRIENDS}:</dt> <dd><!-- IF U_SN_FRIENDS_LIST --><a href="{U_SN_FRIENDS_LIST}" data-sn-follow-list="{U_SN_FRIENDS_LIST}" data-list-title="{L_SN_FRIENDS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{TOTAL_FRIENDS}</a><!-- ELSE -->{TOTAL_FRIENDS}<!-- ENDIF --></dd>
+				<dt>{L_SN_FOLLOWERS}:</dt> <dd><!-- IF U_SN_FOLLOWERS_LIST --><a href="{U_SN_FOLLOWERS_LIST}" data-sn-follow-list="{U_SN_FOLLOWERS_LIST}" data-list-title="{L_SN_FOLLOWERS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{TOTAL_FOLLOWERS}</a><!-- ELSE -->{TOTAL_FOLLOWERS}<!-- ENDIF --></dd>
+				<!-- IF U_SN_FOLLOW or U_SN_UNFOLLOW -->
+				<dt>&nbsp;</dt> <dd><!-- IF U_SN_FOLLOW --><a href="{U_SN_FOLLOW}"><strong>{L_SN_FOLLOW}</strong></a><!-- ELSE --><a href="{U_SN_UNFOLLOW}"><strong>{L_SN_UNFOLLOW}</strong></a><!-- ENDIF --></dd>
+				<!-- ENDIF -->
+				<!-- ENDIF -->
 	</dl>
 
 	<span class="corners-bottom"><span></span></span></div>

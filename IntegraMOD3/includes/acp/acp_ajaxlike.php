@@ -32,6 +32,11 @@ class acp_ajaxlike
 		$form_key = 'acp_ajaxlike';
 		add_form_key($form_key);
 
+		if (!function_exists('ajaxlike_reactions_ready'))
+		{
+			include($phpbb_root_path . 'includes/functions_ajaxlike.' . $phpEx);
+		}
+
 
       switch($mode)
       {
@@ -94,8 +99,30 @@ class acp_ajaxlike
 						),
 					)
 				);
-			
-            break;
+
+				if (function_exists('ajaxlike_reactions_ready') && ajaxlike_reactions_ready())
+				{
+					$display_vars['vars']['ajaxlike_reactions'] = array(
+						'lang'		=> 'ACP_AJAXLIKE_CONFIG_REACTIONS',
+						'validate'	=> 'int:0',
+						'type'		=> 'custom',
+						'method'	=> 'reaction_select',
+						'explain'	=> true,
+					);
+
+					$reaction_ids = request_var('ajaxlike_reaction_ids', array(0));
+					$reaction_mask = 1;
+					foreach ($reaction_ids as $reaction_id)
+					{
+						$reaction_id = (int) $reaction_id;
+						if ($reaction_id >= AL_REACTION_LIKE && $reaction_id <= AL_REACTION_SAD)
+						{
+							$reaction_mask |= (1 << ($reaction_id - 1));
+						}
+					}
+				}
+
+			break;
       }
 
 		if (isset($display_vars['lang']))
@@ -106,6 +133,11 @@ class acp_ajaxlike
 		$this->new_config = $config;
 		$cfg_array = (isset($_REQUEST['config'])) ? utf8_normalize_nfc(request_var('config', array('' => ''), true)) : $this->new_config;
 		$error = array();
+
+		if (isset($reaction_mask) && $submit)
+		{
+			$cfg_array['ajaxlike_reactions'] = $reaction_mask;
+		}
 
 		// We validate the complete config if whished
 		validate_config_vars($display_vars['vars'], $cfg_array, $error);
@@ -201,6 +233,24 @@ class acp_ajaxlike
 		}
 
    }
+
+	/**
+	* Checkbox list of the available reactions (Like is always on)
+	*/
+	function reaction_select($value, $key = '')
+	{
+		$mask = (int) $value;
+		$html = '';
+
+		foreach (ajaxlike_reaction_types(false) as $reaction_id => $reaction_key)
+		{
+			$checked = ($reaction_id == AL_REACTION_LIKE || ($mask & (1 << ($reaction_id - 1)))) ? ' checked="checked"' : '';
+			$disabled = ($reaction_id == AL_REACTION_LIKE) ? ' disabled="disabled"' : '';
+			$html .= '<label><input type="checkbox" class="radio" name="ajaxlike_reaction_ids[]" value="' . (int) $reaction_id . '"' . $checked . $disabled . ' /> ' . ajaxlike_reaction_name($reaction_id) . '</label> ';
+		}
+
+		return $html;
+	}
 
 }
 ?>

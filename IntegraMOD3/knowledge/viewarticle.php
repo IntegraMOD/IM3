@@ -193,11 +193,39 @@ if($kb_config['activ_similar'])
 			),
 		),	
 
-		'WHERE'		=> "MATCH (a.titel) AGAINST ('" . $db->sql_escape($row['titel']) . "' ) >= 0.5
-			AND a.article_id <> " . (int) $row['article_id'],
-
-		'GROUP_BY'	=> 'a.article_id',
+		'WHERE'		=> '',
 	);
+
+	if (strpos($db->sql_layer, 'mysql') === 0)
+	{
+		// MySQL: relevance search using the titel_fulltext FULLTEXT index
+		$similar_sql = "MATCH (a.titel) AGAINST ('" . $db->sql_escape($row['titel']) . "') >= 0.5";
+		$sql_array['GROUP_BY'] = 'a.article_id';
+	}
+	else
+	{
+		// Other databases: match any significant word of the title
+		$similar_words = array_unique(preg_split('#[^\p{L}\p{N}]+#u', utf8_strtolower($row['titel']), -1, PREG_SPLIT_NO_EMPTY));
+		$similar_like = array();
+
+		foreach ($similar_words as $similar_word)
+		{
+			if (utf8_strlen($similar_word) >= 3)
+			{
+				$similar_like[] = 'LOWER(a.titel) ' . $db->sql_like_expression($db->any_char . $similar_word . $db->any_char);
+			}
+
+			if (sizeof($similar_like) >= 5)
+			{
+				break;
+			}
+		}
+
+		$similar_sql = (sizeof($similar_like)) ? '(' . implode(' OR ', $similar_like) . ')' : '1 = 0';
+	}
+
+	$sql_array['WHERE'] = $similar_sql . '
+		AND a.article_id <> ' . (int) $row['article_id'];
 	$sql = $db->sql_build_query('SELECT', $sql_array);
 	if ($result = $db->sql_query_limit($sql, 5, 0, $kb_config['cache_time']))
 	{

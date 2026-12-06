@@ -1304,6 +1304,7 @@ function get_schema_struct()
 			'user_permissions'			=> array('MTEXT', ''),
 			'user_perm_from'			=> array('UINT', 0),
 			'user_ip'					=> array('VCHAR:40', ''),
+			'user_last_ip'				=> array('VCHAR:40', ''),
 			'user_regdate'				=> array('TIMESTAMP', 0),
 			'username'					=> array('VCHAR_CI', ''),
 			'username_clean'			=> array('VCHAR_CI', ''),

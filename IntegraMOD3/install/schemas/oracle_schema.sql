@@ -2605,6 +2605,8 @@ CREATE TABLE phpbb_kb_article (
 
 CREATE INDEX phpbb_kb_article_activ ON phpbb_kb_article (activ)
 /
+CREATE INDEX phpbb_kb_article_titel_fulltext ON phpbb_kb_article (titel)
+/
 
 CREATE SEQUENCE phpbb_kb_article_seq
 /
@@ -3155,10 +3157,15 @@ CREATE TABLE phpbb_likes (
 	like_date number(11) DEFAULT '0' NOT NULL,
 	like_state number(10) DEFAULT '0' NOT NULL,
 	like_read number(10) DEFAULT '0' NOT NULL,
+	reaction_type number(1) DEFAULT '1' NOT NULL,
 	CONSTRAINT pk_phpbb_likes PRIMARY KEY (like_id)
 )
 /
 
+CREATE INDEX phpbb_likes_post_user ON phpbb_likes (post_id, user_id)
+/
+CREATE INDEX phpbb_likes_post_reaction ON phpbb_likes (post_id, reaction_type)
+/
 
 CREATE SEQUENCE phpbb_likes_seq
 /
@@ -4940,6 +4947,20 @@ CREATE INDEX phpbb_sn_fms_users_group_d ON phpbb_sn_fms_users_group (owner_id, u
 /
 
 /*
+	Table: 'phpbb_sn_followers'
+*/
+CREATE TABLE phpbb_sn_followers (
+	user_id number(8) DEFAULT '0' NOT NULL,
+	follower_id number(8) DEFAULT '0' NOT NULL,
+	follow_time number(11) DEFAULT '0' NOT NULL,
+	CONSTRAINT pk_phpbb_sn_followers PRIMARY KEY (user_id, follower_id)
+)
+/
+
+CREATE INDEX phpbb_sn_followers_follower_id ON phpbb_sn_followers (follower_id)
+/
+
+/*
 	Table: 'phpbb_sn_im'
 */
 CREATE TABLE phpbb_sn_im (
@@ -5240,6 +5261,7 @@ CREATE TABLE phpbb_sn_users (
 	profile_last_change number(11) DEFAULT '0' NOT NULL,
 	sn_privacy_level number(1) DEFAULT '0' NOT NULL,
 	sn_allow_friend_requests number(1) DEFAULT '1' NOT NULL,
+	sn_allow_followers number(1) DEFAULT '1' NOT NULL,
 	CONSTRAINT pk_phpbb_sn_users PRIMARY KEY (user_id)
 )
 /

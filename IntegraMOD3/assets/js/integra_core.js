@@ -564,6 +564,13 @@ const initializePasswordStrength = async () => {
     }
 
     await loadScriptOnce(`${config.dataset.rootPath || ''}password_strength/password_strength_min.js`);
+
+    const passwordField = document.getElementById('new_password');
+    if (!passwordField || !globalThis.jQuery || !globalThis.jQuery.fn || typeof globalThis.jQuery.fn.passwordStrength !== 'function' || document.getElementById('password_strength')) {
+        return;
+    }
+
+    globalThis.jQuery(passwordField).passwordStrength();
 };
 
 const initializeSortablesCaptcha = () => {
@@ -1446,7 +1453,7 @@ window.addEventListener('load', () => {
 
     const resolveDataValue = (element, source, fallback) => {
         if (!source || source === 'self') {
-            return fallback;
+            return element && typeof element.value !== 'undefined' ? element.value : fallback;
         }
 
         if (source.startsWith('#')) {
@@ -1502,6 +1509,15 @@ window.addEventListener('load', () => {
         }
     };
 
+    const ajaxCheckingMarkup = (form, label) => {
+        const legacyIcon = form.getAttribute('data-ajax-checking-img') || '';
+        if (legacyIcon !== '') {
+            return `${legacyIcon}&nbsp;${label}`;
+        }
+
+        return `<span class="ajax-check-result"><svg class="css-icon" aria-hidden="true" focusable="false"><use href="#icon-spinner"></use></svg>&nbsp;${label}</span>`;
+    };
+
     const runAjaxCheck = (actionEl) => {
         const form = actionEl.form;
         if (!form) {
@@ -1531,7 +1547,7 @@ window.addEventListener('load', () => {
             }
             const checkTarget = document.getElementById('usernamecheck');
             if (checkTarget) {
-                checkTarget.innerHTML = `${form.getAttribute('data-ajax-checking-img') || ''}&nbsp;${form.getAttribute('data-ajax-checking-username') || ''}`;
+                checkTarget.innerHTML = ajaxCheckingMarkup(form, form.getAttribute('data-ajax-checking-username') || '');
             }
         } else if (mode === 'passwordcheck') {
             if (!passwordField || !passwordConfirmField || passwordField.value === '' || passwordConfirmField.value === '') {
@@ -1539,7 +1555,7 @@ window.addEventListener('load', () => {
             }
             const checkTarget = document.getElementById('passwordcheck');
             if (checkTarget) {
-                checkTarget.innerHTML = `${form.getAttribute('data-ajax-checking-img') || ''}&nbsp;${form.getAttribute('data-ajax-checking-password') || ''}`;
+                checkTarget.innerHTML = ajaxCheckingMarkup(form, form.getAttribute('data-ajax-checking-password') || '');
             }
         } else if (mode === 'emailcheck') {
             if (!emailField || !emailConfirmField || emailField.value === '' || emailConfirmField.value === '') {
@@ -1547,7 +1563,7 @@ window.addEventListener('load', () => {
             }
             const checkTarget = document.getElementById('emailcheck');
             if (checkTarget) {
-                checkTarget.innerHTML = `${form.getAttribute('data-ajax-checking-img') || ''}&nbsp;${form.getAttribute('data-ajax-checking-email') || ''}`;
+                checkTarget.innerHTML = ajaxCheckingMarkup(form, form.getAttribute('data-ajax-checking-email') || '');
             }
         } else {
             return;

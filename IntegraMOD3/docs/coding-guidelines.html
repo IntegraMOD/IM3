@@ -1,59 +1,48 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" dir="ltr" lang="en" xml:lang="en">
+<!DOCTYPE html>
+<html dir="ltr" lang="en" data-style-color="blue" data-bs-theme="light">
 <head>
-
-<meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<meta http-equiv="content-style-type" content="text/css" />
-<meta http-equiv="content-language" content="en" />
-<meta http-equiv="imagetoolbar" content="no" />
-<meta name="resource-type" content="document" />
-<meta name="distribution" content="global" />
-<meta name="copyright" content="phpBB Group" />
-<meta name="keywords" content="" />
-<meta name="description" content="Olympus coding guidelines document" />
-<title>phpBB3 &bull; Coding Guidelines</title>
-
-<link href="stylesheet.css" rel="stylesheet" type="text/css" media="screen, projection" />
-
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="IntegraMOD coding guidelines document" />
+	<title>Coding Guidelines</title>
+	<link href="../styles/core/theme/colors.css" rel="stylesheet" />
+	<link href="../styles/core/theme/common.css" rel="stylesheet" />
+	<link href="../styles/core/theme/components.css" rel="stylesheet" />
+	<link href="../styles/core/theme/responsive.css" rel="stylesheet" />
+	<link href="guidelines.css" rel="stylesheet" />
 </head>
-
-<body id="phpbb" class="section-docs">
-
+<body id="phpbb" class="section-docs" data-style-color="blue" data-bs-theme="light">
 <div id="wrap">
-	<a id="top" name="top" accesskey="t"></a>
-	<div id="page-header">
-		<div class="headerbar">
-			<div class="inner"><span class="corners-top"><span></span></span>
-
-			<div id="doc-description">
-				<a href="../index.php" id="logo"><img src="site_logo.gif" alt="" /></a>
-				<h1>Coding Guidelines</h1>
-				<p>Olympus coding guidelines document</p>
-				<p style="display: none;"><a href="#start_here">Skip</a></p>
+	<a id="top"></a>
+	<header class="site-header">
+		<div class="site-header-inner">
+			<div id="site-description">
+				<div class="logo-container">
+					<a href="../index.php" id="logo"><img src="logo_3.svg" alt="" /></a>
+				</div>
+				<div class="site-text">
+					<h1>Coding Guidelines</h1>
+					<p>IntegraMOD coding guidelines document</p>
+					<p class="skiplink"><a href="#start_here">Skip</a></p>
+				</div>
 			</div>
-
-			<span class="corners-bottom"><span></span></span></div>
 		</div>
-	</div>
+	</header>
+	<nav class="navbar" aria-label="Document">
+		<div class="navbar-inner">
+			<a href="../index.php">Board index</a>
+		</div>
+	</nav>
+	<main id="page-content">
+	<div class="doc-hero">
+	<a id="start_here"></a>
 
-	<a name="start_here"></a>
+<p>These are the phpBB (Olympus) Coding Guidelines for IntegraMOD, all attempts should be made to follow them as closely as possible.</p>
 
-	<div id="page-body">
-
-<!-- BEGIN DOCUMENT -->
-
-<p>These are the phpBB Coding Guidelines for Olympus, all attempts should be made to follow them as closely as possible.</p>
-
-<h1>Coding Guidelines</h1>
-
-	<div class="paragraph menu">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
-
+<nav class="doc-toc doc-hero-section" aria-label="Contents">
 <ol>
 	<li><a href="#defaults">Defaults</a>
-	<ol style="list-style-type: lower-roman;">
+	<ol type="i">
 		<li><a href="#editorsettings">Editor Settings</a></li>
 		<li><a href="#fileheader">File Header</a></li>
 		<li><a href="#locations">File Locations</a></li>
@@ -61,7 +50,7 @@
 	</ol>
 	</li>
 	<li><a href="#code">Code Layout/Guidelines</a>
-	<ol style="list-style-type: lower-roman;">
+	<ol type="i">
 		<li><a href="#namingvars">Variable/Function Naming</a></li>
 		<li><a href="#codelayout">Code Layout</a></li>
 		<li><a href="#sql">SQL/SQL Layout</a></li>
@@ -69,19 +58,24 @@
 		<li><a href="#general">General Guidelines</a></li>
 	</ol>
 	</li>
-	<li><a href="#styling">Styling</a>
-	<ol style="list-style-type: lower-roman;">
+	<li><a href="#core-styling">Core styling</a>
+	<ol type="i">
+		<li><a href="#core-cfg">Style config</a></li>
+		<li><a href="#core-rules">General styling rules</a></li>
+	</ol></li>
+	<li><a href="#styling">Legacy prosilver styling</a>
+	<ol type="i">
 		<li><a href="#cfgfiles">Style Config Files</a></li>
 		<li><a href="#genstyling">General Styling Rules</a></li>
 	</ol></li>
 	<li><a href="#templating">Templating</a>
-	<ol style="list-style-type: lower-roman;">
+	<ol type="i">
 		<li><a href="#templates">General Templating</a></li>
 		<li><a href="#inheritance">Template Inheritance</a></li>
 	</ol></li>
 	<li><a href="#charsets">Character Sets and Encodings</a></li>
 	<li><a href="#translation">Translation (<abbr title="Internationalisation">i18n</abbr>/<abbr title="Localisation">L10n</abbr>) Guidelines</a>
-	<ol style="list-style-type: lower-roman;">
+	<ol type="i">
 		<li><a href="#standardisation">Standardisation</a></li>
 		<li><a href="#otherconsiderations">Other considerations</a></li>
 		<li><a href="#writingstyle">Writing Style</a></li>
@@ -90,19 +84,10 @@
 	<li><a href="#disclaimer">Copyright and disclaimer</a></li>
 </ol>
 
-		</div>
+		</nav>
 
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
-<a name="defaults"></a><h2>1. Defaults</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
+		<section class="doc-hero-section doc-section">
+		<a name="defaults"></a><h2>1. Defaults</h2>
 
 <a name="editorsettings"></a><h3>1.i. Editor Settings</h3>
 
@@ -269,21 +254,11 @@ PHPBB_QA                   (Set board to QA-Mode, which means the updater also c
 	<li>New template variable {BOARD_URL} for the board url + script path.</li>
 </ul>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="code"></a><h2>2. Code Layout/Guidelines</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>Please note that these guidelines apply to all php, html, javascript and css files.</p>
 
@@ -909,6 +884,8 @@ for ($i = 0, $size = sizeof($post_data); $i &lt; $size; $i++)
 }
 	</pre></div>
 
+	<p><code>sizeof()</code> is an alias of <code>count()</code>, so the saving above is not calling the function on every iteration. On PHP 8.0 and later, either function throws a <code>TypeError</code> if the value is not countable, so <code>$post_data</code> must be an array or other countable value.</p>
+
 	<h4>Use of in_array(): </h4>
 	<p>Try to avoid using in_array() on huge arrays, and try to not place them into loops if the array to check consist of more than 20 entries. in_array() can be very time consuming and uses a lot of cpu processing time. For little checks it is not noticeable, but if checked against a huge array within a loop those checks alone can take several seconds. If you need this functionality, try using isset() on the arrays keys instead, actually shifting the values into keys and vice versa. A call to <code>isset($array[$var])</code> is a lot faster than <code>in_array($var, array_keys($array))</code> for example.</p>
 
@@ -1018,11 +995,11 @@ append_sid(&quot;{$phpbb_root_path}memberlist.$phpEx&quot;, 'mode=group&amp;amp;
 
 	<h4>General function usage: </h4>
 
-	<p>Some of these functions are only chosen over others because of personal preference and have no benefit other than maintaining consistency throughout the code.</p>
+	<p>Except where noted, these choices are personal preference and have no benefit other than maintaining consistency throughout the code.</p>
 
 	<ul>
 		<li>
-			<p>Use <code>sizeof</code> instead of <code>count</code></p>
+			<p><code>sizeof</code> and <code>count</code> are aliases of the same function. Either name is fine, and choosing one does not make the code faster. The saving is to cache the result outside a loop, not to pick one name over the other.</p>
 		</li>
 		<li>
 			<p>Use <code>strpos</code> instead of <code>strstr</code></p>
@@ -1042,21 +1019,50 @@ append_sid(&quot;{$phpbb_root_path}memberlist.$phpEx&quot;, 'mode=group&amp;amp;
 
 	<p>Your page should either call <code>page_footer()</code> in the end to trigger output through the template engine and terminate the script, or alternatively at least call the <code>exit_handler()</code>. That call is necessary because it provides a method for external applications embedding phpBB to be called at the end of the script.</p>
 
-		</div>
+			<p class="back2top"><a href="#top">Back to Top</a></p>
+			</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
+			<section class="doc-hero-section doc-section">
+		<a name="core-styling"></a><h2>3. Core styling</h2>
+	<a name="core-cfg"></a><h3>3.i. Style config</h3>
+	<p>New styles follow <code>styles/core</code>. <code>style.cfg</code> is still a name-value list, but core does not split a style into <code>required_template</code>, <code>required_theme</code>, and <code>required_imageset</code>. The style name must be unique.</p>
+	<div class="codebox"><pre>
+# General Information about this style
+name = core
+copyright = &amp;copy; IntegraTeam, 2026
+version = 3.0.18
+	</pre></div>
+	<p>Theme files live in <code>styles/core/theme/</code>. <code>stylesheet.css</code> only imports the other sheets. Do not put rules in that file.</p>
+	<ul>
+		<li><code>colors.css</code> holds the custom properties.</li>
+		<li><code>common.css</code> holds page structure.</li>
+		<li><code>grid.css</code> and <code>components.css</code> hold layout and components.</li>
+		<li><code>responsive.css</code> holds viewport and container adjustments.</li>
+	</ul>
 
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
+	<a name="core-rules"></a><h3>3.ii. General styling rules</h3>
+	<p>These rules apply to core templates and CSS. Do not copy prosilver markup into core.</p>
+	<p>Pages are HTML5, not XHTML 1.0 Strict. The document shell is semantic: <code>header.site-header</code>, <code>nav.navbar</code>, <code>main#page-content</code>, and <code>footer.site-footer</code>. Do not use <code>headerbar</code>, <code>corners-top</code>, <code>corners-bottom</code>, or the nested <code>inner</code> corner spans.</p>
+	<p>Lay pages out with CSS Grid and Flexbox. Do not use <code>float</code> for structure, and do not use <code>&lt;table&gt;</code> for structure. A table is only for tabular data. Do not set <code>cellpadding</code>, <code>cellspacing</code>, <code>align</code>, or <code>bgcolor</code>.</p>
+	<p>Colors, borders, and surfaces come from custom properties in <code>colors.css</code>, for example <code>var(--bg-main)</code>, <code>var(--text-primary)</code>, <code>var(--surface-border)</code>, <code>var(--nav-bg)</code>, and <code>var(--link-color)</code>. Do not hardcode hex or RGB values in <code>common.css</code>, <code>components.css</code>, or templates. Set <code>data-style-color</code> and <code>data-bs-theme</code> on <code>html</code> or <code>body</code> so the variable set can change. Do not paint rows with <code>row1</code>, <code>row2</code>, or <code>bgcolor</code>. Row separation is <code>var(--row-divider)</code>.</p>
+	<p>Icons are inline SVG sprites: <code>&lt;svg class=&quot;css-icon&quot;&gt;&lt;use href=&quot;#icon-...&quot;&gt;&lt;/use&gt;&lt;/svg&gt;</code>. Do not use Font Awesome or image icons for interface chrome.</p>
+	<p>Do not put JavaScript in a template. Pass state through <code>data-*</code> attributes, as <code>overall_header.html</code> does with <code>data-on-page</code>, <code>data-per-page</code>, and <code>data-base-url</code>. Script files stay in <code>assets/js/</code>.</p>
+	<p>Use container queries and media queries for responsive changes. Do not fork the markup into a separate mobile template.</p>
+	<p>Keep template conditionals indented with the block they control. A loop that is not a table still uses the same shape:</p>
+	<div class="codebox"><pre>
+<span class="comment">&lt;!-- BEGIN forumrow --&gt;</span>
+	&lt;article class=&quot;forum-row&quot;&gt;
+		&lt;h3&gt;&#123;forumrow.FORUM_NAME&#125;&lt;/h3&gt;
+	&lt;/article&gt;
+<span class="comment">&lt;!-- END forumrow --&gt;</span>
+	</pre></div>
+	<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-	<hr />
-
-<a name="styling"></a><h2>3. Styling</h2>
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
-	<a name="cfgfiles"></a><h3>3.i. Style Config Files</h3>
+	<section class="doc-hero-section doc-section">
+<a name="styling"></a><h2>Legacy prosilver styling</h2>
+	<p>The rules below are the original Olympus prosilver rules. They apply only when maintaining an unmodified prosilver-based style. Do not use them for <code>styles/core</code>.</p>
+	<a name="cfgfiles"></a><h3>Style Config Files</h3>
 	<p>Style cfg files are simple name-value lists with the information necessary for installing a style. Similar cfg files exist for templates, themes and imagesets. These follow the same principle and will not be introduced individually. Styles can use installed components by using the required_theme/required_template/required_imageset entries. The important part of the style configuration file is assigning an unique name.</p>
 	<div class="codebox"><pre>
         # General Information about this style
@@ -1120,20 +1126,11 @@ append_sid(&quot;{$phpbb_root_path}memberlist.$phpEx&quot;, 'mode=group&amp;amp;
 
 <p>it gives immediate feedback on exactly what is looping - decide which way to use based on the readability.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="templating"></a><h2>4. Templating</h2>
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 	<a name="templates"></a><h3>4.i. General Templating</h3>
 
 <h4>File naming</h4>
@@ -1553,26 +1550,14 @@ div
         template_bitfield = lNg=
 
         # Are we inheriting?
-        inherit_from = prosilver
+		inherit_from = prosilver
 		</pre></div>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
-
-
+	<section class="doc-hero-section doc-section">
 <a name="charsets"></a><h2>5. Character Sets and Encodings</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 
 
@@ -1580,7 +1565,7 @@ div
 <p>The <a href="http://en.wikipedia.org/wiki/Universal_Character_Set">Universal Character Set (UCS)</a> described in ISO/IEC 10646 consists of a large amount of characters. Each of them has a unique name and a code point which is an integer number. <a href="http://en.wikipedia.org/wiki/Unicode">Unicode</a> - which is an industry standard - complements the Universal Character Set with further information about the characters' properties and alternative character encodings. More information on Unicode can be found on the <a href="http://www.unicode.org/">Unicode Consortium's website</a>. One of the Unicode encodings is the <a href="http://en.wikipedia.org/wiki/UTF-8">8-bit Unicode Transformation Format (UTF-8)</a>. It encodes characters with up to four bytes aiming for maximum compatibility with the <a href="http://en.wikipedia.org/wiki/ASCII">American Standard Code for Information Interchange</a> which is a 7-bit encoding of a relatively small subset of the UCS.</p>
 
 <h4>phpBB's use of Unicode</h4>
-<p>Unfortunately PHP does not faciliate the use of Unicode prior to version 6. Most functions simply treat strings as sequences of bytes assuming that each character takes up exactly one byte. This behaviour still allows for storing UTF-8 encoded text in PHP strings but many operations on strings have unexpected results. To circumvent this problem we have created some alternative functions to PHP's native string operations which use code points instead of bytes. These functions can be found in <code>/includes/utf/utf_tools.php</code>. They are also covered in the <a href="http://area51.phpbb.com/docs/code/">phpBB3 Sourcecode Documentation</a>. A lot of native PHP functions still work with UTF-8 as long as you stick to certain restrictions. For example <code>explode</code> still works as long as the first and the last character of the delimiter string are ASCII characters.</p>
+<p>PHP has no native Unicode string type. That was planned for an unreleased PHP 6 and was never added. PHP 7.4 through 8.5 still treat strings as sequences of bytes and assume that each character takes up exactly one byte. This behaviour still allows for storing UTF-8 encoded text in PHP strings but many operations on strings have unexpected results.
 
 <p>phpBB only uses the ASCII and the UTF-8 character encodings. Still all Strings are UTF-8 encoded because ASCII is a subset of UTF-8. The only exceptions to this rule are code sections which deal with external systems which use other encodings and character sets. Such external data should be converted to UTF-8 using the <code>utf8_recode()</code> function supplied with phpBB. It supports a variety of other character sets and encodings, a full list can be found below.</p>
 
@@ -1642,21 +1627,11 @@ if (utf8_case_fold_nfc($string1) == utf8_case_fold_nfc($string2))
 
 <p>phpBB offers a special method <code>utf8_clean_string</code> which can be used to make sure string identifiers are unique. This method uses Normalization Form Compatibility Composition (NFKC) instead of NFC and replaces similarly looking characters with a particular representative of the equivalence class. This method is currently used for usernames and group names to avoid confusion with similarly looking names.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="translation"></a><h2>6. Translation (<abbr title="Internationalisation">i18n</abbr>/<abbr title="Localisation">L10n</abbr>) Guidelines</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<a name="standardisation"></a><h3>6.i. Standardisation</h3>
 
@@ -1668,17 +1643,17 @@ if (utf8_case_fold_nfc($string1) == utf8_case_fold_nfc($string2))
 
 	<p>With phpBB3, the output encoding for the forum in now UTF-8, a Universal Character Encoding by the Unicode Consortium that is by design a superset to US-ASCII and ISO-8859-1. By using one character set which simultaenously supports all scripts which previously would have required different encodings (eg: ISO-8859-1 to ISO-8859-15 (Latin, Greek, Cyrillic, Thai, Hebrew, Arabic); GB2312 (Simplified Chinese); Big5 (Traditional Chinese), EUC-JP (Japanese), EUC-KR (Korean), VISCII (Vietnamese); et cetera), we remove the need to convert between encodings and improves the accessibility of multilingual forums.</p>
 
-	<p>The impact is that the language files for phpBB must now also be encoded as UTF-8, with a caveat that the files must <strong>not contain</strong> a <acronym title="Byte-Order-Mark">BOM</acronym> for compatibility reasons with non-Unicode aware versions of PHP. For those with forums using the Latin character set (ie: most European languages), this change is transparent since UTF-8 is superset to US-ASCII and ISO-8859-1.</p>
+	<p>The impact is that the language files for phpBB must now also be encoded as UTF-8, and the files must <strong>not contain</strong> a <acronym title="Byte-Order-Mark">BOM</acronym>. PHP does not strip a leading BOM, so those bytes are sent as output before any PHP runs and can break headers. This is still true on PHP 8.5. For those with forums using the Latin character set (ie: most European languages), this change is transparent since UTF-8 is a superset of US-ASCII and ISO-8859-1.</p>
 
 	<h4>Language Tag:</h4>
 
-	<p>The <abbr title="Internet Engineering Task Force">IETF</abbr> recently published <a href="http://tools.ietf.org/html/rfc4646">RFC 4646</a> for tags used to identify languages, which in combination with <a href="http://tools.ietf.org/html/rfc4647">RFC 4647</a> obseletes the older <a href="http://tools.ietf.org/html/rfc3066">RFC 3006</a> and older-still <a href="http://tools.ietf.org/html/rfc1766">RFC 1766</a>. <a href="http://tools.ietf.org/html/rfc4646">RFC 4646</a> uses <a href="http://www.loc.gov/standards/iso639-2/php/English_list.php">ISO 639-1/ISO 639-2</a>, <a href="http://www.iso.ch/iso/en/prods-services/iso3166ma/02iso-3166-code-lists/list-en1.html">ISO 3166-1 alpha-2</a>, <a href="http://www.unicode.org/iso15924/iso15924-codes.html">ISO 15924</a> and <a href="http://unstats.un.org/unsd/methods/m49/m49.htm">UN M.49</a> to define a language tag. Each complete tag is composed of subtags which are not case sensitive and can also be empty.</p>
+	<p>Language tags follow <abbr title="Best Current Practice">BCP</abbr> 47, published as <a href="http://tools.ietf.org/html/rfc5646">RFC 5646</a>, with matching rules in <a href="http://tools.ietf.org/html/rfc4647">RFC 4647</a>. <a href="http://tools.ietf.org/html/rfc5646">RFC 5646</a> (2009) obsoletes <a href="http://tools.ietf.org/html/rfc4646">RFC 4646</a>. <a href="http://tools.ietf.org/html/rfc4646">RFC 4646</a> obsoleted <a href="http://tools.ietf.org/html/rfc3066">RFC 3066</a>, which obsoleted <a href="http://tools.ietf.org/html/rfc1766">RFC 1766</a>. <a href="http://tools.ietf.org/html/rfc5646">RFC 5646</a> uses <a href="http://www.loc.gov/standards/iso639-2/php/English_list.php">ISO 639-1/ISO 639-2</a>, <a href="http://www.iso.ch/iso/en/prods-services/iso3166ma/02iso-3166-code-lists/list-en1.html">ISO 3166-1 alpha-2</a>, <a href="http://www.unicode.org/iso15924/iso15924-codes.html">ISO 15924</a> and <a href="http://unstats.un.org/unsd/methods/m49/m49.htm">UN M.49</a> to define a language tag. Each complete tag is composed of subtags which are not case sensitive and can also be empty.</p>
 
 	<p>Ordering of the subtags in the case that they are all non-empty is: <code>language</code>-<code>script</code>-<code>region</code>-<code>variant</code>-<code>extension</code>-<code>privateuse</code>. Should any subtag be empty, its corresponding hyphen would also be ommited. Thus, the language tag for English will be <code>en</code> <strong>and not</strong> <code>en-----</code>.</p>
 
 	<p>Most language tags consist of a two- or three-letter language subtag (from <a href="http://www.loc.gov/standards/iso639-2/php/English_list.php">ISO 639-1/ISO 639-2</a>). Sometimes, this is followed by a two-letter or three-digit region subtag (from <a href="http://www.iso.ch/iso/en/prods-services/iso3166ma/02iso-3166-code-lists/list-en1.html">ISO 3166-1 alpha-2</a> or <a href="http://unstats.un.org/unsd/methods/m49/m49.htm">UN M.49</a>). Some examples are:</p>
 
-	<table summary="Examples of various possible language tags as described by RFC 4646 and RFC 4647">
+	<table summary="Examples of various possible language tags as described by BCP 47 (RFC 5646) and RFC 4647">
 	<caption>Language tag examples</caption>
 	<thead>
 	<tr>
@@ -1906,7 +1881,7 @@ if (utf8_case_fold_nfc($string1) == utf8_case_fold_nfc($string2))
 
 	<h4>Macro-languages &amp; Topolects:</h4>
 
-	<p><a href="http://tools.ietf.org/html/rfc4646">RFC 4646</a> anticipates features which shall be available in (currently draft) <a href="http://www.sil.org/iso639-3/">ISO 639-3</a> which aims to provide as complete enumeration of languages as possible, including living, extinct, ancient and constructed languages, whether majour, minor or unwritten. A new feature of <a href="http://www.sil.org/iso639-3/">ISO 639-3</a> compared to the previous two revisions is the concept of <a href="http://www.sil.org/iso639-3/macrolanguages.asp">macrolanguages</a> where Arabic and Chinese are two such examples. In such cases, their respective codes of <code>ar</code> and <code>zh</code> is very vague as to which dialect/topolect is used or perhaps some terse classical variant which may be difficult for all but very educated users. For such macrolanguages, it is recommended that the sub-language tag is used as a suffix to the macrolanguage tag, eg:</p>
+	<p><a href="http://tools.ietf.org/html/rfc5646">BCP 47 (RFC 5646)</a> includes features from <a href="http://www.sil.org/iso639-3/">ISO 639-3</a>, which was published in 2007 and is not a draft. ISO 639-3 aims to provide as complete an enumeration of languages as possible,
 
 	<table summary="Examples of macrolanguages used with sub-language subtags">
 	<caption>Macrolanguage subtag + sub-language subtag examples</caption>
@@ -1978,8 +1953,8 @@ if (utf8_case_fold_nfc($string1) == utf8_case_fold_nfc($string2))
 	<tr>
 		<td><code>es-419</code></td>
 		<td>Spanish as used in Latin America &amp; Caribbean</td>
-		<td><code>en-419</code></td>
-		<td><code>en_419</code></td>
+		<td><code>es-419</code></td>
+		<td><code>es_419</code></td>
 	</tr>
 	<tr>
 		<td><code>zh-yue-Hant-HK</code></td>
@@ -2307,41 +2282,30 @@ if (utf8_case_fold_nfc($string1) == utf8_case_fold_nfc($string2))
 
 	<p>The default language pack bundled with phpBB is <strong>British English</strong> using <a href="http://www.cambridge.org/">Cambridge University Press</a> spelling and is assigned the language code <code>en</code>. The style and tone of writing tends towards formal and translations <strong>should</strong> emulate this style, at least for the variant using the most compact language code. Less formal translations or those with colloquialisms <strong>must</strong> be denoted as such via either an <code>extension</code> or <code>privateuse</code> tag within its language code.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="disclaimer"></a><h2>7. Copyright and disclaimer</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>This application is opensource software released under the <a href="http://opensource.org/licenses/gpl-2.0.php">GNU General Public License v2</a>. Please see source code and the docs directory for more details. This package and its contents are Copyright (c) <a href="https://www.phpbb.com/">phpBB Group</a>, All Rights Reserved.</p>
 
-		</div>
-
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 	</div>
-
-<!-- END DOCUMENT -->
-
-	<div id="page-footer">
-		<div class="version">&nbsp;</div>
+</main>
+<footer class="site-footer">
+	<nav class="footer-nav" aria-label="Footer">
+		<ul class="footer-navlist">
+			<li class="footer-arrow"><a href="#top">Back to top</a></li>
+			<li><a href="../index.php">Board index</a></li>
+			<li class="footer-arrow footer-arrow-end"><a href="#top">Back to top</a></li>
+		</ul>
+	</nav>
+	<div class="site-footer-inner">
+		<div class="copyright">IntegraMOD core documentation</div>
 	</div>
-</div></div>
-
-<div>
-	<a id="bottom" name="bottom" accesskey="z"></a>
+</footer>
 </div>
-
 </body>
 </html>

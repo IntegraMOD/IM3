@@ -75,7 +75,7 @@ class ucp_push
                     $sql_ary = array(
                         'user_mobile' => $encrypted_mobile,
                     );
-                    $events = array('friend_req', 'friend_acc', 'pm', 'like', 'activity', 'sub_post', 'sub_topic', 'news', 'announce', 'register', 'new_post', 'mention');
+                    $events = array('friend_req', 'friend_acc', 'pm', 'like', 'activity', 'sub_post', 'sub_topic', 'news', 'announce', 'register', 'new_post', 'mention', 'profile');
                     foreach ($events as $event)
                     {
                         $sql_ary['user_push_web_' . $event] = request_var('user_push_web_' . $event, 0);
@@ -128,7 +128,7 @@ class ucp_push
                     'USER_MOBILE_CC'			=> $decrypted_mobile_cc,
                 );
 
-                $events = array('friend_req', 'friend_acc', 'pm', 'like', 'activity', 'sub_post', 'sub_topic', 'news', 'announce', 'register', 'new_post', 'mention');
+                $events = array('friend_req', 'friend_acc', 'pm', 'like', 'activity', 'sub_post', 'sub_topic', 'news', 'announce', 'register', 'new_post', 'mention', 'profile');
                 $can_receive_staff = ((int) $user->data['user_type'] === USER_FOUNDER) || im3_user_can_receive_staff_push($user->data['user_id']);
                 $can_receive_new_post = $can_receive_staff || im3_user_in_push_groups($user->data['user_id']);
 

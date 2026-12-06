@@ -1,54 +1,45 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" dir="ltr" lang="en" xml:lang="en">
+<!DOCTYPE html>
+<html dir="ltr" lang="en" data-style-color="blue" data-bs-theme="light">
 <head>
-
-<meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<meta http-equiv="content-style-type" content="text/css" />
-<meta http-equiv="content-language" content="en" />
-<meta http-equiv="imagetoolbar" content="no" />
-<meta name="resource-type" content="document" />
-<meta name="distribution" content="global" />
-<meta name="copyright" content="phpBB Group" />
-<meta name="keywords" content="" />
-<meta name="description" content="phpBB 3.0.x Readme" />
-<title>phpBB3 &bull; Readme</title>
-
-<link href="stylesheet.css" rel="stylesheet" type="text/css" media="screen, projection" />
-
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="phpBB 3.0.x Readme" />
+	<title>Readme</title>
+	<link href="../styles/core/theme/colors.css" rel="stylesheet" />
+	<link href="../styles/core/theme/common.css" rel="stylesheet" />
+	<link href="../styles/core/theme/components.css" rel="stylesheet" />
+	<link href="../styles/core/theme/responsive.css" rel="stylesheet" />
+	<link href="guidelines.css" rel="stylesheet" />
 </head>
-
-<body id="phpbb" class="section-docs">
-
+<body id="phpbb" class="section-docs" data-style-color="blue" data-bs-theme="light">
 <div id="wrap">
-	<a id="top" name="top" accesskey="t"></a>
-	<div id="page-header">
-		<div class="headerbar">
-			<div class="inner"><span class="corners-top"><span></span></span>
-
-			<div id="doc-description">
-				<a href="../index.php" id="logo"><img src="site_logo.gif" alt="" /></a>
-				<h1>phpBB 3.0.x Readme</h1>
-				<p style="display: none;"><a href="#start_here">Skip</a></p>
+	<a id="top"></a>
+	<header class="site-header">
+		<div class="site-header-inner">
+			<div id="site-description">
+				<div class="logo-container">
+					<a href="../index.php" id="logo"><img src="logo_3.svg" alt="" /></a>
+				</div>
+				<div class="site-text">
+					<h1>Readme</h1>
+					<p>phpBB 3.0.x readme</p>
+					<p class="skiplink"><a href="#start_here">Skip</a></p>
+				</div>
 			</div>
-
-			<span class="corners-bottom"><span></span></span></div>
 		</div>
-	</div>
-
-	<a name="start_here"></a>
-
-	<div id="page-body">
-
-<!-- BEGIN DOCUMENT -->
+	</header>
+	<nav class="navbar" aria-label="Document">
+		<div class="navbar-inner">
+			<a href="../index.php">Board index</a>
+		</div>
+	</nav>
+	<main id="page-content">
+	<div class="doc-hero">
+	<a id="start_here"></a>
 
 	<p>Thank you for downloading phpBB3. This README will guide you through the basics of installation and operation of phpBB3. Please ensure you read this and the accompanying documentation fully <strong>before</strong> proceeding with the installation.</p>
 
-	<h1>Readme</h1>
-
-	<div class="paragraph menu">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
+	<nav class="doc-toc doc-hero-section" aria-label="Contents">
 
 			<ol>
 				<li><a href="#install">Installing phpBB3</a></li>
@@ -78,19 +69,10 @@
 				<li><a href="#disclaimer">Disclaimer</a></li>
 			</ol>
 
-		</div>
+		</nav>
 
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
-	<a name="install"></a><h2>1. Installing phpBB3</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
+		<section class="doc-hero-section doc-section">
+		<a name="install"></a><h2>1. Installing phpBB3</h2>
 
 	<p>Installation, update and conversion instructions can be found in the <a href="INSTALL.html">INSTALL</a> document in this directory. If you are intending on converting from a phpBB 2.0.x installation we highly recommend that you backup any existing data before proceeding!</p>
 
@@ -112,21 +94,11 @@
 		<li>New installations of phpBB3 - only the latest released version</li>
 	</ul>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 	<a name="run"></a><h2>2. Running phpBB3</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>Once installed, phpBB is easily managed via the Administration and Moderator Control Panels. If you need help or advice with phpBB, please see <a href="#help">Section 3</a> below.</p>
 
@@ -164,21 +136,11 @@
 
 	<p>Also remember that any modifications, particularly those which modify the database in any way, may render upgrading your forum to future versions more difficult. With all this said, many users have and continue to utilise many of the MODs already available with great success.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="help"></a><h2>3. Getting help with phpBB3</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>phpBB3 can sometimes seem a little daunting to new users, particularly with regards to the permission system. The first thing you should do is check the <a href="FAQ.html">FAQ</a>, which covers a few basic getting started questions. If you need additional help there are several places you can find it.</p>
 
@@ -210,21 +172,11 @@
 
 	<p>There are other IRC channels available, please see <a href="https://www.phpbb.com/support/irc/">https://www.phpbb.com/support/irc/</a> for the complete list.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="status"></a><h2>4. Status of this version</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>This is the third stable release of phpBB. The 3.0.x line is essentially feature frozen, with only point releases seeing fixes for bugs and security issues, though feature alterations and minor feature additions may be done if deemed absolutely required. Our next major release will be phpBB 3.1. Please do not post questions asking when 3.1 will be available, no release date has been set.</p>
 
@@ -234,21 +186,11 @@
 
 	<p>Please note that the development forums should <strong>NOT</strong> be used to seek support for or ask questions about phpBB 2.0.x or phpBB 3.0.x, the main community forums are the place for this. Any such posts will be locked and go unanswered.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="bugs"></a><h2>5. Reporting Bugs</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>The phpBB Group uses a bug tracking system to store, list and manage all reported bugs, it can be found at the location listed below. Please <strong>DO NOT</strong> post bug reports to our forums. In addition please <strong>DO NOT</strong> use the bug tracker for support requests. Posting such a request will only see you directed to the support forums (while taking time away from working on real bugs).</p>
 
@@ -285,21 +227,11 @@
 
 	<p><a href="https://www.phpbb.com/security/">https://www.phpbb.com/security/</a></p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="curbugs"></a><h2>6. Overview of current bug list</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>This list is not complete but does represent those bugs which may affect users on a wider scale. Other bugs listed in the tracker have typically been shown to be limited to certain setups or methods of installation, updating and/or conversions.</p>
 
@@ -309,21 +241,11 @@
 		<li>Smilies placed directly after bbcode tags will not get parsed. Smilies always need to be separated by spaces.</li>
 	</ul>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="php"></a><h2>7. PHP compatibility issues</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>phpBB is no longer supported on PHP3 due to several compatibility issues and we recommend that you upgrade to the latest stable release of PHP5 to run phpBB. The minimum version required is PHP 4.3.3. The minimum version that will be required for phpBB 3.1 is PHP 5.3.3.</p>
 
@@ -335,41 +257,30 @@
 
 <p>Currently there are no known issues regarding PHP security.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="disclaimer"></a><h2>8. Copyright and disclaimer</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>This application is opensource software released under the <a href="http://opensource.org/licenses/gpl-2.0.php">GNU General Public License v2</a>. Please see source code and the docs directory for more details. This package and its contents are Copyright &copy; <a href="https://www.phpbb.com/">phpBB Group</a>, All Rights Reserved.</p>
 
-		</div>
-
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 	</div>
-
-<!-- END DOCUMENT -->
-
-	<div id="page-footer">
-		<div class="version">&nbsp;</div>
+</main>
+<footer class="site-footer">
+	<nav class="footer-nav" aria-label="Footer">
+		<ul class="footer-navlist">
+			<li class="footer-arrow"><a href="#top">Back to top</a></li>
+			<li><a href="../index.php">Board index</a></li>
+			<li class="footer-arrow footer-arrow-end"><a href="#top">Back to top</a></li>
+		</ul>
+	</nav>
+	<div class="site-footer-inner">
+		<div class="copyright">IntegraMOD core documentation</div>
 	</div>
-</div></div>
-
-<div>
-	<a id="bottom" name="bottom" accesskey="z"></a>
+</footer>
 </div>
-
 </body>
 </html>

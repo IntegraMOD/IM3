@@ -16,6 +16,7 @@
 		<li><a href="{U_SEARCH_UNANSWERED}">{L_SEARCH_UNANSWERED}</a></li>
 		<li><a href="{U_SEARCH_UNREAD}">{L_SEARCH_UNREAD}</a></li>
 		<li><a href="{U_SEARCH_ACTIVE_TOPICS}">{L_SEARCH_ACTIVE_TOPICS}</a></li>
+		<!-- IF S_SEARCH_UNREAD_BLOGS --><li><a href="{U_SEARCH_UNREAD_BLOGS}">{L_SEARCH_UNREAD_BLOGS_COUNT}</a></li><!-- ENDIF -->
 	    <li><a href="{U_SEARCH_SELF}">{L_SEARCH_SELF}</a></li>
 	  </ul>	
     </li>
@@ -112,7 +113,9 @@
 		<li><a href="{U_RESTORE_PERMISSIONS}"><i class="fa-solid fa-window-restore"></i> {L_RESTORE_PERMISSIONS}</a></li>
 		<!-- ENDIF -->
 		
+		<!-- IF U_ACP -->
 		<li><a href="{U_ACP}"><i class="fa-solid fa-gear"></i> {L_ACP}</a></li>
+		<!-- ENDIF -->
 
         <li><a href="{U_LOGIN_LOGOUT}"><i class="fa-solid fa-power-off"></i> {L_LOGIN_LOGOUT}</a></li>		
       </ul>

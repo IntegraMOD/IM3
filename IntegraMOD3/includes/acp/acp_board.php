@@ -155,19 +155,29 @@ class acp_board
 						'load_cpf_viewtopic'	=> array('lang' => 'LOAD_CPF_VIEWTOPIC',	'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
 
 						'legend3'				=> 'MOD_LINKS',
-						'show_activity'			=> array('lang' => 'SHOW_ACTIVITY',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_blog'				=> array('lang' => 'SHOW_BLOG',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_kb'				=> array('lang' => 'SHOW_KB',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_cal'				=> array('lang' => 'SHOW_CAL',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_gall'				=> array('lang' => 'SHOW_GALL',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_cht'				=> array('lang' => 'SHOW_CHT',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_dls'				=> array('lang' => 'SHOW_DLS',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_faq'				=> array('lang' => 'SHOW_FAQ',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_mem'				=> array('lang' => 'SHOW_MEM',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_notes'			=> array('lang' => 'SHOW_NOTES',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_meeting'			=> array('lang' => 'SHOW_MEETING',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_contact'			=> array('lang' => 'SHOW_CONTACT',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
-						'show_rules'			=> array('lang' => 'SHOW_RULES',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => true),
+						'sn_global_enable'		=> array('lang' => 'ACTIVITY_ENABLED',		'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_activity'			=> array('lang' => 'SHOW_ACTIVITY',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'user_blog_enable'		=> array('lang' => 'BLOG_ENABLED',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_blog'				=> array('lang' => 'SHOW_BLOG',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'kb_enable'				=> array('lang' => 'KB_ENABLED',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_kb'				=> array('lang' => 'SHOW_KB',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'calendar_enable'		=> array('lang' => 'CAL_ENABLED',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_cal'				=> array('lang' => 'SHOW_CAL',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'gallery_enable'		=> array('lang' => 'GALL_ENABLED',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_gall'				=> array('lang' => 'SHOW_GALL',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'mchat_enable'			=> array('lang' => 'CHT_ENABLED',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_cht'				=> array('lang' => 'SHOW_CHT',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'dl_active'				=> array('lang' => 'DLS_ENABLED',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_dls'				=> array('lang' => 'SHOW_DLS',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_faq'				=> array('lang' => 'SHOW_FAQ',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_mem'				=> array('lang' => 'SHOW_MEM',				'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'notes_enable'			=> array('lang' => 'NOTES_ENABLED',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_notes'			=> array('lang' => 'SHOW_NOTES',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'meeting_enable'		=> array('lang' => 'MEETING_ENABLED',		'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_meeting'			=> array('lang' => 'SHOW_MEETING',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'contact_enable'		=> array('lang' => 'CONTACT_ENABLED',		'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_contact'			=> array('lang' => 'SHOW_CONTACT',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
+						'show_rules'			=> array('lang' => 'SHOW_RULES',			'validate' => 'bool',	'type' => 'radio:yes_no', 'explain' => false),
 
 						'legend4'					=> 'ACP_SUBMIT_CHANGES',
 					)
@@ -1174,6 +1184,26 @@ class acp_board
 
 		$this->new_config = $config;
 
+		if ($mode == 'features')
+		{
+			foreach (array('user_blog_enable', 'kb_enable', 'calendar_enable', 'gallery_enable', 'mchat_enable', 'dl_active', 'notes_enable', 'meeting_enable', 'contact_enable') as $enable_key)
+			{
+				if (!isset($this->new_config[$enable_key]))
+				{
+					$this->new_config[$enable_key] = 1;
+				}
+			}
+
+			$this->new_config['sn_global_enable'] = 0;
+			if (defined('SN_CONFIG_TABLE'))
+			{
+				$sql = 'SELECT config_value FROM ' . SN_CONFIG_TABLE . " WHERE config_name = 'sn_global_enable'";
+				$result = $db->sql_query($sql);
+				$this->new_config['sn_global_enable'] = (int) $db->sql_fetchfield('config_value');
+				$db->sql_freeresult($result);
+			}
+		}
+
 		if ($mode == 'settings')
 		{
 			foreach (im3_nav_form_defaults() as $nav_key => $nav_value)
@@ -1255,6 +1285,29 @@ class acp_board
 				$this->new_config['email_function_name'] = trim(str_replace(array('(', ')'), array('', ''), $this->new_config['email_function_name']));
 				$this->new_config['email_function_name'] = (empty($this->new_config['email_function_name']) || !function_exists($this->new_config['email_function_name'])) ? 'mail' : $this->new_config['email_function_name'];
 				$config_value = $this->new_config['email_function_name'];
+			}
+
+			if ($submit && $config_name == 'sn_global_enable')
+			{
+				if (defined('SN_CONFIG_TABLE'))
+				{
+					$config_value = (int) $config_value;
+					$result = $db->sql_query('SELECT config_name FROM ' . SN_CONFIG_TABLE . " WHERE config_name = 'sn_global_enable'");
+					$sn_exists = (bool) $db->sql_fetchrow($result);
+					$db->sql_freeresult($result);
+					if ($sn_exists)
+					{
+						$db->sql_query('UPDATE ' . SN_CONFIG_TABLE . ' SET config_value = ' . $config_value . " WHERE config_name = 'sn_global_enable'");
+					}
+					else
+					{
+						$db->sql_query('INSERT INTO ' . SN_CONFIG_TABLE . ' ' . $db->sql_build_array('INSERT', array('config_name' => 'sn_global_enable', 'config_value' => $config_value)));
+					}
+					$config['sn_global_enable'] = $config_value;
+					$cache->destroy('config');
+					$cache->destroy('_snConfig');
+				}
+				continue;
 			}
 
 			if ($submit)
@@ -2017,6 +2070,19 @@ class acp_board
 			else if (preg_match('/^navlink_([0-9]+)_/', $config_key, $nav_match))
 			{
 				$nav_group = 'link' . $nav_match[1];
+			}
+			else if ($mode == 'features')
+			{
+				$mod_group_starts = array('sn_global_enable', 'user_blog_enable', 'kb_enable', 'calendar_enable', 'gallery_enable', 'mchat_enable', 'dl_active', 'show_faq', 'show_mem', 'notes_enable', 'meeting_enable', 'contact_enable', 'show_rules');
+				if (in_array($config_key, $mod_group_starts, true))
+				{
+					$nav_group = 'mod';
+					$nav_start = ($config_key != 'sn_global_enable');
+				}
+				else if (strpos($config_key, 'show_') === 0)
+				{
+					$nav_group = 'mod';
+				}
 			}
 
 			$template->assign_block_vars('options', array(

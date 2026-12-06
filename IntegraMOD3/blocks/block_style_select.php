@@ -47,7 +47,7 @@ if ($make_permanent && $new_style != $current_style && $change_db_style)
 {
 	$sql = "UPDATE " . USERS_TABLE . "
 		SET user_style = " . (int)$new_style . "
-		WHERE user_id = " . (int) $user->data['user_id'];
+		WHERE user_id = " . (int)$user_id;
 	$db->sql_query($sql);
 }
 

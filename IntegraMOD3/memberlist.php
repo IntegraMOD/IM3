@@ -625,7 +625,7 @@ switch ($mode)
 
 			unset($module);
 		}
-		if (class_exists('phpbb_gallery_integration'))
+		if (!empty($config['gallery_enable']) && class_exists('phpbb_gallery_integration'))
 		{
 			phpbb_gallery_integration::memberlist_viewprofile($member);
 		}
@@ -859,6 +859,20 @@ switch ($mode)
 			'U_REMOVE_FRIEND'	=> ($friend && $friends_enabled) ? append_sid("{$phpbb_root_path}ucp.$phpEx", 'i=zebra&amp;remove=1&amp;usernames[]=' . $user_id) : '',
 			'U_REMOVE_FOE'		=> ($foe && $foes_enabled) ? append_sid("{$phpbb_root_path}ucp.$phpEx", 'i=zebra&amp;remove=1&amp;mode=foes&amp;usernames[]=' . $user_id) : '',
 		));
+
+		if (defined('SOCIALNET_INSTALLED'))
+		{
+			include_once($phpbb_root_path . 'includes/functions_sn_follow.' . $phpEx);
+			if (sn_follow_available())
+			{
+				$sn_follow_counts = sn_follow_counts(array($user_id));
+				$template->assign_vars(array_merge(sn_follow_urls($user_id, sn_follow_state($user_id), "memberlist.$phpEx?mode=viewprofile&u=$user_id"), array(
+					'S_SN_FOLLOW_ENABLED'	=> true,
+					'TOTAL_FRIENDS'			=> $sn_follow_counts[$user_id]['friends'],
+					'TOTAL_FOLLOWERS'		=> $sn_follow_counts[$user_id]['followers'],
+				)));
+			}
+		}
 
 		if (!empty($profile_fields['row']))
 		{

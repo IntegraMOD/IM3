@@ -1164,6 +1164,32 @@ input.disabled {
 	color: #000000;
 }
 
+.im-dropdown .im-dropdown-toggle {
+	background: #5C6C7A;
+	border: 1px solid #333333;
+	border-bottom: 1px solid #FFFFFF;
+	color: #FFFFFF;
+}
+
+.im-select2.im-dropdown .im-dropdown-toggle {
+	background: linear-gradient(0deg, rgba(2,98,161,1) 0%, rgba(3,90,150,1) 91%);
+	border-bottom: 1px solid #0262A1;
+}
+
+.im-dropdown .im-dropdown-menu {
+	background: #FFFFFF;
+	border: 1px solid #333333;
+}
+
+.im-dropdown .im-dropdown-menu a {
+	color: #444444;
+}
+
+.im-dropdown .im-dropdown-menu a:hover {
+	background: #0262A1;
+	color: #FFFFFF;
+}
+
 .im-select::after {
 	content: "\25BF";
 	color: FFFFFF;

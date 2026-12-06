@@ -30,6 +30,7 @@ global $k_groups;
 // Grab some portal cached data //
 $block_cache_time = $k_config['k_block_cache_time_default'];
 $blocks_width = array_key_exists('blocks_width', $config) ? $config['blocks_width'] : null;
+$blocks_width_right = array_key_exists('blocks_width_right', $config) ? $config['blocks_width_right'] : $blocks_width;
 $blocks_enabled = array_key_exists('blocks_enabled', $config) ? $config['blocks_enabled'] : null;
 
 $use_block_cookies = isset($k_config['use_block_cookies']) ? $k_config['use_block_cookies'] : 0;
@@ -382,7 +383,8 @@ if (isset($center_block_ary) && $show_center)
 
 $template->assign_vars(array(
 	'AVATAR'            => get_user_avatar($user->data['user_avatar'], $user->data['user_avatar_type'], $user->data['user_avatar_width'], $user->data['user_avatar_height']),
-	'BLOCK_WIDTH'       => $blocks_width . 'px',
+	'BLOCK_WIDTH'       => ((int) $blocks_width > 0) ? (int) $blocks_width . 'px' : '',
+	'BLOCK_WIDTH_RIGHT' => ((int) $blocks_width_right > 0) ? (int) $blocks_width_right . 'px' : '',
 
 	'PORTAL_ACTIVE'     => $config['portal_enabled'],
 	'PORTAL_BUILD'      => $config['portal_build'],

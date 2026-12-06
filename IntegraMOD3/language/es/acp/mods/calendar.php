@@ -35,6 +35,8 @@ if (empty($lang) || !is_array($lang))
 //
 // Board Settings
 $lang = array_merge($lang, array(
+	'ENABLE_CALENDAR'						=> 'Activar calendario',
+	'ENABLE_CALENDAR_EXPLAIN'				=> 'Activa o desactiva el calendario en todo el foro. Si se desactiva, se ocultan la página del calendario, los enlaces de navegación, el minicalendario, el bloque del portal y los eventos de los temas.',
 	'ACP_CALENDAR_SETTINGS'					=> 'Calendar Settings',
 	'ACP_CALENDAR_SETTINGS_EXPLAIN'			=> 'Here you can define general settings for the calendar.<br />Some of these options will be available to users also, on a per user basis. However, you have the option of overriding user\'s settings',
 	'ACP_CALENDAR_USER_SETTINGS'			=> 'Calendar User Settings',

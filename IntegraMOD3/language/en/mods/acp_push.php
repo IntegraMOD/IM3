@@ -63,6 +63,7 @@ $lang = array_merge($lang, array(
     'PUSH_ALLOW_NEW_POST'			=> 'New Post Notifications',
     'PUSH_ALLOW_NEW_POST_EXPLAIN'	=> 'Staff only by default. Founders, administrators, and moderators of that forum receive approved and unapproved posts. Selected groups receive approved posts only, and only in forums they can read.',
     'PUSH_ALLOW_MENTION'			=> 'Mention Notifications',
+    'PUSH_ALLOW_PROFILE' => 'Profile Update Notifications',
     'ACP_PUSH_AUDIENCE'				=> 'Notification Audience',
     'PUSH_REGISTER_MODS'			=> 'Include moderators',
     'PUSH_REGISTER_MODS_EXPLAIN'	=> 'Administrators and founders always receive new registration notifications. Enable this to include moderators.',

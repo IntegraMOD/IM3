@@ -1208,6 +1208,30 @@ input.disabled {
 	color: #000000;
 }
 
+.im-dropdown .im-dropdown-toggle {
+	background: #353D41;
+	border: 1px solid #30383B;
+	color: #FFFFFF;
+}
+
+.im-select2.im-dropdown .im-dropdown-toggle {
+	background: #272D30;
+}
+
+.im-dropdown .im-dropdown-menu {
+	background: #272D30;
+	border: 1px solid #30383B;
+}
+
+.im-dropdown .im-dropdown-menu a {
+	color: #7F7F7F;
+}
+
+.im-dropdown .im-dropdown-menu a:hover {
+	background: #494C4D;
+	color: #3E9ACF;
+}
+
 .im-select::after {
 	content: "\25BF";
 	color: FFFFFF;

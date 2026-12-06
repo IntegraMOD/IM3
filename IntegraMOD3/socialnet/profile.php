@@ -50,7 +50,7 @@ if (!class_exists('socialnet_profile')) {
             $user_id = request_var('u', '');
             $user_id = $user_id == '' ? $user->data['user_id'] : $user_id;
 
-            if ($mode == 'viewprofile' && $this->p_master->script_name == 'memberlist') {
+            if ($mode == 'viewprofile' && $this->p_master->script_name == 'memberlist' && !sn_profile_is_restricted((int) request_var('u', 0))) {
                 unset($_GET['mode']);
                 redirect(append_sid("{$phpbb_root_path}profile.$phpEx", http_build_query($_GET, '', '&amp;')));
             }
@@ -158,15 +158,13 @@ if (!class_exists('socialnet_profile')) {
                 }
 
                 if (!$is_own_profile && !$is_admin) {
-                    if ($is_foe) {
-                        trigger_error('NOT_AUTHORISED');
-                    }
-
-                    if ((int) $privacy_settings['sn_privacy_level'] === 2) {
-                        trigger_error('NOT_AUTHORISED');
-                    }
-
-                    if ((int) $privacy_settings['sn_privacy_level'] === 1 && !$is_friend) {
+                    if ($is_foe
+                        || (int) $privacy_settings['sn_privacy_level'] === 2
+                        || ((int) $privacy_settings['sn_privacy_level'] === 1 && !$is_friend)) {
+                        if (!$fullpage || $fullpage == 'false') {
+                            header('Content-type: text/html; charset=UTF-8');
+                            die('<p class="error">' . $user->lang['NOT_AUTHORISED'] . '</p>');
+                        }
                         trigger_error('NOT_AUTHORISED');
                     }
                 }
@@ -971,6 +969,12 @@ if (!class_exists('socialnet_profile')) {
                     $db->sql_query($sql);
 
                     $this->p_master->record_entry($user->data['user_id'], 0, SN_TYPE_PROFILE_UPDATED, $changed);
+
+                    if (!function_exists('sn_follow_notify_profile'))
+                    {
+                        include_once($phpbb_root_path . 'includes/functions_sn_follow.' . $phpEx);
+                    }
+                    sn_follow_notify_profile();
                 }
             }
 
@@ -1142,6 +1146,12 @@ if (!class_exists('socialnet_profile')) {
             $this->_prepare_for_entry($fieldset);
             $this->p_master->record_entry($user->data['user_id'], 0, SN_TYPE_PROFILE_UPDATED, $fieldset);
 
+            if (!function_exists('sn_follow_notify_profile'))
+            {
+                include_once($phpbb_root_path . 'includes/functions_sn_follow.' . $phpEx);
+            }
+            sn_follow_notify_profile();
+
             header('Content-type: application/json');
             header("Cache-Control: no-cache, must-revalidate");
             header("Expires: Sat, 26 Jul 1997 05:00:00 GMT");
@@ -1219,6 +1229,43 @@ if (!function_exists('hook_template_userstatus_profile_array_callback')) {
         if (preg_match($preg_match_profile, (string) $item)) {
             $item = preg_replace($preg_match_profile, 'profile.' . $phpEx . '?\3\4', (string) $item);
         }
+    }
+}
+
+if (!function_exists('sn_profile_is_restricted')) {
+    /**
+     * True when the viewer may not see the Social Network profile of $user_id
+     * (privacy level friends only / admins only) and should get memberlist viewprofile instead.
+     */
+    function sn_profile_is_restricted($user_id)
+    {
+        global $db, $user, $auth, $config, $socialnet;
+
+        $user_id = (int) $user_id;
+
+        if ($user_id <= 0 || $user_id == ANONYMOUS || $user_id === (int) $user->data['user_id'] || $auth->acl_get('a_')) {
+            return false;
+        }
+
+        $sql = 'SELECT sn_privacy_level
+            FROM ' . SN_USERS_TABLE . '
+            WHERE user_id = ' . $user_id;
+        $result = $db->sql_query_limit($sql, 1);
+        $level = $db->sql_fetchfield('sn_privacy_level');
+        $db->sql_freeresult($result);
+
+        $level = ($level === false) ? (isset($config['sn_default_privacy_level']) ? (int) $config['sn_default_privacy_level'] : 1) : (int) $level;
+
+        if ($level === 2) {
+            return true;
+        }
+
+        if ($level === 1) {
+            $friends = (isset($socialnet->friends['user_id']) && is_array($socialnet->friends['user_id'])) ? $socialnet->friends['user_id'] : array();
+            return !$user->data['is_registered'] || !in_array($user_id, $friends);
+        }
+
+        return false;
     }
 }
 

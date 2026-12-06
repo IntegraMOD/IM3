@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html dir="{S_CONTENT_DIRECTION}" lang="{S_USER_LANG}" data-style-color="blue" data-bs-theme="light">
 	<head>
 
@@ -139,6 +139,8 @@
 		<!-- ajaxlike -->
 		<script src="{ROOT_PATH}assets/js/jquery/jquery.tipsy.js"></script>
 		<script src="{ROOT_PATH}assets/js/jquery/common.js"></script>
+		<script src="{ROOT_PATH}assets/js/ajaxlike_reactions.js" defer></script>
+		<script src="{ROOT_PATH}assets/js/sn_follow.js" defer></script>
 		<!-- INCLUDE onesignal_sdk.html -->
 	</head>
 
@@ -220,7 +222,7 @@
 										<a href="{U_SN_ACTIVITYPAGE}"> {L_SN_AP_ACTIVITYPAGE}</a>
 									<!-- ENDIF -->
 									<!-- IF S_HAS_UNREAD_BLOGS --> &bull;
-										<a href="{U_SEARCH_UNREAD_BLOGS}">{L_UNREAD_BLOGS}</a>
+										<a href="{U_SEARCH_UNREAD_BLOGS}">{L_SEARCH_UNREAD_BLOGS_COUNT}</a>
 									<!-- ENDIF -->
 									<!-- IF S_SHOW_MEETING and S_HAS_MEETINGS --> &bull;
 										<a href="{U_MEETING_LINK_N}" title="{L_MEETING}">{L_MEETING_LINK_N}</a>

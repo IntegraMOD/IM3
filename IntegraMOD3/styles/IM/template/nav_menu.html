@@ -2,22 +2,21 @@
 <a id="top"></a>
 <div class="im_menu">
 	<!-- IF S_DISPLAY_SEARCH -->
-	<div class="im-select <!-- IF S_IS_SEARCH -->im-select2<!-- ENDIF -->">
-		<select name="imsearch" onchange="location = this.value;">
-			<option>{L_SEARCH}</option>
-			<option value="{U_SEARCH}"> {L_SEARCH_ADV}</option>
-			<option value="{U_SEARCH_NEW}">{L_SEARCH_NEW}</option>
-			<option value="{U_SEARCH_UNANSWERED}">{L_SEARCH_UNANSWERED}</option>
-			<option value="{U_SEARCH_UNREAD}">{L_SEARCH_UNREAD}</option>
-			<option value="{U_SEARCH_ACTIVE_TOPICS}">{L_SEARCH_ACTIVE_TOPICS}</option>
-			<option value="{U_SEARCH_SELF}">{L_SEARCH_SELF}</option>
-		</select>
-		<div class="dropdown-arrow"></div>
+	<div class="im-select im-dropdown <!-- IF S_IS_SEARCH -->im-select2<!-- ENDIF -->" tabindex="0">
+		<span class="im-dropdown-toggle">{L_SEARCH}</span>
+		<ul class="im-dropdown-menu">
+			<li><a href="{U_SEARCH}">{L_SEARCH_ADV}</a></li>
+			<li><a href="{U_SEARCH_NEW}">{L_SEARCH_NEW}</a></li>
+			<li><a href="{U_SEARCH_UNANSWERED}">{L_SEARCH_UNANSWERED}</a></li>
+			<li><a href="{U_SEARCH_UNREAD}">{L_SEARCH_UNREAD}</a></li>
+			<li><a href="{U_SEARCH_ACTIVE_TOPICS}">{L_SEARCH_ACTIVE_TOPICS}</a></li>
+			<!-- IF S_SEARCH_UNREAD_BLOGS --><li><a href="{U_SEARCH_UNREAD_BLOGS}">{L_SEARCH_UNREAD_BLOGS_COUNT}</a></li><!-- ENDIF -->
+			<li><a href="{U_SEARCH_SELF}">{L_SEARCH_SELF}</a></li>
+		</ul>
 	</div>
 	<!-- ENDIF -->
-	<div class="im-select <!-- IF S_IN_FAQ or S_IN_CALENDAR or S_IN_RULES or S_IN_KNOWLEDGE_BASE or S_IN_MEMBERLIST or S_IN_DL or S_IN_HACKLIST or S_IN_GALLERY or S_IN_MCHAT or S_IN_CONTACT or S_IN_ACTIVITY or S_IN_BLOG or S_IN_MEETING -->im-select2<!-- ENDIF -->">
-		<select name="imlinks" onchange="location = this.value;">
-			<option>
+	<div class="im-select im-dropdown <!-- IF S_IN_FAQ or S_IN_CALENDAR or S_IN_RULES or S_IN_KNOWLEDGE_BASE or S_IN_MEMBERLIST or S_IN_DL or S_IN_HACKLIST or S_IN_GALLERY or S_IN_MCHAT or S_IN_CONTACT or S_IN_ACTIVITY or S_IN_BLOG or S_IN_MEETING -->im-select2<!-- ENDIF -->" tabindex="0">
+		<span class="im-dropdown-toggle">
 <!-- IF SN_MODULE_ACTIVITYPAGE_ENABLED and S_IN_ACTIVITY --><i class="fa-regular fa-clipboard"></i> {L_SN_AP_ACTIVITYPAGE}<!-- ENDIF -->			
 <!-- IF S_IN_FAQ --><i class="fa-solid fa-circle-question"></i> {L_FAQ}<!-- ENDIF -->
 <!-- IF S_IN_KNOWLEDGE_BASE --><i class="fa-solid fa-circle-info"></i> {L_KNOWLEDGE_BASE}<!-- ENDIF -->
@@ -33,51 +32,51 @@
 <!-- IF S_IN_BLOG --><i class="fa-solid fa-book-open-reader fa-lg"></i> {L_BLOG}<!-- ENDIF -->
 
 <!-- IF not S_IN_ACTIVITY and not S_IN_FAQ and not S_IN_CALENDAR and not S_IN_RULES and not S_IN_KNOWLEDGE_BASE and not S_IN_MEMBERLIST and not S_IN_DL and not S_IN_HACKLIST and not S_IN_GALLERY and not S_IN_MCHAT and not S_IN_CONTACT and not S_IN_BLOG  and not S_IN_MEETING -->{L_LINKS}<!-- ENDIF -->
-			</option>
+		</span>
+		<ul class="im-dropdown-menu">
             <!-- IF SN_MODULE_ACTIVITYPAGE_ENABLED and not S_IS_BOT -->			
-			<option value="{U_SN_ACTIVITYPAGE}"><i class="fa-regular fa-clipboard"></i> {L_SN_AP_ACTIVITYPAGE}</option>
+			<li><a href="{U_SN_ACTIVITYPAGE}"><i class="fa-regular fa-clipboard"></i> {L_SN_AP_ACTIVITYPAGE}</a></li>
 			<!-- ENDIF -->
 		  <!-- IF not S_IS_BOT -->
  		    <!-- IF S_SHOW_CAL -->
-		    <option value="{U_CALENDAR}"><i class="fa-solid fa-calendar"></i> {L_CALENDAR}</option>
+			<li><a href="{U_CALENDAR}"><i class="fa-solid fa-calendar"></i> {L_CALENDAR}</a></li>
 		    <!-- ENDIF -->
           <!-- ENDIF -->
-			<option value="{U_FAQ}"><i class="fa-solid fa-circle-question"></i> {L_FAQ}</option>
+			<li><a href="{U_FAQ}"><i class="fa-solid fa-circle-question"></i> {L_FAQ}</a></li>
 		    <!-- IF S_SHOW_RULES -->
-            <option value="{U_RULES}"><i class="fa-solid fa-shield-halved"></i> {L_FORUM_RULES}</option>
+            <li><a href="{U_RULES}"><i class="fa-solid fa-shield-halved"></i> {L_FORUM_RULES}</a></li>
 		    <!-- ENDIF -->
-			<option value="{U_KB}"><i class="fa-solid fa-circle-info"></i> {L_KNOWLEDGE_BASE}</option>
+			<li><a href="{U_KB}"><i class="fa-solid fa-circle-info"></i> {L_KNOWLEDGE_BASE}</a></li>
 		  <!-- IF not S_IS_BOT -->
 			<!-- IF S_DISPLAY_MEMBERLIST -->
-			<option value="{U_MEMBERLIST}"><i class="fa-solid fa-user-group"></i> {L_MEMBERLIST}</option>
+			<li><a href="{U_MEMBERLIST}"><i class="fa-solid fa-user-group"></i> {L_MEMBERLIST}</a></li>
 			<!-- ENDIF -->	  
 			<!-- IF S_SHOW_DL_LINK -->
-			<option value="{U_DL_NAVS}"><i class="fa-solid fa-file-arrow-down"></i> {L_DOWNLOADS}</option>
+			<li><a href="{U_DL_NAVS}"><i class="fa-solid fa-file-arrow-down"></i> {L_DOWNLOADS}</a></li>
 			<!-- ENDIF -->
 			<!-- IF S_HACKLIST_ON -->
-			<option value="{U_HACKLIST}" title="{L_HACKLIST}"><i class="fa-solid fa-list-ul"></i> {L_HACKLIST}</option>
+			<li><a href="{U_HACKLIST}" title="{L_HACKLIST}"><i class="fa-solid fa-list-ul"></i> {L_HACKLIST}</a></li>
 			<!-- ENDIF -->
 			<!-- IF S_BUGTRACKER_ON -->
-			<option value="{U_BUG_TRACKER}" title="{L_BUG_TRACKER}"><i class="fa-solid fa-bug"></i> {L_BUG_TRACKER}</option>
+			<li><a href="{U_BUG_TRACKER}" title="{L_BUG_TRACKER}"><i class="fa-solid fa-bug"></i> {L_BUG_TRACKER}</a></li>
 			<!-- ENDIF -->
 			<!-- IF S_SHOW_GALL -->
-			<option value="{U_GALLERY_MOD}" title="{L_GALLERY_EXPLAIN}"><i class="fa-regular fa-image"></i> {L_GALLERY}</option>
+			<li><a href="{U_GALLERY_MOD}" title="{L_GALLERY_EXPLAIN}"><i class="fa-regular fa-image"></i> {L_GALLERY}</a></li>
 			<!-- ENDIF -->
 			<!-- IF S_SHOW_CHT -->
-			<option value="{U_MCHAT}" title="{L_MCHAT_TITLE}"><i class="fa-solid fa-comment"></i> {L_CHAT}</option>
+			<li><a href="{U_MCHAT}" title="{L_MCHAT_TITLE}"><i class="fa-solid fa-comment"></i> {L_CHAT}</a></li>
 			<!-- ENDIF -->
 		    <!-- IF S_USER_LOGGED_IN -->
-			<option value="{U_MEETING_LINK_N}" title="{L_MEETING}"><i class="fa-solid fa-people-arrows"></i> {L_MEETINGS}</option>
+			<li><a href="{U_MEETING_LINK_N}" title="{L_MEETING}"><i class="fa-solid fa-people-arrows"></i> {L_MEETINGS}</a></li>
 		    <!-- ENDIF -->
 			<!-- IF S_CONTACT_ENABLED -->
-			<option value="{U_CONTACT}" title="{L_CONTACT_BOARD_ADMIN}"><i class="fa-solid fa-message"></i> {L_CONTACT_BOARD_ADMIN_SHORT}</option>
+			<li><a href="{U_CONTACT}" title="{L_CONTACT_BOARD_ADMIN}"><i class="fa-solid fa-message"></i> {L_CONTACT_BOARD_ADMIN_SHORT}</a></li>
 			<!-- ENDIF -->
 		    <!-- BEGIN blog_links -->
-			<option value="{blog_links.URL}"><i class="fa-solid fa-book-open-reader fa-lg"></i> {blog_links.TEXT}</option>
+			<li><a href="{blog_links.URL}"><i class="fa-solid fa-book-open-reader fa-lg"></i> {blog_links.TEXT}</a></li>
 			<!-- END blog_links -->
 		  <!-- ENDIF -->
-		</select>
-		<div class="dropdown-arrow"></div>
+		</ul>
 	</div>
 </div>
 

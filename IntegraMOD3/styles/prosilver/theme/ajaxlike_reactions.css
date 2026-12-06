@@ -1,0 +1,68 @@
+/* Ajax Like - reactions (legacy styles, coexists with jQuery UI / tipsy) */
+:root {
+    --ajaxreact-bg: #ffffff;
+    --ajaxreact-bg-alt: #eef3f8;
+    --ajaxreact-border: #c7d3df;
+    --ajaxreact-text: #333333;
+    --ajaxreact-muted: #6b7785;
+    --ajaxreact-head-bg: #12a3eb;
+    --ajaxreact-head-text: #ffffff;
+    --ajaxreact-overlay: rgba(0, 0, 0, 0.45);
+    --ajaxreact-like: #105289;
+    --ajaxreact-love: #d31141;
+    --ajaxreact-agree: #2e8b57;
+    --ajaxreact-disagree: #bc2a4d;
+    --ajaxreact-angry: #e46c0a;
+    --ajaxreact-sad: #4c7ab2;
+}
+
+.ajaxlike-react-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ajaxlike-has-reactions { container-type: inline-size; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--ajaxreact-border); }
+.ajaxlike-reactions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ajaxlike-reactions.is-busy { opacity: 0.6; pointer-events: none; }
+.ajaxlike-icon { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -0.2em; fill: currentColor; }
+.ajaxlike-react-picker { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ajaxlike-react-toggle,
+.ajaxlike-react-summary { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border: 1px solid var(--ajaxreact-border); border-radius: 14px; background: var(--ajaxreact-bg); color: var(--ajaxreact-text); font: inherit; font-size: 1em; line-height: 1.4; cursor: pointer; }
+.ajaxlike-react-toggle:hover,
+.ajaxlike-react-summary:hover,
+.ajaxlike-react-toggle.is-active { background: var(--ajaxreact-bg-alt); }
+/* Legacy post rows (.bg1/.bg2/.content) use overflow:hidden, so the menu opens inline instead of floating */
+.ajaxlike-react-menu { position: static; display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px 5px; border: 1px solid var(--ajaxreact-border); border-radius: 20px; background: var(--ajaxreact-bg); }
+.ajaxlike-react-menu[hidden] { display: none; }
+.ajaxlike-react-option { display: inline-flex; align-items: center; justify-content: center; width: 2.2em; height: 2.2em; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 1em; cursor: pointer; transition: transform 0.12s; }
+.ajaxlike-react-option:hover,
+.ajaxlike-react-option:focus { transform: scale(1.2); background: var(--ajaxreact-bg-alt); outline: none; }
+.ajaxlike-react-option.is-selected { background: var(--ajaxreact-bg-alt); }
+.ajaxlike-react-option[disabled] { cursor: default; transform: none; }
+.ajaxlike-react-option .ajaxlike-icon { width: 1.4em; height: 1.4em; }
+.ajaxlike-react-remove { color: var(--ajaxreact-muted); font-size: 1.3em; }
+.ajaxlike-react-count { display: inline-flex; align-items: center; gap: 2px; color: var(--ajaxreact-muted); }
+.reaction-like { color: var(--ajaxreact-like); }
+.reaction-love { color: var(--ajaxreact-love); }
+.reaction-agree { color: var(--ajaxreact-agree); }
+.reaction-disagree { color: var(--ajaxreact-disagree); }
+.reaction-angry { color: var(--ajaxreact-angry); }
+.reaction-sad { color: var(--ajaxreact-sad); }
+.ajaxlike-react-summary .ajaxlike-react-count { color: var(--ajaxreact-muted); }
+.ajaxlike-react-summary .reaction-like .ajaxlike-icon { color: var(--ajaxreact-like); }
+.ajaxlike-react-summary .reaction-love .ajaxlike-icon { color: var(--ajaxreact-love); }
+.ajaxlike-react-summary .reaction-agree .ajaxlike-icon { color: var(--ajaxreact-agree); }
+.ajaxlike-react-summary .reaction-disagree .ajaxlike-icon { color: var(--ajaxreact-disagree); }
+.ajaxlike-react-summary .reaction-angry .ajaxlike-icon { color: var(--ajaxreact-angry); }
+.ajaxlike-react-summary .reaction-sad .ajaxlike-icon { color: var(--ajaxreact-sad); }
+.ajaxlike-react-dialog { width: min(480px, 92vw); max-height: 80vh; padding: 0; border: 1px solid var(--ajaxreact-border); border-radius: 8px; background: var(--ajaxreact-bg); color: var(--ajaxreact-text); }
+.ajaxlike-react-dialog::backdrop { background: var(--ajaxreact-overlay); }
+.ajaxlike-react-dialog-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--ajaxreact-head-bg); color: var(--ajaxreact-head-text); }
+.ajaxlike-react-dialog-head h3 { margin: 0; padding: 0; border: 0; color: inherit; font-size: 1.1em; text-transform: none; }
+.ajaxlike-react-dialog-close { border: 0; background: none; color: inherit; font-size: 1.5em; line-height: 1; cursor: pointer; }
+.ajaxlike-react-dialog-body { max-height: calc(80vh - 44px); overflow-y: auto; padding: 6px 12px; }
+.ajaxlike-react-row { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--ajaxreact-border); }
+.ajaxlike-react-row:last-child { border-bottom: 0; }
+.ajaxlike-react-avatar img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.ajaxlike-react-user small { display: block; color: var(--ajaxreact-muted); }
+.ajaxlike-react-row .ajaxlike-icon { width: 1.3em; height: 1.3em; }
+@container (max-width: 420px) {
+    .ajaxlike-react-toggle span { display: none; }
+    .ajaxlike-react-option { width: 2em; height: 2em; }
+}

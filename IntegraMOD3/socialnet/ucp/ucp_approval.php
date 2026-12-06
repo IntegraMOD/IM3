@@ -146,6 +146,8 @@ class ucp_approval
                                     $db->sql_query($sql_insert);
 
                                     $socialnet->purge_friends($user_id);
+                                    include_once($phpbb_root_path . 'includes/functions_sn_follow.' . $phpEx);
+                                    sn_follow_remove_pair($user->data['user_id'], $user_id);
                                     $socialnet->record_entry($user->data['user_id'], $user_id, SN_TYPE_NEW_FRIENDSHIP);
                                     $error[] = $user->lang[$l_mode . '_APPROVALS_SUCCESS'] . " ({$data['approvalsName'][$idx]})";
                                     $message[] = $user->lang[$l_mode . '_APPROVALS_SUCCESS'] . " ({$data['approvalsName'][$idx]})";

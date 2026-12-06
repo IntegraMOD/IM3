@@ -135,6 +135,9 @@
 			<!-- ENDIF -->
 		</h2>
 
+		<!-- IF S_SN_FOLLOW_ENABLED -->
+		<p class="sn-follow-stats"><strong>{L_SN_FRIENDS}:</strong> <!-- IF U_SN_FRIENDS_LIST --><a href="{U_SN_FRIENDS_LIST}" data-sn-follow-list="{U_SN_FRIENDS_LIST}" data-list-title="{L_SN_FRIENDS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{TOTAL_FRIENDS}</a><!-- ELSE -->{TOTAL_FRIENDS}<!-- ENDIF --> &bull; <strong>{L_SN_FOLLOWERS}:</strong> <!-- IF U_SN_FOLLOWERS_LIST --><a href="{U_SN_FOLLOWERS_LIST}" data-sn-follow-list="{U_SN_FOLLOWERS_LIST}" data-list-title="{L_SN_FOLLOWERS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{TOTAL_FOLLOWERS}</a><!-- ELSE -->{TOTAL_FOLLOWERS}<!-- ENDIF --></p>
+		<!-- ENDIF -->
 		<div class="sn-up-buttons">
 			<!-- IF not S_OWN_PROFILE -->
 				<ul class="sn-up-menu">
@@ -156,6 +159,19 @@
 						<li class="ui-menu-item" style="width:auto">
 							<a href="{U_REMOVE_FRIEND}" title="{L_REMOVE_FRIEND}" class="ui-state-default ui-corner-all">
 								<svg class="css-icon" aria-hidden="true"><use href="#icon-close"></use></svg>{L_REMOVE_FRIEND}
+							</a>
+						</li>
+					<!-- ENDIF -->
+					<!-- IF U_SN_FOLLOW -->
+						<li class="ui-menu-item" style="width:auto">
+							<a href="{U_SN_FOLLOW}" title="{L_SN_FOLLOW}" class="ui-state-default ui-corner-all">
+								<svg class="css-icon" aria-hidden="true"><use href="#icon-users"></use></svg>{L_SN_FOLLOW}
+							</a>
+						</li>
+					<!-- ELSEIF U_SN_UNFOLLOW -->
+						<li class="ui-menu-item" style="width:auto">
+							<a href="{U_SN_UNFOLLOW}" title="{L_SN_UNFOLLOW}" class="ui-state-default ui-corner-all">
+								<svg class="css-icon" aria-hidden="true"><use href="#icon-close"></use></svg>{L_SN_UNFOLLOW}
 							</a>
 						</li>
 					<!-- ENDIF -->

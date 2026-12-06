@@ -29,7 +29,25 @@ if (isset($config['user_blog_enable']) && $config['user_blog_enable'])
 	{
 		if (isset($config['user_blog_seo']) && $config['user_blog_seo'])
 		{
-			$blog_url = $my_blog_url = ((defined('BLOG_ROOT')) ? generate_board_url(true) . BLOG_ROOT : generate_board_url()) . '/blog/';
+			$blog_base = (defined('BLOG_ROOT')) ? generate_board_url(true) . BLOG_ROOT : generate_board_url();
+			$parts = @parse_url($blog_base . '/');
+			$path = (is_array($parts) && !empty($parts['path'])) ? $parts['path'] : '/';
+			$config_host = (is_array($parts) && !empty($parts['host'])) ? strtolower($parts['host']) : '';
+			$request_host = (!empty($_SERVER['HTTP_HOST'])) ? strtolower((string) $_SERVER['HTTP_HOST']) : $config_host;
+			$secure = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on');
+
+			if ($config_host === 'localhost' && $request_host !== '' && $request_host !== 'localhost' && preg_match('#^/im3work(/|$)#', $path))
+			{
+				$path = substr($path, strlen('/im3work'));
+				$path = ($path === '') ? '/' : $path;
+				$blog_base = (($secure) ? 'https://' : 'http://') . $request_host . rtrim($path, '/');
+			}
+			else if ($request_host !== '' && $request_host !== $config_host)
+			{
+				$blog_base = (($secure) ? 'https://' : 'http://') . $request_host . rtrim($path, '/');
+			}
+
+			$blog_url = $my_blog_url = $blog_base . '/blog/';
 			$my_blog_url .= urlencode($user->data['username']) . '/';
 
 			$extras = 'index';
@@ -119,6 +137,10 @@ if (isset($config['user_blog_enable']) && $config['user_blog_enable'])
 		if (!function_exists('get_attachment_data'))
 		{
 			include($phpbb_root_path . 'blog/includes/functions_view.' . $phpEx);
+		}
+		if (!defined('BLOGS_PLUGINS_TABLE'))
+		{
+			include($phpbb_root_path . 'blog/includes/constants.' . $phpEx);
 		}
 		if (!class_exists('blog_plugins'))
 		{

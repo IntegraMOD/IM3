@@ -454,7 +454,7 @@ class ucp_register
 		}
 
 		$s_hidden_fields = array(
-			'agreed'		=> 'true',
+			'agreed'		=> '1',
 			'change_lang'	=> 0,
 		);
 
@@ -492,8 +492,6 @@ class ucp_register
 		}
 		// Include the language file for the AJAX stuff
 		$user->setup('mods/ajaxchecks');
-		// Include the language file for the AJAX stuff
-		$user->setup('mods/ajaxchecks');
 
 
 		//Begin: Group on Registration and Custom Profile Fields
@@ -509,11 +507,6 @@ class ucp_register
 			'PASSWORD_CONFIRM'	=> $data['password_confirm'],
 			'EMAIL'				=> $data['email'],
 			'EMAIL_CONFIRM'		=> $data['email_confirm'],
-			'AJAX_CHECKS_FILE'			=> 'ajaxchecks.' . $phpEx,
-			'AJAX_CHECKING_IMG'			=> $user->img('icon_ajax_checking', 'AJAX_CHECKING'),
-			'L_AJAX_CHECKING_USERNAME'	=> $user->lang['AJAX_CHECKING_USERNAME'],
-			'L_AJAX_CHECKING_PASSWORD'	=> $user->lang['AJAX_CHECKING_PASSWORD'],
-			'L_AJAX_CHECKING_EMAIL'		=> $user->lang['AJAX_CHECKING_EMAIL'],
 			'AJAX_CHECKS_FILE'			=> 'ajaxchecks.' . $phpEx,
 			'AJAX_CHECKING_IMG'			=> $user->img('icon_ajax_checking', 'AJAX_CHECKING'),
 			'L_AJAX_CHECKING_USERNAME'	=> $user->lang['AJAX_CHECKING_USERNAME'],

@@ -240,8 +240,6 @@ class ucp_profile
 
 				// Include the language file for the AJAX stuff
 				$user->setup('mods/ajaxchecks');
-				// Include the language file for the AJAX stuff
-				$user->setup('mods/ajaxchecks');
 
 				$template->assign_vars(array(
 					'ERROR'				=> (sizeof($error)) ? implode('<br />', $error) : '',

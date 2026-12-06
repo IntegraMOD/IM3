@@ -5770,35 +5770,47 @@ function page_header($page_title = '', $display_online_list = true, $item_id = 0
             $unread_posts_count = 0;
         }
 
-        // Unread blogs count
-        if ($auth->acl_get('u_blog'))
+        // Unread blogs count (blogs posted since last visit that the user is authed to view)
+        $blog_enabled = !empty($config['user_blog_enable']) && $auth->acl_get('u_blogview');
+        if ($blog_enabled)
         {
             if (!defined('BLOGS_TABLE'))
             {
                 global $table_prefix;
-                if (file_exists($phpbb_root_path . 'blog/includes/constants.' . $phpEx))
+                define('BLOGS_TABLE', $table_prefix . 'blogs');
+            }
+
+            $blog_uid = (int) $user->data['user_id'];
+            $blog_last_visit = (int) (!empty($user->data['session_last_visit']) ? $user->data['session_last_visit'] : $user->data['user_lastvisit']);
+
+            $sql_blog_where = 'b.blog_time > ' . $blog_last_visit . '
+                AND b.user_id <> ' . $blog_uid . '
+                AND b.blog_approved = 1
+                AND b.blog_deleted = 0';
+
+            // Mirror build_permission_sql() from the User Blog Mod
+            if (!empty($config['user_blog_user_permissions']) && !$auth->acl_gets('a_', 'm_'))
+            {
+                if (!empty($config['user_blog_enable_zebra']))
                 {
-                    include_once($phpbb_root_path . 'blog/includes/constants.' . $phpEx);
+                    $sql_blog_where .= ' AND (
+                        (b.perm_registered > 0 AND NOT EXISTS (SELECT 1 FROM ' . ZEBRA_TABLE . ' z WHERE z.user_id = b.user_id AND z.zebra_id = ' . $blog_uid . ' AND (z.friend = 1 OR z.foe = 1)))
+                        OR (b.perm_friend > 0 AND EXISTS (SELECT 1 FROM ' . ZEBRA_TABLE . ' z WHERE z.user_id = b.user_id AND z.zebra_id = ' . $blog_uid . ' AND z.friend = 1))
+                        OR (b.perm_foe > 0 AND EXISTS (SELECT 1 FROM ' . ZEBRA_TABLE . ' z WHERE z.user_id = b.user_id AND z.zebra_id = ' . $blog_uid . ' AND z.foe = 1))
+                    )';
                 }
                 else
                 {
-                    define('BLOGS_TABLE', $table_prefix . 'blogs');
-                    define('BLOGS_TRACK_TABLE', $table_prefix . 'blogs_track');
+                    $sql_blog_where .= ' AND b.perm_registered > 0';
                 }
             }
 
-            if (defined('BLOGS_TABLE') && defined('BLOGS_TRACK_TABLE'))
-            {
-                $sql = 'SELECT COUNT(b.blog_id) AS total_unread
-                        FROM ' . BLOGS_TABLE . ' b
-                        LEFT JOIN ' . BLOGS_TRACK_TABLE . ' bt 
-                            ON (bt.blog_id = b.blog_id AND bt.user_id = ' . (int) $user->data['user_id'] . ')
-                        WHERE b.blog_approved = 1
-                            AND (bt.mark_time IS NULL OR bt.mark_time < b.blog_time)';
-                $result = $db->sql_query($sql);
-                $unread_blog_count = (int) $db->sql_fetchfield('total_unread');
-                $db->sql_freeresult($result);
-            }
+            $sql = 'SELECT COUNT(b.blog_id) AS total_unread
+                FROM ' . BLOGS_TABLE . ' b
+                WHERE ' . $sql_blog_where;
+            $result = $db->sql_query($sql);
+            $unread_blog_count = (int) $db->sql_fetchfield('total_unread');
+            $db->sql_freeresult($result);
         }
 
         $user_lang = $user->data['user_lang'];
@@ -5808,10 +5820,12 @@ function page_header($page_title = '', $display_online_list = true, $item_id = 0
             'L_NEW_POSTS'           => $user->lang['SEARCH_NEW'] . '&nbsp;<span class="badge text-bg-light rounded-pill align-text-bottom"><strong>' . $new_posts_count . '</strong></span>',
             'L_UNREAD_POSTS'        => $user->lang['SEARCH_UNREAD'] . '&nbsp;<span class="badge text-bg-light rounded-pill align-text-bottom"><strong>' . $unread_posts_count . '</strong></span>',
             'L_SELF_POSTS'          => '<span class="badge text-bg-light rounded-pill align-text-bottom"><strong>' . $you_posts_count . '</strong></span>&nbsp;' . $user->lang['SEARCH_SELF'],
-            'L_UNREAD_BLOGS'        => (isset($user->lang['SEARCH_UNREAD_BLOGS']) ? $user->lang['SEARCH_UNREAD_BLOGS'] : 'Unread Blogs') . '&nbsp;<span class="badge text-bg-light rounded-pill align-text-bottom"><strong>' . $unread_blog_count . '</strong></span>',
+            'L_UNREAD_BLOGS'        => '<span class="badge text-bg-light rounded-pill align-text-bottom"><strong>' . $unread_blog_count . '</strong></span>&nbsp;' . (isset($user->lang['UNREAD_BLOGS']) ? $user->lang['UNREAD_BLOGS'] : 'Unread blogs'),
+            'L_SEARCH_UNREAD_BLOGS_COUNT' => (isset($user->lang['SEARCH_UNREAD_BLOGS']) ? $user->lang['SEARCH_UNREAD_BLOGS'] : 'View unread blogs') . '&nbsp;<span class="badge text-bg-light rounded-pill align-text-bottom"><strong>' . $unread_blog_count . '</strong></span>',
             'UNREAD_BLOG_COUNT'     => $unread_blog_count,
-            'S_HAS_UNREAD_BLOGS'    => ($unread_blog_count > 0) ? true : false,
-            'U_SEARCH_UNREAD_BLOGS' => append_sid("{$phpbb_root_path}blog/index.$phpEx", 'mode=unread'),
+            'S_HAS_UNREAD_BLOGS'    => ($blog_enabled && $unread_blog_count > 0) ? true : false,
+            'S_SEARCH_UNREAD_BLOGS' => $blog_enabled,
+            'U_SEARCH_UNREAD_BLOGS' => append_sid("{$phpbb_root_path}blog.$phpEx", 'mode=last_visit_blogs'),
         ));
     }
 
@@ -5889,18 +5903,19 @@ function page_header($page_title = '', $display_online_list = true, $item_id = 0
 		'SHOW_RULES'         			=> ($user->data['user_id'] != ANONYMOUS && !$auth->acl_get('u_rules')) ? false : true,
 		'RULES_IMG'         			=> $user->img('icon_rules', 'RULES'),
 
-		'S_SHOW_KB'       				=> ($auth->acl_get('u_kb') && isset($config['show_kb']) && $config['show_kb']) ? true : false,
-		'S_SHOW_CAL'       				=> ($auth->acl_get('u_cal') && isset($config['show_cal']) && $config['show_cal']) ? true : false,
-		'S_SHOW_GALL'       			=> ($auth->acl_get('u_gall') && isset($config['show_gall']) && $config['show_gall']) ? true : false,
-		'S_SHOW_CHT'       				=> ($auth->acl_get('u_cht') && isset($config['show_cht']) && $config['show_cht']) ? true : false,
-		'S_SHOW_DLS'       				=> ($auth->acl_get('u_dls') && isset($config['show_dls']) && $config['show_dls']) ? true : false,
+		'S_SHOW_KB'       				=> ($auth->acl_get('u_kb') && isset($config['show_kb']) && $config['show_kb'] && (!isset($config['kb_enable']) || $config['kb_enable'])) ? true : false,
+		'S_SHOW_CAL'       				=> ($auth->acl_get('u_cal') && isset($config['show_cal']) && $config['show_cal'] && (!isset($config['calendar_enable']) || $config['calendar_enable'])) ? true : false,
+		'S_CALENDAR_ENABLED'			=> (!isset($config['calendar_enable']) || $config['calendar_enable']) ? true : false,
+		'S_SHOW_GALL'       			=> ($auth->acl_get('u_gall') && isset($config['show_gall']) && $config['show_gall'] && (!isset($config['gallery_enable']) || $config['gallery_enable'])) ? true : false,
+		'S_SHOW_CHT'       				=> ($auth->acl_get('u_cht') && isset($config['show_cht']) && $config['show_cht'] && !empty($config['mchat_enable'])) ? true : false,
+		'S_SHOW_DLS'       				=> ($auth->acl_get('u_dls') && isset($config['show_dls']) && $config['show_dls'] && !empty($config['dl_active'])) ? true : false,
 		'S_SHOW_FAQ'       				=> ($auth->acl_get('u_faq') && isset($config['show_faq']) && $config['show_faq']) ? true : false,
 		'S_SHOW_MEM'       				=> ($auth->acl_get('u_mem') && isset($config['show_mem']) && $config['show_mem']) ? true : false,
-		'S_SHOW_NOTES'       			=> ($auth->acl_get('u_notes') && isset($config['show_notes']) && $config['show_notes']) ? true : false,
-		'S_SHOW_MEETING'       			=> ($auth->acl_get('u_meeting') && isset($config['show_meeting']) && $config['show_meeting']) ? true : false,
-		'S_SHOW_CONTACT'       			=> ($auth->acl_get('u_contact') && isset($config['show_contact']) && $config['show_contact']) ? true : false,
-		'S_SHOW_ACTIVITY'       		=> ($auth->acl_get('u_activity') && isset($config['show_activity']) && $config['show_activity']) ? true : false,
-		'S_SHOW_BLOG'       			=> ($auth->acl_get('u_blog') && isset($config['show_blog']) && $config['show_blog']) ? true : false,
+		'S_SHOW_NOTES'       			=> ($auth->acl_get('u_notes') && isset($config['show_notes']) && $config['show_notes'] && (!isset($config['notes_enable']) || $config['notes_enable'])) ? true : false,
+		'S_SHOW_MEETING'       			=> ($auth->acl_get('u_meeting') && isset($config['show_meeting']) && $config['show_meeting'] && (!isset($config['meeting_enable']) || $config['meeting_enable'])) ? true : false,
+		'S_SHOW_CONTACT'       			=> ($auth->acl_get('u_contact') && isset($config['show_contact']) && $config['show_contact'] && !empty($config['contact_enable'])) ? true : false,
+		'S_SHOW_ACTIVITY'       		=> ($auth->acl_get('u_activity') && isset($config['show_activity']) && $config['show_activity'] && !empty($config['sn_global_enable'])) ? true : false,
+		'S_SHOW_BLOG'       			=> ($auth->acl_get('u_blog') && isset($config['show_blog']) && $config['show_blog'] && !empty($config['user_blog_enable'])) ? true : false,
 		'S_SHOW_RULES'       			=> ($auth->acl_get('u_rules') && isset($config['show_rules']) && $config['show_rules']) ? true : false,
 
 
@@ -6296,7 +6311,7 @@ function im3_display_checked_body()
 	$page_html = ob_get_clean();
 
 	$ajax_request = im3_is_ajax_request();
-	$skip_check = defined('IN_INSTALL') || defined('IN_CRON') || defined('IN_LOGIN') || defined('IN_ADMIN') || $ajax_request || (bool) im3_template_var('MCHAT_READ_MODE') || (bool) im3_template_var('S_ABBC3_IN_WIZARD');
+	$skip_check = defined('IN_INSTALL') || defined('UMIL_AUTO') || defined('IN_CRON') || defined('IN_LOGIN') || defined('IN_ADMIN') || $ajax_request || (bool) im3_template_var('MCHAT_READ_MODE') || (bool) im3_template_var('S_ABBC3_IN_WIZARD');
 	if (!$skip_check && !im3_credit_line_present($page_html))
 	{
 		while (ob_get_level() > 0)

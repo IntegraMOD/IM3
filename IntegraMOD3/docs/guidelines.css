@@ -1,0 +1,119 @@
+.doc-hero {
+    max-width: 1200px;
+    margin: 1rem auto 2rem;
+    padding: 1.25rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 8px;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    box-sizing: border-box;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--text-primary) 12%, transparent);
+}
+
+.doc-toc,
+.doc-hero-section {
+    margin: 0 0 1.25rem;
+    padding: 1rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 8px;
+    background: var(--bg-ad-panel);
+    color: var(--text-primary);
+    box-sizing: border-box;
+}
+
+.doc-hero > :last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+    .doc-hero {
+        margin: 0.5rem auto 1rem;
+        padding: 0.75rem;
+    }
+}
+
+.doc-toc {
+    background: var(--nav-bg);
+}
+
+.doc-toc ol,
+.doc-section ol,
+.doc-section ul {
+    margin: 0.4rem 0 0.8rem 1.4rem;
+}
+
+.navbar-inner > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5em;
+    padding: 10px 0;
+    color: var(--nav-text);
+    font-weight: 700;
+}
+
+.doc-section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 1.25rem;
+    font-size: 0.9em;
+}
+
+.doc-section caption {
+    caption-side: bottom;
+    padding-top: 0.4rem;
+    color: var(--text-secondary);
+}
+
+.doc-section th,
+.doc-section td {
+    border: 1px solid var(--surface-border);
+    padding: 0.5rem;
+    vertical-align: top;
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+.doc-section thead th {
+    background: var(--nav-bg);
+    color: var(--nav-text);
+}
+
+.doc-section td dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.2rem 0.75rem;
+    margin: 0;
+}
+
+.doc-section td dl dt {
+    font-weight: 700;
+}
+
+.doc-section td dl dd {
+    margin: 0;
+}
+
+.codebox pre {
+    margin: 0;
+    overflow: auto;
+    font: 0.9em Monaco, "Andale Mono", "Courier New", Courier, monospace;
+    line-height: 1.3;
+    white-space: pre-wrap;
+}
+
+code {
+    font-family: Monaco, "Andale Mono", "Courier New", Courier, monospace;
+    background: var(--bg-main);
+    border: 1px solid var(--surface-border);
+    border-radius: 3px;
+    padding: 0 0.2em;
+}
+
+.good,
+.comment {
+    color: var(--state-sticky);
+}
+
+.bad {
+    color: var(--state-locked);
+}

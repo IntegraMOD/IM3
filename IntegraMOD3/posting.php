@@ -1466,6 +1466,12 @@ if ($submit || $preview || $refresh)
 
 			$redirect_url = submit_post($mode, $post_data['post_subject'], $post_author_name, $post_data['topic_type'], $poll, $data, $update_message, ($update_message || $update_subject) ? true : false);
 
+			if (($mode == 'post' || $mode == 'reply' || $mode == 'quote') && !empty($data['post_id']) && defined('SOCIALNET_INSTALLED'))
+			{
+				include_once($phpbb_root_path . 'includes/functions_sn_follow.' . $phpEx);
+				sn_follow_notify_post(($mode == 'post') ? 'post' : 'reply', (int) $data['forum_id'], (int) $data['topic_id'], (int) $data['post_id'], ($post_data['post_subject'] !== '') ? $post_data['post_subject'] : $data['topic_title']);
+			}
+
 			if (function_exists('im3_process_mentions') && !empty($data['post_id']) && empty($GLOBALS['im3_mentions_sent'][(int) $data['post_id']]))
 			{
 				$mention_author = ($post_author_name !== '') ? $post_author_name : $user->data['username'];

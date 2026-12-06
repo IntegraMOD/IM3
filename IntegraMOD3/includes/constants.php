@@ -357,6 +357,15 @@ if(!defined('LIKES_TABLE'))
 	define('AL_LIKE_STATE_UNREAD',	1);
 	define('AL_LIKE_STATE_READ',	2);
 }
+if (!defined('AL_REACTION_LIKE'))
+{
+	define('AL_REACTION_LIKE',		1);
+	define('AL_REACTION_LOVE',		2);
+	define('AL_REACTION_AGREE',		3);
+	define('AL_REACTION_DISAGREE',	4);
+	define('AL_REACTION_ANGRY',		5);
+	define('AL_REACTION_SAD',		6);
+}
 // ajaxlike
 //-- mod : Paypal Donation --------------------------------------------------------
 define('DONATION_ITEM_TABLE',			$table_prefix . 'donation_item');

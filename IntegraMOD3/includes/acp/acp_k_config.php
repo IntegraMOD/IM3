@@ -51,12 +51,14 @@ class acp_k_config
 		}
 
 		$blocks_width 	= $config['blocks_width'];
+		$blocks_width_right = isset($config['blocks_width_right']) ? $config['blocks_width_right'] : $blocks_width;
 		$blocks_enabled = $config['blocks_enabled'];
 		$portal_version	= $config['portal_version'];
 		$portal_build	= $config['portal_build'];
 
 		$template->assign_vars(array(
 			'S_BLOCKS_WIDTH'    => $blocks_width,
+			'S_BLOCKS_WIDTH_RIGHT' => $blocks_width_right,
 			'S_BLOCKS_ENABLED'  => $blocks_enabled,
 			'S_PORTAL_VERSION'  => $portal_version,
 			'S_PORTAL_BUILD'    => $portal_build,
@@ -84,7 +86,10 @@ class acp_k_config
 				//$portal_version  = request_var('portal_version', '');
 				$portal_build    = request_var('portal_build', '');
 
+				$blocks_width_right = request_var('blocks_width_right', 0);
+
 				set_config('blocks_width', $blocks_width);
+				set_config('blocks_width_right', $blocks_width_right);
 				set_config('blocks_enabled', $blocks_enabled);
 				//set_config('portal_version', $portal_version);
 				set_config('portal_build', $portal_build);

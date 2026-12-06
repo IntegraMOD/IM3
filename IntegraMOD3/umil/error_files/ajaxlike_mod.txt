@@ -1,0 +1,50 @@
+phpBB Ajax Like Mod
+PHP Version: 8.5.6
+DBMS: MySQL(i) 8.0.46
+phpBB3 Version: 3.0.16
+
+Adding new config variable: ajaxlike_enable
+ERROR: Config variable ajaxlike_enable already exists.
+
+Adding new config variable: ajaxlike_guest_can_view
+ERROR: Config variable ajaxlike_guest_can_view already exists.
+
+Adding new config variable: ajaxlike_alter_mode
+ERROR: Config variable ajaxlike_alter_mode already exists.
+
+Adding new config variable: ajaxlike_allow_unlike
+ERROR: Config variable ajaxlike_allow_unlike already exists.
+
+Adding new config variable: ajaxlike_list_in_profile
+ERROR: Config variable ajaxlike_list_in_profile already exists.
+
+Adding new config variable: ajaxlike_profile_num
+ERROR: Config variable ajaxlike_profile_num already exists.
+
+Adding new config variable: ajaxlike_notify
+ERROR: Config variable ajaxlike_notify already exists.
+
+Adding new config variable: ajaxlike_notify_interval
+ERROR: Config variable ajaxlike_notify_interval already exists.
+
+Adding new permission option: a_ajaxlike_mod
+ERROR: Permission option a_ajaxlike_mod already exists.
+
+Adding new permission option: f_ajaxlike_mod
+ERROR: Permission option f_ajaxlike_mod already exists.
+
+Adding new permission option: u_ajaxlike_mod
+ERROR: Permission option u_ajaxlike_mod already exists.
+
+Adding acp module: phpBB Ajax Like
+ERROR: The parent category specified for this module does not exist.
+
+Adding acp module: ACP_AJAXLIKE_CONFIG_TITLE
+ERROR: The parent category specified for this module does not exist.
+
+Adding a new column named show_likes to table phpbb_users
+ERROR: The column show_likes already exists on table phpbb_users.
+
+Adding a key named post_user to table phpbb_likes
+SQL ERROR Duplicate key name 'post_user'
+

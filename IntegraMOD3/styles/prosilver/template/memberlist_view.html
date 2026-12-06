@@ -4,7 +4,7 @@
 
 <form method="post" action="{S_PROFILE_ACTION}" id="viewprofile">
 <div class="panel bg1<!-- IF S_ONLINE --> online<!-- ENDIF -->">
-	<div class="inner">
+	<div class="inner"><span class="corners-top"><span></span></span>
 
 	<!-- IF AVATAR_IMG -->
 		<dl class="left-box">
@@ -48,13 +48,20 @@
 				<!-- ENDIF -->
 			<!-- ENDIF -->
 		<!-- ENDIF -->
+				<!-- IF S_SN_FOLLOW_ENABLED -->
+				<dt>{L_SN_FRIENDS}:</dt> <dd><!-- IF U_SN_FRIENDS_LIST --><a href="{U_SN_FRIENDS_LIST}" data-sn-follow-list="{U_SN_FRIENDS_LIST}" data-list-title="{L_SN_FRIENDS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{TOTAL_FRIENDS}</a><!-- ELSE -->{TOTAL_FRIENDS}<!-- ENDIF --></dd>
+				<dt>{L_SN_FOLLOWERS}:</dt> <dd><!-- IF U_SN_FOLLOWERS_LIST --><a href="{U_SN_FOLLOWERS_LIST}" data-sn-follow-list="{U_SN_FOLLOWERS_LIST}" data-list-title="{L_SN_FOLLOWERS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{TOTAL_FOLLOWERS}</a><!-- ELSE -->{TOTAL_FOLLOWERS}<!-- ENDIF --></dd>
+				<!-- IF U_SN_FOLLOW or U_SN_UNFOLLOW -->
+				<dt>&nbsp;</dt> <dd><!-- IF U_SN_FOLLOW --><a href="{U_SN_FOLLOW}"><strong>{L_SN_FOLLOW}</strong></a><!-- ELSE --><a href="{U_SN_UNFOLLOW}"><strong>{L_SN_UNFOLLOW}</strong></a><!-- ENDIF --></dd>
+				<!-- ENDIF -->
+				<!-- ENDIF -->
 	</dl>
 
-	</div>
+	<span class="corners-bottom"><span></span></span></div>
 </div>
 
 <div class="panel bg2">
-	<div class="inner">
+	<div class="inner"><span class="corners-top"><span></span></span>
 	<div class="column1">
 
 		<h3>{L_CONTACT_USER} {USERNAME}</h3>
@@ -134,18 +141,18 @@
 			<!-- ENDIF -->
 		</dl>
 	</div>
-	</div>
+	<span class="corners-bottom"><span></span></span></div>
 </div>
 
 <!-- IF SIGNATURE -->
 <div class="panel bg1">
-	<div class="inner">
+	<div class="inner"><span class="corners-top"><span></span></span>
 
 		<h3>{L_SIGNATURE}</h3>
 
-		<div class="postbody"><div class="signature" style="border-top:none; margin-top: 0;">{SIGNATURE}</div></div>
+		style="border-top:none; margin-top: 0;">{SIGNATURE}</div></div>
 
-	</div>
+			<span class="corners-bottom"><span></span></span></div>
 </div>
 <!-- ENDIF -->
 <!-- ajaxlike -->

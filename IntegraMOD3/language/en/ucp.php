@@ -426,7 +426,7 @@ $lang = array_merge($lang, array(
 
 	'UCP'						=> 'User Control Panel',
 	'UCP_ACTIVATE'				=> 'Activate account',
-	'UCP_ADMIN_ACTIVATE'		=> 'Please note that you will need to enter a valid e-mail address before your account is activated. The administrator will review your account and if approved you will receive an e-mail at the address you specified.',
+	'UCP_ADMIN_ACTIVATE'		=> 'Account activation: after you register, an administrator reviews the account. If it is approved, the activation message is sent to the e-mail address you entered.',
 	'UCP_AIM'					=> 'AOL Instant Messenger',
 	'UCP_ATTACHMENTS'			=> 'Attachments',
 	'UCP_COPPA_BEFORE'			=> 'Before %s',
@@ -438,7 +438,7 @@ $lang = array_merge($lang, array(
 	'UCP_DIGESTS_FORUMS_SELECTION'		=> 'Forums Selection',
 	'UCP_DIGESTS_POST_FILTERS'			=> 'Post Filters',
 	// End phpBB Digests Mod
-	'UCP_EMAIL_ACTIVATE'		=> 'Please note that you will need to enter a valid e-mail address before your account is activated. You will receive an e-mail at the address you provide that contains an account activation link.',
+	'UCP_EMAIL_ACTIVATE'		=> 'Account activation: after you register, an activation link is sent to the e-mail address you entered.',
 	'UCP_ICQ'					=> 'ICQ number',
 	'UCP_JABBER'				=> 'Jabber address',
 

@@ -104,9 +104,32 @@ else if (preg_match('#^/page([0-9]{1,8})(?:-([^/]*))?/?$#', $path, $match))
 }
 else if (preg_match('#^/([a-z0-9][a-z0-9+-]{0,79})/?$#', $path, $match))
 {
+	// A real directory (for example /stk/) must not be rendered as a static page.
+	// The board template's relative stylesheets would resolve under that path and
+	// the inline sprite sheet would paint with no CSS.
+	$named = strtolower($match[1]);
+	$named_dir = __DIR__ . DIRECTORY_SEPARATOR . $named;
+
+	if (is_dir($named_dir))
+	{
+		$index = $named_dir . DIRECTORY_SEPARATOR . 'index.php';
+
+		if (is_file($index))
+		{
+			// Use the browser path, not SCRIPT_NAME. An internal rewrite leaves
+			// SCRIPT_NAME pointing at this router, so a Location built from it
+			// can miss the real directory.
+			$location = rtrim($path, '/') . '/index.php';
+			header('Location: ' . $location, true, 302);
+			exit;
+		}
+
+		im3_seo_router_404();
+	}
+
 	// Name-based static page address, for example /chat
 	$type = 'page-name';
-	$slug = strtolower($match[1]);
+	$slug = $named;
 }
 else if (preg_match('#^/search-(newposts|egosearch|unanswered|unreadposts|active-topics)\.html$#', $path, $match))
 {

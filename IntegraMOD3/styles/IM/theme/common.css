@@ -396,6 +396,12 @@ p.right {
 	border-radius: 0 0 7px 7px;
 }
 
+.panel > .inner::after {
+	content: "";
+	display: block;
+	clear: both;
+}
+
 .panel.no-topics {
 	padding: 48px 0;
 	text-align: center;
@@ -1309,6 +1315,8 @@ div.menu ul.menu li.menu-item.active > .submenu {
 }
 
 .im_menu {
+	position: relative;
+	z-index: 100;
 	display: block;
 	margin-left: 20px;	
 }
@@ -1360,7 +1368,51 @@ div.menu ul.menu li.menu-item.active > .submenu {
 	clip-path: polygon(50% 80%, 0 20%, 100% 20%);	
 }
 
-
+.im-dropdown {
+	vertical-align: top;
+	outline: none;
+	z-index: 100;
+	margin-bottom: 12px;
+}
+.im-dropdown::after {
+	display: none;
+}
+.im-dropdown .im-dropdown-toggle::after {
+	content: "\25BF";
+	float: right;
+}
+.im-dropdown .im-dropdown-toggle {
+	display: block;
+	box-sizing: border-box;
+	width: 170px;
+	line-height: 1.3em;
+	font-size: 1.2em;
+	padding: 5px 10px 7px 10px;
+	border-radius: 7px 5px 0 0;
+	cursor: pointer;
+}
+.im-dropdown .im-dropdown-menu {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 99;
+	min-width: 230px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-radius: 0 0 5px 5px;
+}
+.im-dropdown:hover .im-dropdown-menu, .im-dropdown:focus-within .im-dropdown-menu {
+	display: block;
+}
+.im-dropdown .im-dropdown-menu a {
+	display: block;
+	padding: 6px 10px;
+	font-size: 1.2em;
+	text-decoration: none;
+	white-space: nowrap;
+}
 
 
 .img-span {

@@ -2820,7 +2820,8 @@ CREATE TABLE [phpbb_likes] (
 	[user_id] [int] DEFAULT (0) NOT NULL ,
 	[like_date] [int] DEFAULT (0) NOT NULL ,
 	[like_state] [int] DEFAULT (0) NOT NULL ,
-	[like_read] [int] DEFAULT (0) NOT NULL 
+	[like_read] [int] DEFAULT (0) NOT NULL ,
+	[reaction_type] [int] DEFAULT (1) NOT NULL 
 )GO
 
 ALTER TABLE [phpbb_likes] WITH NOCHECK ADD 
@@ -2828,6 +2829,12 @@ ALTER TABLE [phpbb_likes] WITH NOCHECK ADD
 	(
 		[like_id]
 	)
+GO
+
+CREATE  INDEX [post_user] ON [phpbb_likes]([post_id], [user_id])
+GO
+
+CREATE  INDEX [post_reaction] ON [phpbb_likes]([post_id], [reaction_type])
 GO
 
 
@@ -4470,6 +4477,27 @@ GO
 
 
 /*
+	Table: 'phpbb_sn_followers'
+*/
+CREATE TABLE [phpbb_sn_followers] (
+	[user_id] [int] DEFAULT (0) NOT NULL ,
+	[follower_id] [int] DEFAULT (0) NOT NULL ,
+	[follow_time] [int] DEFAULT (0) NOT NULL 
+)GO
+
+ALTER TABLE [phpbb_sn_followers] WITH NOCHECK ADD 
+	CONSTRAINT [PK_phpbb_sn_followers] PRIMARY KEY  CLUSTERED 
+	(
+		[user_id],
+		[follower_id]
+	)
+GO
+
+CREATE  INDEX [follower_id] ON [phpbb_sn_followers]([follower_id])
+GO
+
+
+/*
 	Table: 'phpbb_sn_im'
 */
 CREATE TABLE [phpbb_sn_im] (
@@ -4742,7 +4770,8 @@ CREATE TABLE [phpbb_sn_users] (
 	[profile_views] [int] DEFAULT (0) NOT NULL ,
 	[profile_last_change] [int] DEFAULT (0) NOT NULL ,
 	[sn_privacy_level] [int] DEFAULT (0) NOT NULL ,
-	[sn_allow_friend_requests] [int] DEFAULT (1) NOT NULL 
+	[sn_allow_friend_requests] [int] DEFAULT (1) NOT NULL,
+	[sn_allow_followers] [int] DEFAULT (1) NOT NULL 
 )GO
 
 ALTER TABLE [phpbb_sn_users] WITH NOCHECK ADD 

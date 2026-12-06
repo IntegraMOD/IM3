@@ -129,6 +129,16 @@
         </dl>
         <!-- ENDIF -->
 
+        <!-- IF S_PUSH_ALLOW_WEB_PROFILE or S_PUSH_ALLOW_SMS_PROFILE -->
+        <dl>
+            <dt><label>{L_USER_PUSH_PROFILE}:</label></dt>
+            <dd>
+                <!-- IF S_PUSH_ALLOW_WEB_PROFILE --><label><input type="checkbox" class="radio" name="user_push_web_profile" value="1" <!-- IF USER_PUSH_WEB_PROFILE -->checked="checked"<!-- ENDIF --> /> {L_WEB_PUSH}</label> &nbsp;<!-- ENDIF -->
+                <!-- IF S_PUSH_ALLOW_SMS_PROFILE --><label><input type="checkbox" class="radio" name="user_push_sms_profile" value="1" <!-- IF USER_PUSH_SMS_PROFILE -->checked="checked"<!-- ENDIF --> /> {L_SMS_PUSH}</label><!-- ENDIF -->
+            </dd>
+        </dl>
+        <!-- ENDIF -->
+
         <!-- IF S_PUSH_ALLOW_WEB_ANNOUNCE or S_PUSH_ALLOW_SMS_ANNOUNCE -->
         <dl>
             <dt><label>{L_USER_PUSH_ANNOUNCE}:</label></dt>

@@ -1698,7 +1698,10 @@ CREATE TABLE phpbb_likes (
 	like_date int(11) DEFAULT '0' NOT NULL,
 	like_state int(10) UNSIGNED DEFAULT '0' NOT NULL,
 	like_read int(10) UNSIGNED DEFAULT '0' NOT NULL,
-	PRIMARY KEY (like_id)
+	reaction_type tinyint(1) DEFAULT '1' NOT NULL,
+	PRIMARY KEY (like_id),
+	KEY post_user (post_id, user_id),
+	KEY post_reaction (post_id, reaction_type)
 );
 
 
@@ -2637,6 +2640,16 @@ CREATE TABLE phpbb_sn_fms_users_group (
 );
 
 
+# Table: 'phpbb_sn_followers'
+CREATE TABLE phpbb_sn_followers (
+	user_id mediumint(8) UNSIGNED DEFAULT '0' NOT NULL,
+	follower_id mediumint(8) UNSIGNED DEFAULT '0' NOT NULL,
+	follow_time int(11) UNSIGNED DEFAULT '0' NOT NULL,
+	PRIMARY KEY (user_id, follower_id),
+	KEY follower_id (follower_id)
+);
+
+
 # Table: 'phpbb_sn_im'
 CREATE TABLE phpbb_sn_im (
 	im_id int(10) UNSIGNED NOT NULL auto_increment,
@@ -2795,6 +2808,7 @@ CREATE TABLE phpbb_sn_users (
 	profile_last_change int(11) UNSIGNED DEFAULT '0' NOT NULL,
 	sn_privacy_level int(1) UNSIGNED DEFAULT '0' NOT NULL,
 	sn_allow_friend_requests int(1) UNSIGNED DEFAULT '1' NOT NULL,
+	sn_allow_followers int(1) UNSIGNED DEFAULT '1' NOT NULL,
 	PRIMARY KEY (user_id)
 );
 

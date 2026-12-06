@@ -34,9 +34,9 @@ include($phpbb_root_path . 'includes/functions_display.' . $phpEx);
 $user->session_begin();
 $auth->acl($user->data);
 $user->setup();
+$user->add_lang('portal/kiss_common');
 
-// Stargate Portal
-if (!STARGATE)
+if (empty($config['show_rules']) || !$auth->acl_get('u_rules'))
 {
 	redirect(append_sid("{$phpbb_root_path}index.$phpEx"));
 }

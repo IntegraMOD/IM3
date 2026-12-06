@@ -39,6 +39,7 @@ $lang = array_merge($lang, array(
     'PUSH_ALLOW_NEW_POST' => 'Benachrichtigungen über neue Beiträge',
     'PUSH_ALLOW_NEW_POST_EXPLAIN' => 'Standardmäßig nur für das Team. Gründer, Administratoren und Moderatoren dieses Forums erhalten freigegebene und nicht freigegebene Beiträge. Ausgewählte Gruppen erhalten nur freigegebene Beiträge in Foren, die sie lesen dürfen.',
     'PUSH_ALLOW_MENTION' => 'Erwähnungs-Benachrichtigungen',
+    'PUSH_ALLOW_PROFILE' => 'Benachrichtigungen über Profilaktualisierungen',
     'ACP_PUSH_AUDIENCE' => 'Benachrichtigungsempfänger',
     'PUSH_REGISTER_MODS' => 'Moderatoren einschließen',
     'PUSH_REGISTER_MODS_EXPLAIN' => 'Administratoren und Gründer erhalten Registrierungsbenachrichtigungen immer. Aktivieren Sie diese Option, um Moderatoren einzuschließen.',

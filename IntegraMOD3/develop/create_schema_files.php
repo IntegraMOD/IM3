@@ -785,6 +785,12 @@ foreach ($supported_dbms as $dbms)
 					trigger_error("Index name '${table_name}_$key_name' on table '$table_name' is too long. The maximum is 40 characters.", E_USER_ERROR);
 				}
 
+				// FULLTEXT keys are MySQL only
+				if ($key_data[0] == 'FULLTEXT' && strpos($dbms, 'mysql') !== 0)
+				{
+					continue;
+				}
+
 				switch ($dbms)
 				{
 					case 'mysql_40':
@@ -795,7 +801,7 @@ foreach ($supported_dbms as $dbms)
 						$line .= ($key_data[0] == 'FULLTEXT') ? "\tFULLTEXT KEY" : '';
 						foreach ($key_data[1] as $key => $col_name)
 						{
-							if ($key_data[0] != 'FULLTEXT' && isset($modded_array[$col_name]))
+							if (isset($modded_array[$col_name]))
 							{
 								switch ($modded_array[$col_name])
 								{
@@ -810,10 +816,6 @@ foreach ($supported_dbms as $dbms)
 					break;
 
 					case 'firebird':
-						if ($key_data[0] == 'FULLTEXT')
-						{
-							continue 2;
-						}
 						$line .= ($key_data[0] == 'INDEX') ? 'CREATE INDEX' : '';
 						$line .= ($key_data[0] == 'UNIQUE') ? 'CREATE UNIQUE INDEX' : '';
 
@@ -821,10 +823,6 @@ foreach ($supported_dbms as $dbms)
 					break;
 
 					case 'mssql':
-						if ($key_data[0] == 'FULLTEXT')
-						{
-							continue 2;
-						}
 						$line .= ($key_data[0] == 'INDEX') ? 'CREATE  INDEX' : '';
 						$line .= ($key_data[0] == 'UNIQUE') ? 'CREATE  UNIQUE  INDEX' : '';
 						$line .= " [{$key_name}] ON [{$table_name}]([" . implode('], [', $key_data[1]) . "])\n";
@@ -832,7 +830,7 @@ foreach ($supported_dbms as $dbms)
 					break;
 
 					case 'oracle':
-						if ($key_data[0] == 'UNIQUE' || $key_data[0] == 'FULLTEXT')
+						if ($key_data[0] == 'UNIQUE')
 						{
 							continue 2;
 						}
@@ -844,10 +842,6 @@ foreach ($supported_dbms as $dbms)
 					break;
 
 					case 'sqlite':
-						if ($key_data[0] == 'FULLTEXT')
-						{
-							continue 2;
-						}
 						$line .= ($key_data[0] == 'INDEX') ? 'CREATE INDEX' : '';
 						$line .= ($key_data[0] == 'UNIQUE') ? 'CREATE UNIQUE INDEX' : '';
 
@@ -855,10 +849,6 @@ foreach ($supported_dbms as $dbms)
 					break;
 
 					case 'postgres':
-						if ($key_data[0] == 'FULLTEXT')
-						{
-							continue 2;
-						}
 						$line .= ($key_data[0] == 'INDEX') ? 'CREATE INDEX' : '';
 						$line .= ($key_data[0] == 'UNIQUE') ? 'CREATE UNIQUE INDEX' : '';
 
@@ -2793,8 +2783,13 @@ function get_schema_struct()
 			'like_date'				=> array('INT:11', 0),
 			'like_state'			=> array('UINT', 0),
 			'like_read'				=> array('UINT', 0),
+			'reaction_type'			=> array('TINT:1', 1),
 		),
 		'PRIMARY_KEY'	=> 'like_id',
+		'KEYS'			=> array(
+			'post_user'				=> array('INDEX', array('post_id', 'user_id')),
+			'post_reaction'			=> array('INDEX', array('post_id', 'reaction_type')),
+		),
 	);
 
 	$schema_data['phpbb_log'] = array(
@@ -3807,6 +3802,18 @@ function get_schema_struct()
 		),
 	);
 
+	$schema_data['phpbb_sn_followers'] = array(
+		'COLUMNS'		=> array(
+			'user_id'		=> array('UINT', 0),
+			'follower_id'	=> array('UINT', 0),
+			'follow_time'	=> array('TIMESTAMP', 0),
+		),
+		'PRIMARY_KEY'	=> array('user_id', 'follower_id'),
+		'KEYS'			=> array(
+			'follower_id'	=> array('INDEX', 'follower_id'),
+		),
+	);
+
 	$schema_data['phpbb_sn_im'] = array(
 		'COLUMNS'	 => array(
 			'im_id'				 => array('UINT', NULL, 'auto_increment'),
@@ -3979,6 +3986,7 @@ function get_schema_struct()
 			'profile_last_change'		 => array('UINT:11', 0),
 			'sn_privacy_level'			 => array('UINT:1', 0),
 			'sn_allow_friend_requests'	 => array('UINT:1', 1),
+			'sn_allow_followers'	 => array('UINT:1', 1),
 		),
 		'PRIMARY_KEY'	 => array('user_id'),
 	);

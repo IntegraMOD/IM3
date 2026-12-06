@@ -465,12 +465,12 @@ $lang = array_merge($lang, array(
 
 	'UCP'						=> 'Persönlicher Bereich',
 	'UCP_ACTIVATE'				=> 'Benutzerkonto aktivieren',
-	'UCP_ADMIN_ACTIVATE'		=> 'Bitte beachte, dass du eine gültige E-Mail-Adresse angeben musst, bevor dein Benutzerkonto aktiviert wird. Ein Administrator wird dein Benutzerkonto überprüfen und wenn er es freigibt, erhältst du eine Nachricht an die angegebene E-Mail-Adresse.',
+	'UCP_ADMIN_ACTIVATE'		=> 'Kontoaktivierung: Nach der Registrierung prüft ein Administrator dein Benutzerkonto. Bei Freigabe wird die Aktivierungsnachricht an die angegebene E-Mail-Adresse gesendet.',
 	'UCP_AIM'					=> 'AOL-Webname',
 	'UCP_ATTACHMENTS'			=> 'Dateianhänge',
 	'UCP_COPPA_BEFORE'			=> 'Vor dem %s',
 	'UCP_COPPA_ON_AFTER'		=> 'Am %s oder später',
-	'UCP_EMAIL_ACTIVATE'		=> 'Bitte beachte, dass du eine gültige E-Mail-Adresse angeben musst, bevor dein Benutzerkonto aktiviert wird. Du erhältst eine E-Mail an die angegebene Adresse, in der ein Aktivierungs-Schlüssel enthalten ist.',
+	'UCP_EMAIL_ACTIVATE'		=> 'Kontoaktivierung: Nach der Registrierung wird ein Aktivierungslink an die angegebene E-Mail-Adresse gesendet.',
 	'UCP_ICQ'					=> 'ICQ-Nummer',
 	'UCP_JABBER'				=> 'Jabber-ID',
 

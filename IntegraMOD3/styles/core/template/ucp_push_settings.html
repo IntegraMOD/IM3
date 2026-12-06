@@ -228,6 +228,24 @@
 						</div>
 					<!-- ENDIF -->
 
+					<!-- IF S_PUSH_ALLOW_WEB_PROFILE or S_PUSH_ALLOW_SMS_PROFILE -->
+						<div class="ucp-form-row">
+							<p class="ucp-form-label">{L_USER_PUSH_PROFILE}:</p>
+							<div class="ucp-form-inline">
+								<!-- IF S_PUSH_ALLOW_WEB_PROFILE -->
+									<label>
+										<input type="checkbox" class="radio" name="user_push_web_profile" value="1" <!-- IF USER_PUSH_WEB_PROFILE -->checked="checked"<!-- ENDIF --> /> {L_WEB_PUSH}
+									</label>
+								<!-- ENDIF -->
+								<!-- IF S_PUSH_ALLOW_SMS_PROFILE -->
+									<label>
+										<input type="checkbox" class="radio" name="user_push_sms_profile" value="1" <!-- IF USER_PUSH_SMS_PROFILE -->checked="checked"<!-- ENDIF --> /> {L_SMS_PUSH}
+									</label>
+								<!-- ENDIF -->
+							</div>
+						</div>
+					<!-- ENDIF -->
+
 					<!-- IF S_PUSH_ALLOW_WEB_ANNOUNCE or S_PUSH_ALLOW_SMS_ANNOUNCE -->
 						<div class="ucp-form-row">
 							<p class="ucp-form-label">{L_USER_PUSH_ANNOUNCE}:</p>

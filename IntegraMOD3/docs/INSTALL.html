@@ -1,46 +1,41 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" dir="ltr" lang="en" xml:lang="en">
+<!DOCTYPE html>
+<html dir="ltr" lang="en" data-style-color="blue" data-bs-theme="light">
 <head>
-
-<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-<meta http-equiv="content-style-type" content="text/css" />
-<meta http-equiv="content-language" content="en" />
-<meta http-equiv="imagetoolbar" content="no" />
-<meta name="resource-type" content="document" />
-<meta name="distribution" content="global" />
-<meta name="copyright" content="phpBB Group" />
-<meta name="keywords" content="" />
-<meta name="description" content="phpBB 3.0.x Installation, updating and conversion informations" />
-<title>phpBB3 &bull; Install</title>
-
-<link href="stylesheet.css" rel="stylesheet" type="text/css" media="screen, projection" />
-
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="phpBB 3.0.x Installation, updating and conversion informations" />
+	<title>Install</title>
+	<link href="../styles/core/theme/colors.css" rel="stylesheet" />
+	<link href="../styles/core/theme/common.css" rel="stylesheet" />
+	<link href="../styles/core/theme/components.css" rel="stylesheet" />
+	<link href="../styles/core/theme/responsive.css" rel="stylesheet" />
+	<link href="guidelines.css" rel="stylesheet" />
 </head>
-
-<body id="phpbb" class="section-docs">
-
+<body id="phpbb" class="section-docs" data-style-color="blue" data-bs-theme="light">
 <div id="wrap">
-	<a id="top" name="top" accesskey="t"></a>
-	<div id="page-header">
-		<div class="headerbar">
-			<div class="inner"><span class="corners-top"><span></span></span>
-
-			<div id="doc-description">
-				<a href="../index.php" id="logo"><img src="site_logo.gif" alt="" /></a>
-				<h1>IntegraMOD 3.0.15 Install</h1>
-				<p>IntegraMOD 3.0.15 Installation, updating and conversion informations</p>
-				<p style="display: none;"><a href="#start_here">Skip</a></p>
+	<a id="top"></a>
+	<header class="site-header">
+		<div class="site-header-inner">
+			<div id="site-description">
+				<div class="logo-container">
+					<a href="../index.php" id="logo"><img src="logo_3.svg" alt="" /></a>
+				</div>
+				<div class="site-text">
+					<h1>Install</h1>
+					<p>IntegraMOD installation, updating and conversion information</p>
+					<p class="skiplink"><a href="#start_here">Skip</a></p>
+				</div>
 			</div>
-
-			<span class="corners-bottom"><span></span></span></div>
 		</div>
-	</div>
-
-	<a name="start_here"></a>
-
-	<div id="page-body">
-
-<!-- BEGIN DOCUMENT -->
+	</header>
+	<nav class="navbar" aria-label="Document">
+		<div class="navbar-inner">
+			<a href="../index.php">Board index</a>
+		</div>
+	</nav>
+	<main id="page-content">
+	<div class="doc-hero">
+	<a id="start_here"></a>
 
 <p><strong>Please read this document completely before proceeding with installation, updating or converting.</strong></p>
 
@@ -48,12 +43,7 @@
 
 <p>A basic overview of running phpBB3 can be found in the accompanying <a href="README.html">README</a> file. Please ensure you read that document in addition to this! For more detailed information on using, installing, updating and converting phpBB3 you should read <a href="https://www.phpbb.com/support/documentation/3.0/">the documentation</a> available online.</p>
 
-<h1>Install</h1>
-
-	<div class="paragraph menu">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
+	<nav class="doc-toc doc-hero-section" aria-label="Contents">
 
 <ol>
 	<li><a href="#quickinstall">Quick install</a></li>
@@ -86,19 +76,10 @@
 	<li><a href="#disclaimer">Copyright and disclaimer</a></li>
 </ol>
 
-		</div>
+		</nav>
 
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
-	<a name="quickinstall"></a><h2>1. Quick install</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
+		<section class="doc-hero-section doc-section">
+		<a name="quickinstall"></a><h2>1. Quick install</h2>
 
 	<p>If you have basic knowledge of using FTP and are sure your hosting service or server will run phpBB3 you can use these steps to quickly get started. For a more detailed explanation you should skip this and go to <a href="#require">section 2</a> below.</p>
 
@@ -116,21 +97,11 @@
 
 	<p>If you experienced problems or do not know how to proceed with any of the steps above please read the rest of this document.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 	<a name="require"></a><h2>2. Requirements</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>phpBB 3.0.x has a few requirements which must be met before you are able to install and use it.</p>
 
@@ -162,21 +133,11 @@
 
 	<p>If your server or hosting account does not meet the requirements above then you will be unable to install phpBB 3.0.x.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 	<a name="install"></a><h2>3. New installation</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>Installation of phpBB3 will vary according to your server and database. If you have <em>shell access</em> to your account (via telnet or ssh for example) you may want to upload the entire phpBB3 archive (in binary mode!) to a directory on your host and unarchive it there.</p>
 
@@ -242,21 +203,11 @@
 
 	<p>At this point if you are converting from phpBB 2.0.x, you should refer to the <a href="#convert">conversion steps</a> for further information. If not, you should remove the install directory from your server as you will only be able to access the Administration Control Panel whilst it is present.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 	<a name="update"></a><h2>4. Updating from stable releases of phpBB 3.0.x</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 <p>If you are currently using a stable release of phpBB3, updating to this version is straightforward. You would have downloaded one of four packages and your choice determines what you need to do. <strong>Note</strong>: Before updating, we heavily recommend you do a <em>full backup of your database and existing phpBB3 files</em>! If you are unsure how to achieve this please ask your hosting provider for advice.</p>
 
@@ -318,21 +269,11 @@
 
 	<p>These update methods will only update the standard styles, <code>prosilver</code> and <code>subsilver2</code>, any other styles you have installed for your board will usually also need to be updated.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 	<a name="convert"></a><h2>5. Conversion from phpBB 2.0.x to phpBB 3.0.x</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 <p>This paragraph explains the steps necessary to convert your existing phpBB2 installation to phpBB3.</p>
 
@@ -380,22 +321,11 @@
 
 	<p><strong>Smilies</strong> During the conversion you might see warnings about image files where the copying failed. This can happen if the old board's smilies have the same file names as those on the new board. Copy those files manually after the conversion, if you want to continue using the old smilies.</p>
 
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		</div>
-
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 	<a name="postinstall"></a><h2>6. Important (security related) post-Install tasks for all installation methods</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>Once you have successfully installed phpBB3 you <strong>MUST</strong> ensure you remove the entire <code>install/</code> directory. Leaving the install directory in place is a <em>very serious potential security issue</em> which may lead to deletion or alteration of files, etc. Please note that until this directory is removed, phpBB will not operate and a warning message will be displayed. Beyond this <strong>essential</strong> deletion, you may also wish to delete the docs/ directory if you wish.</p>
 
@@ -419,57 +349,37 @@
 
 	<p>For <strong>Apache</strong> there are <code>.htaccess</code> files already in place to do this for you. Similarly, for <strong>Windows</strong> based servers using <strong>IIS</strong> there are <code>web.config</code> files already in place to do this for you. For other webservers, you will have to adjust the configuration yourself. Sample files for <strong>nginx</strong> and <strong>lighttpd</strong> to help you get started may be found in <code>docs/</code> directory.</p>
 
-		</div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="anti_spam"></a><h2>7. Anti-Spam Measures</h2>
-		
-		<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 	<p>Like any online site that allows user input, your board could be subject to unwanted posts; often referred to as <a href="http://en.wikipedia.org/wiki/Forum_spam">forum spam</a>. The vast majority of these attacks will be from automated computer programs known as <a href="http://en.wikipedia.org/wiki/Spambot">spambots</a>. The attacks, generally, are not personal as the spammers are just trying to find accessible targets. phpBB has a number of anti-spam measures built in, including a range of CAPTCHAs. However, administrators are strongly urged to read and follow the advice for <a href="https://www.phpbb.com/support/spam/">Preventing Spam in phpBB</a> as soon as possible after completing the installation of your board.</p>
-		</div>
 
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 
-		<span class="corners-bottom"><span></span></span></div>
-	</div>
-
-	<hr />
-
+	<section class="doc-hero-section doc-section">
 <a name="disclaimer"></a><h2>8. Copyright and disclaimer</h2>
-
-	<div class="paragraph">
-		<div class="inner"><span class="corners-top"><span></span></span>
-
-		<div class="content">
 
 	<p>This application is opensource software released under the <a href="http://opensource.org/licenses/gpl-2.0.php">GNU General Public License v2</a>. Please see the source code and <code>docs/</code> directory for more details. This package and its contents are Copyright &copy; <a href="https://www.phpbb.com/">phpBB Group</a>, All Rights Reserved.</p>
 
-		</div>
-
-		<div class="back2top"><a href="#wrap" class="top">Back to Top</a></div>
-
-		<span class="corners-bottom"><span></span></span></div>
+		<p class="back2top"><a href="#top">Back to Top</a></p>
+	</section>
 	</div>
-
-<!-- END DOCUMENT -->
-
-	<div id="page-footer">
-		<div class="version">&nbsp;</div>
+</main>
+<footer class="site-footer">
+	<nav class="footer-nav" aria-label="Footer">
+		<ul class="footer-navlist">
+			<li class="footer-arrow"><a href="#top">Back to top</a></li>
+			<li><a href="../index.php">Board index</a></li>
+			<li class="footer-arrow footer-arrow-end"><a href="#top">Back to top</a></li>
+		</ul>
+	</nav>
+	<div class="site-footer-inner">
+		<div class="copyright">IntegraMOD core documentation</div>
 	</div>
-</div></div>
-
-<div>
-	<a id="bottom" name="bottom" accesskey="z"></a>
+</footer>
 </div>
-
 </body>
 </html>

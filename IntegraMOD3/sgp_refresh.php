@@ -25,6 +25,7 @@ $phpbb_root_path = (defined('PHPBB_ROOT_PATH')) ? PHPBB_ROOT_PATH : './';
 $phpEx = substr(strrchr(__FILE__, '.'), 1);
 include($phpbb_root_path . 'common.'.$phpEx);
 include($phpbb_root_path . 'includes/acp/acp_modules.' . $phpEx);
+include($phpbb_root_path . 'includes/acp/acp_styles.' . $phpEx);
 include($phpbb_root_path . "includes/functions_admin.$phpEx");
 include($phpbb_root_path . 'includes/functions_display.' . $phpEx);
 
@@ -180,6 +181,80 @@ if ($user->data['is_registered'] && $auth->acl_get('a_') && $user->data['user_ty
 	}
 	$db->sql_freeresult($result);
 
+	//Refresh all styles imagesets
+	$imageset_definitions = array();
+	foreach (acp_styles::get_imageset_keys() as $key_array)
+	{
+		$imageset_definitions = array_merge($imageset_definitions, $key_array);
+	}
+	$imageset_definitions = array_flip($imageset_definitions);
+
+	$lang_dirs = array();
+	$sql = 'SELECT lang_dir
+		FROM ' . LANG_TABLE;
+	$result = $db->sql_query($sql);
+	while ($row = $db->sql_fetchrow($result))
+	{
+		$lang_dirs[] = $row['lang_dir'];
+	}
+	$db->sql_freeresult($result);
+
+	$sql = 'SELECT *
+		FROM ' . STYLES_IMAGESET_TABLE . '
+		WHERE imageset_id > 0';
+	$result = $db->sql_query($sql);
+
+	while ($imageset_row = $db->sql_fetchrow($result))
+	{
+		$imageset_id = (int) $imageset_row['imageset_id'];
+		$imageset_dir = "{$phpbb_root_path}styles/{$imageset_row['imageset_path']}/imageset/";
+
+		if (!file_exists($imageset_dir . 'imageset.cfg'))
+		{
+			$template->assign_block_vars('imageset_row', array(
+				'S_SGPRA_IMAGESET'			=> false,
+				'S_SGPRA_IMAGESET_DATA'		=> true,
+				'S_SGPRA_IMAGESET_LANG'		=> true,
+				'SGPRA_IMAGESET_ERROR'		=> "<br /> &nbsp;  &#187; &nbsp; " . $imageset_row['imageset_name'] . ' - ' . $user->lang['NO_INFO_FOUND'] . $imageset_dir . 'imageset.cfg',
+			));
+			$no_exeptions = false;
+			continue;
+		}
+
+		$sql_ary = sgp_parse_imageset_cfg($imageset_dir . 'imageset.cfg', $imageset_id, '', $imageset_definitions);
+
+		foreach ($lang_dirs as $lang_dir)
+		{
+			if (file_exists($imageset_dir . $lang_dir . '/imageset.cfg'))
+			{
+				$sql_ary = array_merge($sql_ary, sgp_parse_imageset_cfg($imageset_dir . $lang_dir . '/imageset.cfg', $imageset_id, $lang_dir, $imageset_definitions));
+			}
+		}
+
+		$db->sql_transaction('begin');
+
+		$sql = 'DELETE FROM ' . STYLES_IMAGESET_DATA_TABLE . '
+			WHERE imageset_id = ' . $imageset_id;
+		$db->sql_query($sql);
+
+		$db->sql_multi_insert(STYLES_IMAGESET_DATA_TABLE, $sql_ary);
+
+		$db->sql_transaction('commit');
+
+		add_log('admin', 'LOG_IMAGESET_REFRESHED', $imageset_row['imageset_name']);
+
+		$template->assign_block_vars('imageset_row', array(
+			'S_SGPRA_IMAGESET'			=> true,
+			'S_SGPRA_IMAGESET_DATA'		=> true,
+			'S_SGPRA_IMAGESET_LANG'		=> true,
+			'SGRA_IMAGESET_REFRESHED'	=> "<br /> &nbsp;  &#187; &nbsp; " . $imageset_row['imageset_name'] . $user->lang['REFRESHED'],
+		));
+	}
+	$db->sql_freeresult($result);
+
+	$cache->destroy('sql', STYLES_IMAGESET_DATA_TABLE);
+	$cache->destroy('imageset_site_logo_md5');
+
 	// purge cache
 	$cache->purge();
 
@@ -210,6 +285,50 @@ else
 }
 
 page_footer();
+
+	/**
+	* Parse an imageset.cfg into STYLES_IMAGESET_DATA_TABLE rows (logic from acp_styles imageset refresh)
+	*/
+	function sgp_parse_imageset_cfg($cfg_file, $imageset_id, $image_lang, $imageset_definitions)
+	{
+		$sql_ary = array();
+
+		foreach (parse_cfg_file($cfg_file) as $image_name => $value)
+		{
+			$value = (string) $value;
+			$image_height = $image_width = 0;
+
+			if (strpos($value, '*') !== false)
+			{
+				$parts = explode('*', $value);
+				$image_filename = $parts[0];
+				$image_height = isset($parts[1]) ? (int) $parts[1] : 0;
+				$image_width = isset($parts[2]) ? (int) $parts[2] : 0;
+			}
+			else
+			{
+				$image_filename = $value;
+			}
+
+			if (strncmp((string) $image_name, 'img_', 4) === 0 && $image_filename)
+			{
+				$image_name = substr((string) $image_name, 4);
+				if (isset($imageset_definitions[$image_name]))
+				{
+					$sql_ary[] = array(
+						'image_name'		=> (string) $image_name,
+						'image_filename'	=> (string) $image_filename,
+						'image_height'		=> (int) $image_height,
+						'image_width'		=> (int) $image_width,
+						'imageset_id'		=> (int) $imageset_id,
+						'image_lang'		=> (string) $image_lang,
+					);
+				}
+			}
+		}
+
+		return $sql_ary;
+	}
 
 	/**
 	* Destroys cached versions of template files

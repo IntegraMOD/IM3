@@ -47,6 +47,13 @@
 				<!-- ENDIF -->
 			<!-- ENDIF -->
 		<!-- ENDIF -->
+				<!-- IF S_SN_FOLLOW_ENABLED -->
+				<dt>{L_SN_FRIENDS}:</dt> <dd><!-- IF U_SN_FRIENDS_LIST --><a href="{U_SN_FRIENDS_LIST}" data-sn-follow-list="{U_SN_FRIENDS_LIST}" data-list-title="{L_SN_FRIENDS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{TOTAL_FRIENDS}</a><!-- ELSE -->{TOTAL_FRIENDS}<!-- ENDIF --></dd>
+				<dt>{L_SN_FOLLOWERS}:</dt> <dd><!-- IF U_SN_FOLLOWERS_LIST --><a href="{U_SN_FOLLOWERS_LIST}" data-sn-follow-list="{U_SN_FOLLOWERS_LIST}" data-list-title="{L_SN_FOLLOWERS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{TOTAL_FOLLOWERS}</a><!-- ELSE -->{TOTAL_FOLLOWERS}<!-- ENDIF --></dd>
+				<!-- IF U_SN_FOLLOW or U_SN_UNFOLLOW -->
+				<dt>&nbsp;</dt> <dd><!-- IF U_SN_FOLLOW --><a href="{U_SN_FOLLOW}"><strong>{L_SN_FOLLOW}</strong></a><!-- ELSE --><a href="{U_SN_UNFOLLOW}"><strong>{L_SN_UNFOLLOW}</strong></a><!-- ENDIF --></dd>
+				<!-- ENDIF -->
+				<!-- ENDIF -->
 	</dl>
 
 	<span class="corners-bottom"><span></span></span></div>
@@ -120,8 +127,14 @@
 
 </form>
 
-<!-- IF SN_MODULE_APPROVAL_ENABLED -->
-  <!-- INCLUDE socialnet/memberlist_viewprofile_friendlist.html -->
+<!-- IF SN_MODULE_APPROVAL_ENABLED && SN_FMS_BLOCK_FRIEND_IS_NOT_EMPTY -->
+<div class="panel bg1">
+    <div class="inner"><span class="corners-top"><span></span></span>
+        <h3>{L_SN_FAS_FRIEND_LIST}</h3>
+    {SN_FMS_BLOCK_FRIEND_CONTENT}<div class="clear"></div>
+    {SN_FMS_BLOCK_FRIEND_PAGINATION_STRING}<div class="clear"></div>
+    <span class="corners-bottom"><span></span></span></div>
+</div>
 <!-- ENDIF -->
 <!-- IF SN_MODULE_USERSTATUS_ENABLED && SN_MODULE_USERSTATUS_VIEWPROFILE_ENABLE -->      
   <!-- INCLUDE socialnet/userstatus_memberlist.html -->

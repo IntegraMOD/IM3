@@ -60,6 +60,11 @@ class phpbb_gallery
 		$auth->acl($user->data);
 		$user->setup($lang_sets);
 
+		if (isset($config['gallery_enable']) && !$config['gallery_enable'] && !defined('ADMIN_START'))
+		{
+			trigger_error('MODULE_NOT_ACCESS');
+		}
+
 		phpbb_gallery_url::_include('functions_phpbb', 'phpbb', 'includes/gallery/');
         // Ensure plugins class is available
         global $phpbb_root_path, $phpEx;

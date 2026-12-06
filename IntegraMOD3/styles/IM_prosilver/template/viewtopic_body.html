@@ -229,6 +229,44 @@
 			<!-- IF postrow.SIGNATURE --><div id="sig{postrow.POST_ID}" class="signature">{postrow.SIGNATURE}</div><!-- ENDIF -->
 		<!-- ENDIF -->
 			<!-- ajaxlike -->
+			<!-- IF S_AJAX_REACTIONS -->
+			<!-- IF (postrow.NO_OWN_POST and LIKE_ACCESS) or postrow.REACTION_TOTAL > 0 -->
+                <div class="ajaxlike_container ajaxlike-has-reactions" id="ajaxlike_content{postrow.POST_ID}">
+                    <div class="ajaxlike-reactions" data-ajaxreact-bar data-post-id="{postrow.POST_ID}" data-topic-id="{TOPIC_ID}" data-forum-id="{FORUM_ID}" data-like-from="{LIKE_FROM}" data-callback="{LIKE_CALLBACK}" data-allow-unlike="<!-- IF ALLOW_UNLIKE -->1<!-- ELSE -->0<!-- ENDIF -->">
+                        <!-- IF postrow.NO_OWN_POST and LIKE_ACCESS -->
+                        <div class="ajaxlike-react-picker">
+                            <button type="button" class="ajaxlike-react-toggle<!-- IF postrow.YOUR_REACTION --> is-active reaction-{postrow.YOUR_REACTION_KEY}<!-- ENDIF -->" data-ajaxreact-toggle aria-haspopup="true" aria-expanded="false">
+                                <!-- IF postrow.YOUR_REACTION -->
+                                <svg class="css-icon ajaxlike-icon" aria-hidden="true" focusable="false"><use href="#icon-reaction-{postrow.YOUR_REACTION_KEY}"></use></svg><span>{postrow.YOUR_REACTION_NAME}</span>
+                                <!-- ELSE -->
+                                <svg class="css-icon ajaxlike-icon" aria-hidden="true" focusable="false"><use href="#icon-reaction-like"></use></svg><span>{L_AL_REACT_TEXT}</span>
+                                <!-- ENDIF -->
+                            </button>
+                            <div class="ajaxlike-react-menu" role="menu" hidden>
+                                <!-- BEGIN reaction -->
+                                <button type="button" role="menuitem" class="ajaxlike-react-option reaction-{postrow.reaction.KEY}<!-- IF postrow.reaction.S_SELECTED --> is-selected<!-- ENDIF -->" data-ajaxreact-id="{postrow.reaction.ID}" title="{postrow.reaction.NAME}" aria-label="{postrow.reaction.NAME}"<!-- IF postrow.reaction.S_SELECTED and not ALLOW_UNLIKE --> disabled<!-- ENDIF -->>
+                                    <svg class="css-icon ajaxlike-icon" aria-hidden="true" focusable="false"><use href="#icon-reaction-{postrow.reaction.KEY}"></use></svg>
+                                </button>
+                                <!-- END reaction -->
+                                <!-- IF postrow.YOUR_REACTION and ALLOW_UNLIKE -->
+                                <button type="button" role="menuitem" class="ajaxlike-react-option ajaxlike-react-remove" data-ajaxreact-id="0" title="{L_AL_UNLIKE_TEXT}" aria-label="{L_AL_UNLIKE_TEXT}">&times;</button>
+                                <!-- ENDIF -->
+                            </div>
+                        </div>
+                        <!-- ENDIF -->
+                        <!-- IF postrow.REACTION_TOTAL > 0 -->
+                        <button type="button" class="ajaxlike-react-summary" data-ajaxreact-list data-list-title="{L_AL_REACTIONS_TEXT}" data-list-close="{L_CLOSE_WINDOW}">
+                            <!-- BEGIN reaction -->
+                            <!-- IF postrow.reaction.COUNT > 0 -->
+                            <span class="ajaxlike-react-count reaction-{postrow.reaction.KEY}" title="{postrow.reaction.NAME}"><svg class="css-icon ajaxlike-icon" aria-hidden="true" focusable="false"><use href="#icon-reaction-{postrow.reaction.KEY}"></use></svg>{postrow.reaction.COUNT}</span>
+                            <!-- ENDIF -->
+                            <!-- END reaction -->
+                        </button>
+                        <!-- ENDIF -->
+                    </div>
+                </div>
+			<!-- ENDIF -->
+			<!-- ELSE -->
 			<!-- IF postrow.TOTAL_LIKES > 0 -->
 			<hr />
 			<div class="ajaxlike_container" id="ajaxlike_content{postrow.POST_ID}">
@@ -254,6 +292,7 @@
 				</div>
 				<!-- ENDIF -->
 			<!-- ENDIF -->
+			<!-- ENDIF -->
 			<!-- ajaxlike -->
 
 		</div>
@@ -272,6 +311,11 @@
 		<dd>&nbsp;</dd>
 
 		<!-- IF postrow.POSTER_POSTS != '' --><dd><strong>{L_POSTS}:</strong> {postrow.POSTER_POSTS}</dd><!-- ENDIF -->
+		<!-- IF postrow.S_SN_FOLLOW_ENABLED -->
+		<dd class="sn-follow-stats"><strong>{L_SN_FRIENDS}:</strong> <!-- IF postrow.U_SN_FRIENDS_LIST --><a href="{postrow.U_SN_FRIENDS_LIST}" data-sn-follow-list="{postrow.U_SN_FRIENDS_LIST}" data-list-title="{L_SN_FRIENDS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{postrow.POSTER_FRIENDS}</a><!-- ELSE -->{postrow.POSTER_FRIENDS}<!-- ENDIF --></dd>
+		<dd class="sn-follow-stats"><strong>{L_SN_FOLLOWERS}:</strong> <!-- IF postrow.U_SN_FOLLOWERS_LIST --><a href="{postrow.U_SN_FOLLOWERS_LIST}" data-sn-follow-list="{postrow.U_SN_FOLLOWERS_LIST}" data-list-title="{L_SN_FOLLOWERS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{postrow.POSTER_FOLLOWERS}</a><!-- ELSE -->{postrow.POSTER_FOLLOWERS}<!-- ENDIF --></dd>
+		<!-- IF postrow.U_SN_FOLLOW --><dd class="sn-follow-action"><a href="{postrow.U_SN_FOLLOW}">{L_SN_FOLLOW}</a></dd><!-- ELSEIF postrow.U_SN_UNFOLLOW --><dd class="sn-follow-action"><a href="{postrow.U_SN_UNFOLLOW}">{L_SN_UNFOLLOW}</a></dd><!-- ENDIF -->
+		<!-- ENDIF -->
 		<!-- ajaxlike -->
 		<dd><strong>{L_AL_LIKE_COUNT_TEXT}:</strong> {postrow.LIKES} <!-- IF postrow.LIKES > 1 -->{L_AL_POSTS_TEXT}<!-- ELSE -->{L_AL_POST_TEXT}<!-- ENDIF --></dd>
 		<dd><strong>{L_AL_LIKED_COUNT_TEXT}:</strong> {postrow.LIKED} <!-- IF postrow.LIKED > 1 -->{L_AL_POSTS_TEXT}<!-- ELSE -->{L_AL_POST_TEXT}<!-- ENDIF --></dd>
@@ -416,6 +460,12 @@
 	<p>{LOGGED_IN_USER_LIST}</p>
 <!-- ENDIF -->
 <!-- ajaxlike -->
+<!-- IF S_AJAX_REACTIONS -->
+<link href="{ROOT_PATH}styles/prosilver/theme/ajaxlike_reactions.css" rel="stylesheet" type="text/css" />
+<!-- INCLUDE ajaxlike/reaction_sprite.html -->
+<script src="{ROOT_PATH}assets/js/ajaxlike_reactions.js" defer></script>
+<script src="{ROOT_PATH}assets/js/sn_follow.js" defer></script>
+<!-- ENDIF -->
 <script>
 // <![CDATA[
 jQuery(function() {

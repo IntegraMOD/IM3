@@ -226,6 +226,11 @@ for ($i = 0, $end = sizeof($post_list); $i < $end; ++$i)
 
 	$row =& $rowset[$post_list[$i]];
 
+	if (function_exists('im3_seo_register'))
+	{
+		im3_seo_register('t', $row['topic_id'], $row['topic_title']);
+	}
+
 	// Size the message to max length
 	if (($k_announce_item_max_length != 0) && (strlen($row['post_text']) > $k_announce_item_max_length))
 	{

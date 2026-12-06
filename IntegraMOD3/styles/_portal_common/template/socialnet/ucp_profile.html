@@ -30,6 +30,15 @@
                 <label><input type="radio" name="allow_friend_requests" value="0"<!-- IF SN_ALLOW_FRIEND_REQUESTS == 0 --> checked="checked"<!-- ENDIF --> /> {L_NO}</label>
             </dd>
         </dl>
+        <!-- IF S_SN_FOLLOW_AVAILABLE -->
+        <dl>
+            <dt><label>{L_SN_UP_ALLOW_FOLLOWERS}:</label></dt>
+            <dd>
+                <label><input type="radio" name="allow_followers" value="1"<!-- IF SN_ALLOW_FOLLOWERS == 1 --> checked="checked"<!-- ENDIF --> /> {L_YES}</label>
+                <label><input type="radio" name="allow_followers" value="0"<!-- IF SN_ALLOW_FOLLOWERS == 0 --> checked="checked"<!-- ENDIF --> /> {L_NO}</label>
+            </dd>
+        </dl>
+        <!-- ENDIF -->
       	<dl>
       		<dt><label for="hometown">{L_SN_UP_HOMETOWN}:</label></dt>
       		<dd><input type="text" name="hometown" id="hometown" value="{HOMETOWN}" maxlength="255" class="inputbox" /></dd>

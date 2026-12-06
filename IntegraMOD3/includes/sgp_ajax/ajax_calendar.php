@@ -28,8 +28,13 @@ if (!defined('IN_PHPBB'))
 */
 function get_repeat_dates()
 {
-    global $phpbb_root_path, $phpEx, $user, $auth;
-    
+    global $phpbb_root_path, $phpEx, $user, $auth, $config;
+
+    if (isset($config['calendar_enable']) && !$config['calendar_enable'])
+    {
+        return;
+    }
+
     // Start session management
     $user->session_begin();
     $auth->acl($user->data);

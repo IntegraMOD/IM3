@@ -42,6 +42,7 @@ class acp_calendar
                     'title'    => 'ACP_CALENDAR_SETTINGS',
                     'vars'    => array(
                         'legend1'                           => 'ACP_CALENDAR_SETTINGS',
+                        'calendar_enable'                   => array('lang' => 'ENABLE_CALENDAR',           'validate' => 'bool',    'type' => 'radio:yes_no', 'explain' => true),
                         'calendar_override_user'            => array('lang' => 'OVERRIDE_USER',             'validate' => 'bool',    'type' => 'radio:yes_no', 'explain' => true),
                         'calendar_allow_priv_events'        => array('lang' => 'ALLOW_PRIV_EVENTS',         'validate' => 'bool',    'type' => 'radio:yes_no', 'explain' => true),
                         'calendar_show_week_nums'           => array('lang' => 'SHOW_WEEK_NUMS',            'validate' => 'bool',    'type' => 'radio:yes_no', 'explain' => true),

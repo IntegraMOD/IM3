@@ -116,7 +116,7 @@ function im3_push_install()
 {
     global $db, $config, $cache, $phpbb_root_path, $phpEx;
 
-    if (!empty($config['im3_push_schema']))
+    if (!empty($config['im3_push_schema']) && (int) $config['im3_push_schema'] >= 2)
     {
         return;
     }
@@ -127,7 +127,7 @@ function im3_push_install()
     }
 
     $db_tools = new phpbb_db_tools($db);
-    $events = array('register', 'new_post', 'mention');
+    $events = array('register', 'new_post', 'mention', 'profile');
     $columns = array();
 
     foreach ($events as $event)
@@ -163,9 +163,9 @@ function im3_push_install()
         set_config('push_new_post_groups', '');
     }
 
-    set_config('im3_push_schema', 1);
+    set_config('im3_push_schema', 2);
     $cache->destroy('config');
-    $config['im3_push_schema'] = 1;
+    $config['im3_push_schema'] = 2;
 }
 
 /**

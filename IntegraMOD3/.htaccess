@@ -3,10 +3,10 @@
 # HTTP authentication and it does not already work.
 # This could be required if you are for example using PHP via Apache CGI.
 #
-<IfModule mod_rewrite.c>
-RewriteEngine on
-RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization},L]
-</IfModule>
+#<IfModule mod_rewrite.c>
+#RewriteEngine on
+#RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization},L]
+#</IfModule>
 
 # With Apache 2.4 the "Order, Deny" syntax has been deprecated and moved from
 # module mod_authz_host to a new module called mod_access_compat (which may be
@@ -103,15 +103,24 @@ RewriteRule .* - [F,L]
 #     try_files $uri $uri/ @im3_seo;
 # }
 # location @im3_seo {
-#     rewrite "^/(f|t|u|p)[0-9]" /im3_seo_router.php last;
+#     rewrite "^/(f|t|u|p|page)[0-9]" /im3_seo_router.php last;
 #     rewrite "^/search-(newposts|egosearch|unanswered|unreadposts|active-topics)\.html$" /im3_seo_router.php last;
 # }
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(f|t|u|p)[0-9] im3_seo_router.php [QSA,L]
+RewriteRule ^(f|t|u|p|page)[0-9] im3_seo_router.php [QSA,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^search-(newposts|egosearch|unanswered|unreadposts|active-topics)\.html$ im3_seo_router.php [QSA,L]
+# Real app directories are never static pages. /stk/ was matching the name
+# rule and the board template rendered there with relative CSS 404ing.
+RewriteRule ^(stk|adm|install|umil)/?$ - [L]
+# Name-based static pages, for example /chat. Skip real files and directories.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9][a-z0-9+-]*?)/?$ im3_seo_router.php [QSA,L]
 </IfModule>
 
 # Block known malicious bots by signature

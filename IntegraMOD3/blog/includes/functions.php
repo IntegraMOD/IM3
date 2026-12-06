@@ -52,7 +52,29 @@ function blog_url($user_id, $blog_id = false, $reply_id = false, $url_data = arr
 
 	// don't call the generate_board_url function a whole bunch of times, get it once and keep using it
 	static $start_url = '';
-	$start_url = ($start_url == '') ? ((defined('BLOG_ROOT')) ? generate_board_url(true) . BLOG_ROOT : generate_board_url()) . '/' : $start_url;
+	if ($start_url == '')
+	{
+		$blog_root = (defined('BLOG_ROOT')) ? generate_board_url(true) . BLOG_ROOT : generate_board_url();
+
+		if (!empty($_SERVER['HTTP_HOST']))
+		{
+			$parts = @parse_url($blog_root . '/');
+			$secure = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == 'on');
+			$path = (is_array($parts) && !empty($parts['path'])) ? $parts['path'] : '/';
+			$request_host = strtolower((string) $_SERVER['HTTP_HOST']);
+			$config_host = (is_array($parts) && !empty($parts['host'])) ? strtolower($parts['host']) : '';
+
+			if ($config_host !== '' && $request_host !== $config_host && preg_match('#^/im3work(/|$)#', $path))
+			{
+				$path = substr($path, strlen('/im3work'));
+				$path = ($path === '') ? '/' : $path;
+			}
+
+			$blog_root = (($secure) ? 'https://' : 'http://') . $request_host . rtrim($path, '/');
+		}
+
+		$start_url = $blog_root . '/';
+	}
 	$extras = $anchor = '';
 
 	// Add the category stuff if c is in the url

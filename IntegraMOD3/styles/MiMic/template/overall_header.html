@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html dir="{S_CONTENT_DIRECTION}" lang="{S_USER_LANG}">
 <head>
 
@@ -276,6 +276,13 @@ function notes() {
 										<i class="fa-regular fa-file" style="color: #3184f2;"></i><span> {L_SEARCH_ACTIVE_TOPICS}</span>
 									</a>
 								</li>
+								<!-- IF S_SEARCH_UNREAD_BLOGS -->
+								<li>
+									<a href="{U_SEARCH_UNREAD_BLOGS}" role="menuitem">
+										<i class="fa-regular fa-file" style="color: #e60a0d;"></i><span> {L_SEARCH_UNREAD_BLOGS_COUNT}</span>
+									</a>
+								</li>
+								<!-- ENDIF -->
 								<li class="separator"></li>
 								<li>
 									<a href="{U_SEARCH}" role="menuitem">

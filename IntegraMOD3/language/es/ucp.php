@@ -447,12 +447,12 @@ $lang = array_merge($lang, array(
 
 	'UCP'					=> 'Panel de Control de Usuario',
 	'UCP_ACTIVATE'			=> 'Activar cuenta',
-	'UCP_ADMIN_ACTIVATE'	=> 'Por favor observe que necesita introducir una dirección de email válida antes de que su cuenta sea activada. El administrador revisará su cuenta y si la aprueba, recibirá un email en la direccion que introdujo.',
+	'UCP_ADMIN_ACTIVATE'	=> 'Activación de la cuenta: después del registro, un administrador revisa la cuenta. Si la aprueba, el mensaje de activación se envía a la dirección de email introducida.',
 	'UCP_AIM'				=> 'AOL Instant Messenger',
 	'UCP_ATTACHMENTS'		=> 'Adjuntos',
 	'UCP_COPPA_BEFORE'		=> 'Antes %s',
 	'UCP_COPPA_ON_AFTER'	=> 'O después %s',
-	'UCP_EMAIL_ACTIVATE'	=> 'Por favor observe que necesita ingresar una dirección de email válida para que su cuenta sea activada. Recibirá un email en la dirección que introdujo que contiene un enlace para la activación de la cuenta.',
+	'UCP_EMAIL_ACTIVATE'	=> 'Activación de la cuenta: después del registro, se envía un enlace de activación a la dirección de email introducida.',
 	'UCP_ICQ'				=> 'Número de ICQ',
 	'UCP_JABBER'			=> 'Dirección Jabber',
 

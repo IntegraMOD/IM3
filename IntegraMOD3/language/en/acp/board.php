@@ -771,6 +771,33 @@ $lang = array_merge($lang, array(
 	'SHOW_RULES_EXPLAIN'	=> 'Show Rules link in navigation',
 ));
 
+$lang = array_merge($lang, array(
+	'MOD_LINKS'			=> 'Mods and navigation links',
+	'ACTIVITY_ENABLED'	=> 'Social Network enabled',
+	'BLOG_ENABLED'		=> 'Blog enabled',
+	'KB_ENABLED'		=> 'Knowledge Base enabled',
+	'CAL_ENABLED'		=> 'Calendar enabled',
+	'GALL_ENABLED'		=> 'Gallery enabled',
+	'CHT_ENABLED'		=> 'Chat enabled',
+	'DLS_ENABLED'		=> 'Downloads enabled',
+	'NOTES_ENABLED'		=> 'Notes enabled',
+	'MEETING_ENABLED'	=> 'Meetings enabled',
+	'CONTACT_ENABLED'	=> 'Contact Us enabled',
+	'SHOW_ACTIVITY'		=> 'Show Social Network link in navigation',
+	'SHOW_BLOG'			=> 'Show Blog link in navigation',
+	'SHOW_KB'			=> 'Show Knowledge Base link in navigation',
+	'SHOW_CAL'			=> 'Show Calendar link in navigation',
+	'SHOW_GALL'			=> 'Show Gallery link in navigation',
+	'SHOW_CHT'			=> 'Show Chat link in navigation',
+	'SHOW_DLS'			=> 'Show Downloads link in navigation',
+	'SHOW_FAQ'			=> 'Show FAQ link in navigation',
+	'SHOW_MEM'			=> 'Show Memberlist link in navigation',
+	'SHOW_NOTES'		=> 'Show Notes link in navigation',
+	'SHOW_MEETING'		=> 'Show Meetings link in navigation',
+	'SHOW_CONTACT'		=> 'Show Contact Us link in navigation',
+	'SHOW_RULES'		=> 'Show Rules link in navigation',
+));
+
 
 // Notes settings by OXPUS
 $lang = array_merge($lang, array(

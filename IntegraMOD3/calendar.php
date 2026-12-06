@@ -27,6 +27,11 @@ $auth->acl($user->data);
 // Note the '1' forces the calendar to be loaded with prosilver - This can be removed when we have templates for subsilver
 $user->setup(array('posting', 'mods/calendar'));
 
+if (isset($config['calendar_enable']) && !$config['calendar_enable'])
+{
+	trigger_error('CALENDAR_DISABLED');
+}
+
 // Note this file is included after user->setup(), to ensure that some globals in functions_calendar.php can
 // find the $user->lang array
 include($phpbb_root_path . 'includes/functions_calendar.' . $phpEx);

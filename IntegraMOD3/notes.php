@@ -27,6 +27,11 @@ $user->session_begin();
 $auth->acl($user->data);
 $user->setup();
 
+if (isset($config['notes_enable']) && !$config['notes_enable'])
+{
+	trigger_error('MODULE_NOT_ACCESS');
+}
+
 /*
 * Prevent guest access
 */

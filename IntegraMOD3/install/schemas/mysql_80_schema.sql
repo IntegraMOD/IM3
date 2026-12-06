@@ -1698,7 +1698,10 @@ CREATE TABLE phpbb_likes (
 	like_date int(11) DEFAULT '0' NOT NULL,
 	like_state int UNSIGNED DEFAULT '0' NOT NULL,
 	like_read int UNSIGNED DEFAULT '0' NOT NULL,
-	PRIMARY KEY (like_id)
+	reaction_type tinyint(1) DEFAULT '1' NOT NULL,
+	PRIMARY KEY (like_id),
+	KEY post_user (post_id, user_id),
+	KEY post_reaction (post_id, reaction_type)
 ) CHARACTER SET `utf8mb4` COLLATE `utf8mb4_general_ci`;
 
 
@@ -2637,6 +2640,16 @@ CREATE TABLE phpbb_sn_fms_users_group (
 ) CHARACTER SET `utf8mb4` COLLATE `utf8mb4_general_ci`;
 
 
+# Table: 'phpbb_sn_followers'
+CREATE TABLE phpbb_sn_followers (
+	user_id mediumint UNSIGNED DEFAULT '0' NOT NULL,
+	follower_id mediumint UNSIGNED DEFAULT '0' NOT NULL,
+	follow_time int UNSIGNED DEFAULT '0' NOT NULL,
+	PRIMARY KEY (user_id, follower_id),
+	KEY follower_id (follower_id)
+) CHARACTER SET `utf8mb4` COLLATE `utf8mb4_general_ci`;
+
+
 # Table: 'phpbb_sn_im'
 CREATE TABLE phpbb_sn_im (
 	im_id int UNSIGNED NOT NULL auto_increment,
@@ -2795,6 +2808,7 @@ CREATE TABLE phpbb_sn_users (
 	profile_last_change int(11) UNSIGNED DEFAULT '0' NOT NULL,
 	sn_privacy_level int(1) UNSIGNED DEFAULT '0' NOT NULL,
 	sn_allow_friend_requests int(1) UNSIGNED DEFAULT '1' NOT NULL,
+	sn_allow_followers int(1) UNSIGNED DEFAULT '1' NOT NULL,
 	PRIMARY KEY (user_id)
 ) CHARACTER SET `utf8mb4` COLLATE `utf8mb4_general_ci`;
 

@@ -1,0 +1,34 @@
+<!-- BEGIN postrow -->
+<div class="ajaxlike-reactions" data-ajaxreact-bar data-post-id="{postrow.POST_ID}" data-topic-id="{TOPIC_ID}" data-forum-id="{FORUM_ID}" data-like-from="{LIKE_FROM}" data-callback="{LIKE_CALLBACK}" data-allow-unlike="<!-- IF ALLOW_UNLIKE -->1<!-- ELSE -->0<!-- ENDIF -->">
+    <!-- IF postrow.NO_OWN_POST and LIKE_ACCESS -->
+    <div class="ajaxlike-react-picker">
+        <button type="button" class="ajaxlike-react-toggle<!-- IF postrow.YOUR_REACTION --> is-active reaction-{postrow.YOUR_REACTION_KEY}<!-- ENDIF -->" data-ajaxreact-toggle aria-haspopup="true" aria-expanded="false">
+            <!-- IF postrow.YOUR_REACTION -->
+            <svg class="css-icon ajaxlike-icon" aria-hidden="true" focusable="false"><use href="#icon-reaction-{postrow.YOUR_REACTION_KEY}"></use></svg><span>{postrow.YOUR_REACTION_NAME}</span>
+            <!-- ELSE -->
+            <svg class="css-icon ajaxlike-icon" aria-hidden="true" focusable="false"><use href="#icon-reaction-like"></use></svg><span>{L_AL_REACT_TEXT}</span>
+            <!-- ENDIF -->
+        </button>
+        <div class="ajaxlike-react-menu" role="menu" hidden>
+            <!-- BEGIN reaction -->
+            <button type="button" role="menuitem" class="ajaxlike-react-option reaction-{postrow.reaction.KEY}<!-- IF postrow.reaction.S_SELECTED --> is-selected<!-- ENDIF -->" data-ajaxreact-id="{postrow.reaction.ID}" title="{postrow.reaction.NAME}" aria-label="{postrow.reaction.NAME}"<!-- IF postrow.reaction.S_SELECTED and not ALLOW_UNLIKE --> disabled<!-- ENDIF -->>
+                <svg class="css-icon ajaxlike-icon" aria-hidden="true" focusable="false"><use href="#icon-reaction-{postrow.reaction.KEY}"></use></svg>
+            </button>
+            <!-- END reaction -->
+            <!-- IF postrow.YOUR_REACTION and ALLOW_UNLIKE -->
+            <button type="button" role="menuitem" class="ajaxlike-react-option ajaxlike-react-remove" data-ajaxreact-id="0" title="{L_AL_UNLIKE_TEXT}" aria-label="{L_AL_UNLIKE_TEXT}">&times;</button>
+            <!-- ENDIF -->
+        </div>
+    </div>
+    <!-- ENDIF -->
+    <!-- IF postrow.REACTION_TOTAL > 0 -->
+    <button type="button" class="ajaxlike-react-summary" data-ajaxreact-list data-list-title="{L_AL_REACTIONS_TEXT}" data-list-close="{L_CLOSE_WINDOW}">
+        <!-- BEGIN reaction -->
+        <!-- IF postrow.reaction.COUNT > 0 -->
+        <span class="ajaxlike-react-count reaction-{postrow.reaction.KEY}" title="{postrow.reaction.NAME}"><svg class="css-icon ajaxlike-icon" aria-hidden="true" focusable="false"><use href="#icon-reaction-{postrow.reaction.KEY}"></use></svg>{postrow.reaction.COUNT}</span>
+        <!-- ENDIF -->
+        <!-- END reaction -->
+    </button>
+    <!-- ENDIF -->
+</div>
+<!-- END postrow -->

@@ -113,7 +113,7 @@ class hookSocialNet
         global $socialnet;
 
         $return = $phpbb_hook->previous_hook_result(array('template', 'display'));
-        if (method_exists($socialnet, 'hook_template')) {
+        if (is_object($socialnet) && method_exists($socialnet, 'hook_template')) {
             $socialnet->hook_template();
         }
     }

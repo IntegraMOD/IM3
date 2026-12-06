@@ -255,7 +255,13 @@ for ($i = 0; $i < $display_this_many; $i++)
 		$forum_name = sgp_checksize ($forum_name, 25);
 	}
 
-	$view_topic_url = append_sid("{$phpbb_root_path}viewtopic.$phpEx", 'f=' . $row[$i]['forum_id']);
+	if (function_exists('im3_seo_register'))
+	{
+		im3_seo_register('t', $row[$i]['topic_id'], $row[$i]['topic_title']);
+		im3_seo_register('f', $row[$i]['forum_id'], $row[$i]['forum_name']);
+	}
+
+	$view_topic_url = append_sid("{$phpbb_root_path}viewtopic.$phpEx", 'f=' . $row[$i]['forum_id'] . '&amp;t=' . $row[$i]['topic_id'] . '&amp;p=' . $row[$i]['topic_last_post_id']) . '#p' . $row[$i]['topic_last_post_id'];
 
 	if ($row[$i]['post_edit_time'] > $row[$i]['topic_last_post_time'])
 	{
@@ -275,8 +281,8 @@ for ($i = 0; $i < $display_this_many; $i++)
 		'POSTER_FULL_W'		=> get_username_string('full', $row[$i]['topic_last_poster_id'], $row[$i]['topic_last_poster_name'], $row[$i]['topic_last_poster_colour']),
 		'POSTTIME_W'		=> $this_post_time,
 		'REPLIES'			=> $row[$i]['topic_replies'],
-		'U_FORUM_W'			=> append_sid("{$phpbb_root_path}viewforum.$phpEx?" . POST_FORUM_URL . '=' . $row[$i]['forum_id']),
-		'U_TITLE_W'			=> $view_topic_url . '&amp;p=' . $row[$i]['topic_last_post_id'] . '#p' . $row[$i]['topic_last_post_id'],
+		'U_FORUM_W'			=> append_sid("{$phpbb_root_path}viewforum.$phpEx", POST_FORUM_URL . '=' . $row[$i]['forum_id']),
+		'U_TITLE_W'			=> $view_topic_url,
 		'S_ROW_COUNT_W'		=> $i,
 		'S_UNIQUE_W'		=> $unique,
 		'S_TYPE_W'			=> $row[$i]['topic_type'],

@@ -52,9 +52,13 @@ $ads = get_ads($user_id, $forum_id, false);
 
 if ($config['gzip_compress'])
 {
-	if (@extension_loaded('zlib') && !headers_sent())
+	$zlib_output = strtolower(trim((string) @ini_get('zlib.output_compression')));
+	$zlib_active = ($zlib_output !== '' && $zlib_output !== '0' && $zlib_output !== 'off' && $zlib_output !== 'false')
+		|| strtolower((string) @ini_get('output_handler')) === 'ob_gzhandler';
+
+	if (@extension_loaded('zlib') && !$zlib_active && !headers_sent() && ob_get_level() <= 1 && !ob_get_length())
 	{
-		ob_start('ob_gzhandler');
+		@ob_start('ob_gzhandler');
 	}
 }
 

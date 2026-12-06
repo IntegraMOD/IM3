@@ -424,12 +424,12 @@ $lang = array_merge($lang, array(
 
 	'UCP'						=> 'Gebruikerspaneel',
 	'UCP_ACTIVATE'				=> 'Account activeren',
-	'UCP_ADMIN_ACTIVATE'		=> 'Je dient een geldig e-mailadres op te geven om je account te kunnen activeren. Het beheer zal je registratie controleren en bij goedkeuring krijg je een e-mail op het opgegeven adres.',
+	'UCP_ADMIN_ACTIVATE'		=> 'Accountactivering: na registratie controleert een beheerder het account. Bij goedkeuring wordt het activeringsbericht naar het opgegeven e-mailadres verzonden.',
 	'UCP_AIM'					=> 'AOL Instant Messenger',
 	'UCP_ATTACHMENTS'			=> 'Bijlagen',
 	'UCP_COPPA_BEFORE'			=> 'Voor %s',
 	'UCP_COPPA_ON_AFTER'		=> 'Op of na %s',
-	'UCP_EMAIL_ACTIVATE'		=> 'Je dient een geldig e-mailadres op te geven om je account te activeren. Je ontvangt op dat adres een e-mail met daarin een activatielink.',
+	'UCP_EMAIL_ACTIVATE'		=> 'Accountactivering: na registratie wordt een activatielink naar het opgegeven e-mailadres verzonden.',
 	'UCP_ICQ'					=> 'ICQ-nummer',
 	'UCP_JABBER'				=> 'Jabber-adres',
 

@@ -2117,8 +2117,12 @@ CREATE TABLE phpbb_likes (
 	like_date INT4 DEFAULT '0' NOT NULL,
 	like_state INT4 DEFAULT '0' NOT NULL CHECK (like_state >= 0),
 	like_read INT4 DEFAULT '0' NOT NULL CHECK (like_read >= 0),
+	reaction_type INT2 DEFAULT '1' NOT NULL,
 	PRIMARY KEY (like_id)
 );
+
+CREATE INDEX phpbb_likes_post_user ON phpbb_likes (post_id, user_id);
+CREATE INDEX phpbb_likes_post_reaction ON phpbb_likes (post_id, reaction_type);
 
 
 /*
@@ -3249,6 +3253,18 @@ CREATE INDEX phpbb_sn_fms_users_group_c ON phpbb_sn_fms_users_group (fms_gid, ow
 CREATE INDEX phpbb_sn_fms_users_group_d ON phpbb_sn_fms_users_group (owner_id, user_id);
 
 /*
+	Table: 'phpbb_sn_followers'
+*/
+CREATE TABLE phpbb_sn_followers (
+	user_id INT4 DEFAULT '0' NOT NULL CHECK (user_id >= 0),
+	follower_id INT4 DEFAULT '0' NOT NULL CHECK (follower_id >= 0),
+	follow_time INT4 DEFAULT '0' NOT NULL CHECK (follow_time >= 0),
+	PRIMARY KEY (user_id, follower_id)
+);
+
+CREATE INDEX phpbb_sn_followers_follower_id ON phpbb_sn_followers (follower_id);
+
+/*
 	Table: 'phpbb_sn_im'
 */
 CREATE SEQUENCE phpbb_sn_im_seq;
@@ -3438,6 +3454,7 @@ CREATE TABLE phpbb_sn_users (
 	profile_last_change INT4 DEFAULT '0' NOT NULL CHECK (profile_last_change >= 0),
 	sn_privacy_level INT4 DEFAULT '0' NOT NULL CHECK (sn_privacy_level >= 0),
 	sn_allow_friend_requests INT4 DEFAULT '1' NOT NULL CHECK (sn_allow_friend_requests >= 0),
+	sn_allow_followers INT4 DEFAULT '1' NOT NULL CHECK (sn_allow_followers >= 0),
 	PRIMARY KEY (user_id)
 );
 

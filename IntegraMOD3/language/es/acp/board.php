@@ -798,6 +798,33 @@ $lang = array_merge($lang, array(
 	'SHOW_RULES_EXPLAIN'	=> 'Mostrar el enlace de reglas en la navegación.',
 ));
 
+$lang = array_merge($lang, array(
+	'MOD_LINKS'			=> 'Mods y enlaces de navegación',
+	'ACTIVITY_ENABLED'	=> 'Red Social activada',
+	'BLOG_ENABLED'		=> 'Blog activado',
+	'KB_ENABLED'		=> 'Base de conocimientos activada',
+	'CAL_ENABLED'		=> 'Calendario activado',
+	'GALL_ENABLED'		=> 'Galería activada',
+	'CHT_ENABLED'		=> 'Chat activado',
+	'DLS_ENABLED'		=> 'Descargas activadas',
+	'NOTES_ENABLED'		=> 'Notas activadas',
+	'MEETING_ENABLED'	=> 'Reuniones activadas',
+	'CONTACT_ENABLED'	=> 'Contáctenos activado',
+	'SHOW_ACTIVITY'		=> 'Mostrar el enlace de Red Social en la navegación',
+	'SHOW_BLOG'			=> 'Mostrar el enlace del Blog en la navegación',
+	'SHOW_KB'			=> 'Mostrar el enlace de la Base de conocimientos en la navegación',
+	'SHOW_CAL'			=> 'Mostrar el enlace del Calendario en la navegación',
+	'SHOW_GALL'			=> 'Mostrar el enlace de la Galería en la navegación',
+	'SHOW_CHT'			=> 'Mostrar el enlace del Chat en la navegación',
+	'SHOW_DLS'			=> 'Mostrar el enlace de Descargas en la navegación',
+	'SHOW_FAQ'			=> 'Mostrar el enlace de Preguntas frecuentes en la navegación',
+	'SHOW_MEM'			=> 'Mostrar el enlace de la Lista de miembros en la navegación',
+	'SHOW_NOTES'		=> 'Mostrar el enlace de Notas en la navegación',
+	'SHOW_MEETING'		=> 'Mostrar el enlace de Reuniones en la navegación',
+	'SHOW_CONTACT'		=> 'Mostrar el enlace de Contáctenos en la navegación',
+	'SHOW_RULES'		=> 'Mostrar el enlace de Reglas en la navegación',
+));
+
 // Notes settings by OXPUS
 $lang = array_merge($lang, array(
 	'ACP_NOTES_SETTINGS'		=> 'Máx. número de notas por usuario',

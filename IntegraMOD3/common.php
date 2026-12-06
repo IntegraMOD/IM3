@@ -235,7 +235,7 @@ unset($dbpasswd);
 $config = $cache->obtain_config();
 
 // One-time push notification schema for existing installs
-if (empty($config['im3_push_schema']) && function_exists('im3_push_install'))
+if ((empty($config['im3_push_schema']) || (int) $config['im3_push_schema'] < 2) && function_exists('im3_push_install'))
 {
 	im3_push_install();
 }

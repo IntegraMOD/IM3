@@ -35,6 +35,8 @@ if (empty($lang) || !is_array($lang))
 //
 // Board Settings
 $lang = array_merge($lang, array(
+	'ENABLE_CALENDAR'						=> 'Enable Calendar',
+	'ENABLE_CALENDAR_EXPLAIN'				=> 'Turns the calendar on or off board-wide. When disabled, the calendar page, navigation links, mini-calendar, portal block and topic events are hidden.',
 	'ACP_CALENDAR_SETTINGS'					=> 'Calendar Settings',
 	'ACP_CALENDAR_SETTINGS_EXPLAIN'			=> 'Here you can define general settings for the calendar.<br />Some of these options will be available to users also, on a per user basis. However, you have the option of overriding user\'s settings',
 	'ACP_CALENDAR_USER_SETTINGS'			=> 'Calendar User Settings',

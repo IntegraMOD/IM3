@@ -41,6 +41,10 @@ function setActiveStyleSheet(title) {
     }
   }
 
+  if (readCookie("style") !== title) {
+    createCookie("style", title, 365);
+  }
+
   setThemeMode(title);
 }
 

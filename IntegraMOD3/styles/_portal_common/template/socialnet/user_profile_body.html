@@ -99,6 +99,9 @@
 		<div id="sn-page-content" class="sn-page-content sn-page-content-noRightBorder">
 			<h2 class="sn-up-userName">{USERNAME}<!-- IF S_ONLINE -->&nbsp;<img src="{T_IMAGESET_PATH}/socialnet/im_user_{ONLINE_IMG}.png" alt="" /><!-- ENDIF --></h2>
 
+			<!-- IF S_SN_FOLLOW_ENABLED -->
+			<p class="sn-follow-stats"><strong>{L_SN_FRIENDS}:</strong> <!-- IF U_SN_FRIENDS_LIST --><a href="{U_SN_FRIENDS_LIST}" data-sn-follow-list="{U_SN_FRIENDS_LIST}" data-list-title="{L_SN_FRIENDS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{TOTAL_FRIENDS}</a><!-- ELSE -->{TOTAL_FRIENDS}<!-- ENDIF --> &bull; <strong>{L_SN_FOLLOWERS}:</strong> <!-- IF U_SN_FOLLOWERS_LIST --><a href="{U_SN_FOLLOWERS_LIST}" data-sn-follow-list="{U_SN_FOLLOWERS_LIST}" data-list-title="{L_SN_FOLLOWERS}" data-list-close="{L_CLOSE_WINDOW}" data-list-empty="{L_SN_FOLLOW_LIST_EMPTY}">{TOTAL_FOLLOWERS}</a><!-- ELSE -->{TOTAL_FOLLOWERS}<!-- ENDIF --></p>
+			<!-- ENDIF -->
 			<div class="sn-up-buttons">
 				<!-- IF not S_OWN_PROFILE -->
 				<ul class="sn-up-menu ui-menu ui-widget ui-widget-content ui-corner-all ui-menu-icons">
@@ -120,6 +123,19 @@
 						<li class="ui-menu-item" style="width:auto">
 							<a href="{U_REMOVE_FRIEND}" title="{L_REMOVE_FRIEND}" class="ui-state-default ui-corner-all">
 								<span class="ui-icon ui-icon-close"></span>{L_REMOVE_FRIEND}
+							</a>
+						</li>
+					<!-- ENDIF -->
+					<!-- IF U_SN_FOLLOW -->
+						<li class="ui-menu-item" style="width:auto">
+							<a href="{U_SN_FOLLOW}" title="{L_SN_FOLLOW}" class="ui-state-default ui-corner-all">
+								<span class="ui-icon ui-icon-plus"></span>{L_SN_FOLLOW}
+							</a>
+						</li>
+					<!-- ELSEIF U_SN_UNFOLLOW -->
+						<li class="ui-menu-item" style="width:auto">
+							<a href="{U_SN_UNFOLLOW}" title="{L_SN_UNFOLLOW}" class="ui-state-default ui-corner-all">
+								<span class="ui-icon ui-icon-close"></span>{L_SN_UNFOLLOW}
 							</a>
 						</li>
 					<!-- ENDIF -->

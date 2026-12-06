@@ -38,6 +38,7 @@ $lang = array_merge($lang, array(
     'PUSH_ALLOW_NEW_POST' => 'Notifications de nouveaux messages',
     'PUSH_ALLOW_NEW_POST_EXPLAIN' => 'Réservé à l\'équipe par défaut. Les fondateurs, administrateurs et modérateurs de ce forum reçoivent les messages approuvés et non approuvés. Les groupes sélectionnés reçoivent seulement les messages approuvés des forums qu\'ils peuvent lire.',
     'PUSH_ALLOW_MENTION' => 'Notifications de mentions',
+    'PUSH_ALLOW_PROFILE' => 'Notifications de mise à jour de profil',
     'ACP_PUSH_AUDIENCE' => 'Destinataires',
     'ACP_PUSH_AUDIENCE_EXPLAIN' => 'Utilisez ces options pour élargir les notifications de l\'équipe ci-dessus. Elles ne les rendent pas disponibles à tous les membres.',
     'PUSH_REGISTER_MODS' => 'Inclure les modérateurs',

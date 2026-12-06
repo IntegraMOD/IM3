@@ -49,6 +49,8 @@ $lang = array_merge($lang, array(
 	'ACP_AJAXLIKE_CONFIG_NOTIFY_EXPLAIN'			=> 'enable like notification?',
 	'ACP_AJAXLIKE_CONFIG_INTERVAL'					=> 'Notify interval',
 	'ACP_AJAXLIKE_CONFIG_INTERVAL_EXPLAIN'			=> 'check for new likes every n seconds.',
+		'ACP_AJAXLIKE_CONFIG_REACTIONS'					=> 'Réactions activées',
+		'ACP_AJAXLIKE_CONFIG_REACTIONS_EXPLAIN'			=> 'Sélectionnez les réactions disponibles pour les membres. « J’aime » est toujours activé.',
 	'ACP_AJAXLIKE_CONFIG_ALTER_MODE'				=> 'Alternative Mode',
 	'ACP_AJAXLIKE_CONFIG_ALTER_MODE_EXPLAIN'		=> 'If enabled, only display number of people who liked below posts (useful for some languages)',
 ));

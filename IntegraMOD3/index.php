@@ -73,7 +73,7 @@ $template->assign_vars([
     'HIDDEN_YEAR'               => gmdate('Y', time() + $user->timezone + $user->dst),
     'S_SGP_AJAX'                => true,
     'S_SHOW_SHOUTBOX'           => $user->data['user_id'] != ANONYMOUS && (($config['as_on_index'] && $config['as_override_user']) || (!$config['as_override_user'] && (isset($user->data['im_show_shout_index']) ? $user->data['im_show_shout_index'] : false))) ? true : false,
-    'S_SHOW_MINICAL' => $user->data['user_id'] != ANONYMOUS && $auth->acl_get('u_allow_index_minical') && (($config['calendar_allow_index_minical'] && $config['calendar_override_user']) || (!$config['calendar_override_user'] && (isset($user->data['im_show_cal_index']) ? $user->data['im_show_cal_index'] : false))) ? true : false,
+    'S_SHOW_MINICAL' => (!isset($config['calendar_enable']) || $config['calendar_enable']) && $user->data['user_id'] != ANONYMOUS && $auth->acl_get('u_allow_index_minical') && (($config['calendar_allow_index_minical'] && $config['calendar_override_user']) || (!$config['calendar_override_user'] && (isset($user->data['im_show_cal_index']) ? $user->data['im_show_cal_index'] : false))) ? true : false,
 ]);
 
 display_forums('', $config['load_moderators']);
@@ -165,7 +165,7 @@ if ($config['load_birthdays'] && $config['allow_birthdays'] && $auth->acl_gets('
 }
 
 
-if (class_exists('phpbb_gallery_integration'))
+if (!empty($config['gallery_enable']) && class_exists('phpbb_gallery_integration'))
 {
 	phpbb_gallery_integration::index_total_images();
 }
@@ -174,7 +174,7 @@ if (class_exists('phpbb_gallery_integration'))
 /**
 * Ultimate Points
 */
-if ( isset($config['points_name']) )
+if ( isset($config['points_name']) && !empty($config['points_enable']) )
 {	
 	// Add points lang
 	$user->add_lang('mods/points');

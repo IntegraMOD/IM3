@@ -426,7 +426,7 @@ $lang = array_merge($lang, array(
 
 	'UCP'						=> 'Panneau de contrôle de l’utilisateur',
 	'UCP_ACTIVATE'				=> 'Activer le compte',
-	'UCP_ADMIN_ACTIVATE'		=> 'Veuillez noter que vous devez saisir une adresse de courrier électronique correcte afin que votre compte soit activé. L’administrateur vérifiera votre compte et s’il est approuvé, vous recevrez un courrier électronique à l’adresse de courrier électronique que vous avez spécifiée.',
+	'UCP_ADMIN_ACTIVATE'		=> 'Activation du compte : après l’inscription, un administrateur vérifie le compte. S’il est approuvé, le message d’activation est envoyé à l’adresse de courrier électronique saisie.',
 	'UCP_AIM'					=> 'AOL Instant Messenger',
 	'UCP_ATTACHMENTS'			=> 'Pièces jointes',
 	'UCP_COPPA_BEFORE'			=> 'Avant le %s',
@@ -438,7 +438,7 @@ $lang = array_merge($lang, array(
 	'UCP_DIGESTS_FORUMS_SELECTION'		=> 'Sélection des forums',
 	'UCP_DIGESTS_POST_FILTERS'			=> 'Filtres des messages',
 	// End phpBB Digests Mod
-	'UCP_EMAIL_ACTIVATE'		=> 'Veuillez noter que vous devez saisir une adresse de courrier électronique correcte afin que votre compte soit activé. Vous recevrez un courrier électronique qui contiendra le lien d’activation à l’adresse de courrier électronique que vous avez spécifiée.',
+	'UCP_EMAIL_ACTIVATE'		=> 'Activation du compte : après l’inscription, un lien d’activation est envoyé à l’adresse de courrier électronique saisie.',
 	'UCP_ICQ'					=> 'Numéro ICQ',
 	'UCP_JABBER'				=> 'Adresse Jabber',
 

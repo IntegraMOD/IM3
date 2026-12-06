@@ -20,6 +20,7 @@
 					<li><a href="{U_SEARCH_UNANSWERED}">{L_SEARCH_UNANSWERED}</a></li>
 					<li><a href="{U_SEARCH_UNREAD}">{L_SEARCH_UNREAD}</a></li>
 					<li><a href="{U_SEARCH_ACTIVE_TOPICS}">{L_SEARCH_ACTIVE_TOPICS}</a></li>
+					<!-- IF S_SEARCH_UNREAD_BLOGS --><li><a href="{U_SEARCH_UNREAD_BLOGS}">{L_SEARCH_UNREAD_BLOGS_COUNT}</a></li><!-- ENDIF -->
 					<li><a href="{U_SEARCH_SELF}">{L_SEARCH_SELF}</a></li>
 				</ul>
 			</li>
@@ -263,10 +264,12 @@
 									<use href="#icon-restore"></use></svg> {L_RESTORE_PERMISSIONS}</a>
 						</li>
 					<!-- ENDIF -->
+					<!-- IF U_ACP -->
 					<li>
 						<a href="{U_ACP}"><svg class="css-icon css-icon-gear" aria-hidden="true" focusable="false"><use href="#icon-gear"></use>
 							</svg> {L_ACP}</a>
 					</li>
+					<!-- ENDIF -->
 					<li>
 						<a href="{U_LOGIN_LOGOUT}"><svg class="css-icon css-icon-power" aria-hidden="true" focusable="false">
 								<use href="#icon-power"></use></svg> {L_LOGIN_LOGOUT}</a>

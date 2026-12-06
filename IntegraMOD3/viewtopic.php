@@ -102,6 +102,11 @@ if($ajaxlike_enable)
 				{
 					ajaxlike_die(ajaxlike_unlike_post($post_id));
 				}
+
+				if ($ajaxlike_action == 'react')
+				{
+					ajaxlike_die(ajaxlike_react_post($post_id, request_var('reaction', 0)));
+				}
 			
 			} else {
 				ajaxlike_die('', AL_ERROR_ACCESS_DENIED);
@@ -1473,6 +1478,20 @@ if ($config['load_cpf_viewtopic'])
 	unset($profile_fields_tmp);
 }
 
+// Social Network friends / followers for posters
+$sn_follow_enabled = false;
+$sn_follow_counts = $sn_follow_following = array();
+if (defined('SOCIALNET_INSTALLED') && sizeof($id_cache))
+{
+	include_once($phpbb_root_path . 'includes/functions_sn_follow.' . $phpEx);
+	if (sn_follow_available())
+	{
+		$sn_follow_enabled = true;
+		$sn_follow_counts = sn_follow_counts($id_cache);
+		$sn_follow_following = sn_follow_viewer_following($id_cache);
+	}
+}
+
 // Generate online information for user
 if ($config['load_onlinetrack'] && sizeof($id_cache))
 {
@@ -1581,8 +1600,10 @@ $template->assign_vars(array(
 if($ajaxlike_enable)
 {
 	$likes_data = fetch_topic_likes();
+	list($reaction_counts, $reaction_own) = fetch_post_reactions($post_list);
 
 		$template->assign_vars(array(
+				'S_AJAX_REACTIONS'		=> ajaxlike_reactions_ready(),
 				'ALTER_MODE_LIKE_LIST'	=> $config['ajaxlike_alter_mode'] ?? 0,
 				'LIKE_ACCESS'	=> (($auth->acl_get('u_ajaxlike_mod')) && ($auth->acl_get('f_ajaxlike_mod', $forum_id) && $topic_data['topic_type'] != POST_GLOBAL) && ($user->data['user_id'] != ANONYMOUS) ? 1 : 0),
 				'ALLOW_UNLIKE'	=> ($config['ajaxlike_allow_unlike']?true:false),
@@ -1899,6 +1920,13 @@ for ($i = 0, $end = sizeof($post_list); $i < $end; ++$i)
 		'S_POST_REPORTED'	=> ($row['post_reported'] && $auth->acl_get('m_report', $forum_id)) ? true : false,
 		'S_DISPLAY_NOTICE'	=> $display_notice && $row['post_attachment'],
 		'S_FRIEND'			=> ($row['friend']) ? true : false,
+		'S_SN_FOLLOW_ENABLED'	=> ($sn_follow_enabled && $poster_id != ANONYMOUS),
+		'POSTER_FRIENDS'		=> ($sn_follow_enabled && isset($sn_follow_counts[$poster_id])) ? $sn_follow_counts[$poster_id]['friends'] : 0,
+		'POSTER_FOLLOWERS'		=> ($sn_follow_enabled && isset($sn_follow_counts[$poster_id])) ? $sn_follow_counts[$poster_id]['followers'] : 0,
+		'U_SN_FRIENDS_LIST'		=> ($sn_follow_enabled && $poster_id != ANONYMOUS && sn_follow_can_view_list($poster_id)) ? append_sid("{$phpbb_root_path}follow.$phpEx", "action=list&amp;type=friends&amp;u=$poster_id") : '',
+		'U_SN_FOLLOWERS_LIST'	=> ($sn_follow_enabled && $poster_id != ANONYMOUS && sn_follow_can_view_list($poster_id)) ? append_sid("{$phpbb_root_path}follow.$phpEx", "action=list&amp;type=followers&amp;u=$poster_id") : '',
+		'U_SN_FOLLOW'			=> ($sn_follow_enabled && $user->data['is_registered'] && $poster_id != ANONYMOUS && $poster_id != $user->data['user_id'] && !$row['friend'] && !$row['foe'] && !empty($sn_follow_counts[$poster_id]['allow']) && empty($sn_follow_following[$poster_id])) ? append_sid("{$phpbb_root_path}follow.$phpEx", "action=follow&amp;u=$poster_id&amp;hash=" . generate_link_hash('sn_follow_' . $poster_id) . '&amp;redirect=' . urlencode("viewtopic.$phpEx?p=" . $row['post_id'] . '#p' . $row['post_id'])) : '',
+		'U_SN_UNFOLLOW'			=> ($sn_follow_enabled && !empty($sn_follow_following[$poster_id])) ? append_sid("{$phpbb_root_path}follow.$phpEx", "action=unfollow&amp;u=$poster_id&amp;hash=" . generate_link_hash('sn_follow_' . $poster_id) . '&amp;redirect=' . urlencode("viewtopic.$phpEx?p=" . $row['post_id'] . '#p' . $row['post_id'])) : '',
 		'S_UNREAD_POST'		=> $post_unread,
 		'S_FIRST_UNREAD'	=> $s_first_unread,
 		'S_CUSTOM_FIELDS'	=> (isset($cp_row['row']) && sizeof($cp_row['row'])) ? true : false,
@@ -1922,8 +1950,19 @@ for ($i = 0, $end = sizeof($post_list); $i < $end; ++$i)
 		$postrow = array_merge($postrow, $cp_row['row']);
 	}
 
+	// ajaxlike reactions
+	if ($ajaxlike_enable)
+	{
+		$postrow = array_merge($postrow, ajaxlike_reaction_vars((int) $row['post_id'], $reaction_counts, $reaction_own));
+	}
+
 	// Dump vars into template
 	$template->assign_block_vars('postrow', $postrow);
+
+	if ($ajaxlike_enable)
+	{
+		ajaxlike_assign_reactions('postrow.reaction', (int) $row['post_id'], $reaction_counts, $reaction_own);
+	}
 
 	// Start Add User Blog Mod ------------------
 	if (isset($config['user_blog_enable']) && $config['user_blog_enable'])
@@ -1965,7 +2004,7 @@ for ($i = 0, $end = sizeof($post_list); $i < $end; ++$i)
 }
 unset($rowset, $user_cache);
 //---BEGIN CALENDAR MOD---
-if(!empty($topic_data['topic_calendar_time']) && !empty($topic_data['topic_calendar_duration']))
+if((!isset($config['calendar_enable']) || $config['calendar_enable']) && !empty($topic_data['topic_calendar_time']) && !empty($topic_data['topic_calendar_duration']))
 {
     include_once($phpbb_root_path . 'includes/functions_calendar.' . $phpEx);
     $user->add_lang('mods/calendar');

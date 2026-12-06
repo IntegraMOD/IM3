@@ -382,6 +382,12 @@ p.right {
 	padding: 0 10px;
 	color: #3f3f3f;
 }
+
+.panel > .inner::after {
+	content: "";
+	display: block;
+	clear: both;
+}
 .panel.no-topics {
 	padding: 48px 0;
 	text-align: center;

@@ -39,6 +39,7 @@ $lang = array_merge($lang, array(
     'PUSH_ALLOW_NEW_POST' => 'Notificaciones de nuevos mensajes',
     'PUSH_ALLOW_NEW_POST_EXPLAIN' => 'Solo para el equipo de forma predeterminada. Fundadores, administradores y moderadores de ese foro reciben mensajes aprobados y no aprobados. Los grupos seleccionados reciben solo mensajes aprobados en foros que pueden leer.',
     'PUSH_ALLOW_MENTION' => 'Notificaciones de menciones',
+    'PUSH_ALLOW_PROFILE' => 'Notificaciones de actualización de perfil',
     'ACP_PUSH_AUDIENCE' => 'Destinatarios',
     'PUSH_REGISTER_MODS' => 'Incluir moderadores',
     'PUSH_REGISTER_MODS_EXPLAIN' => 'Los administradores y fundadores siempre reciben las notificaciones de registro. Active esto para incluir a los moderadores.',

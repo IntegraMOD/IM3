@@ -23,6 +23,11 @@ $phpEx = substr(strrchr(__FILE__, '.'), 1);
 
 global $db, $user, $template, $auth, $phpEx, $phpbb_root_path, $config;
 
+if (isset($config['calendar_enable']) && !$config['calendar_enable'])
+{
+	return;
+}
+
 // Start session management
 /*
 $user->session_begin();

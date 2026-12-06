@@ -62,7 +62,7 @@ class umil_frontend extends umil
 		$this->title = $title;
 
 		// we must call the main constructor
-		$this->umil(false, $db);
+		parent::__construct(false, $db);
 		$this->auto_display_results = $auto_display_results;
 		$this->force_display_results = $force_display_results;
 

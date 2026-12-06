@@ -85,6 +85,12 @@ if (!$auth->acl_get('a_user') && $user->data['user_type'] != USER_FOUNDER)
 }
 
 $user_id = (int) $member['user_id'];
+
+if (function_exists('sn_profile_is_restricted') && sn_profile_is_restricted($user_id))
+{
+	redirect(append_sid("{$phpbb_root_path}memberlist.{$phpEx}", 'mode=viewprofile&amp;u=' . $user_id));
+}
+
 global $foe, $friend, $request;
 
 // What colour is the zebra
@@ -152,8 +158,42 @@ $result = $db->sql_query($sql);
 $total_friends = $db->sql_fetchfield('num_friends');
 $db->sql_freeresult($result);
 
+// Can the viewer send a friend request? (mirrors socialnet_profile::load())
+$sn_can_add_friend = false;
+if ($user->data['is_registered'] && $user_id !== (int) $user->data['user_id'])
+{
+	$sql = 'SELECT sn_allow_friend_requests
+		FROM ' . SN_USERS_TABLE . '
+		WHERE user_id = ' . $user_id;
+	$result = $db->sql_query_limit($sql, 1);
+	$allow_requests = $db->sql_fetchfield('sn_allow_friend_requests');
+	$db->sql_freeresult($result);
+
+	$sql = 'SELECT zebra_id
+		FROM ' . ZEBRA_TABLE . '
+		WHERE user_id = ' . $user_id . '
+			AND zebra_id = ' . (int) $user->data['user_id'] . '
+			AND foe = 1';
+	$result = $db->sql_query_limit($sql, 1);
+	$foe_of_member = (bool) $db->sql_fetchfield('zebra_id');
+	$db->sql_freeresult($result);
+
+	$sn_can_add_friend = !$foe && !$foe_of_member && ($allow_requests === false || (int) $allow_requests === 1);
+}
+
 // Template variables for Left column
 $redirect = '&redirect=' . strtr(base64_encode(append_sid("{$phpbb_root_path}profile.$phpEx", 'u=' . $user_id)), '+/=', '-_,');
+
+include_once($phpbb_root_path . 'includes/functions_sn_follow.' . $phpEx);
+$sn_follow_enabled = sn_follow_available();
+if ($sn_follow_enabled)
+{
+	$sn_follow_counts = sn_follow_counts(array($user_id));
+	$template->assign_vars(array_merge(sn_follow_urls($user_id, sn_follow_state($user_id), "profile.$phpEx?u=$user_id"), array(
+		'S_SN_FOLLOW_ENABLED'	=> true,
+		'TOTAL_FOLLOWERS'		=> $sn_follow_counts[$user_id]['followers'],
+	)));
+}
 $template->assign_vars(array(
 	'S_IN_ACTIVITY'			 => true,
 	'USER_ID'				 => $user_id,
@@ -183,6 +223,7 @@ $template->assign_vars(array(
 	'U_USER_REPORT'		     => ($config['up_enable_report']) ? append_sid("{$phpbb_root_path}profile.{$phpEx}", 'action=report_user&amp;u=' . $user_id) : '',
 	'TOTAL_FRIENDS'			 => $total_friends,
 	'S_IS_PROFILE_PAGE'		 => true,
+	'S_SN_CAN_ADD_FRIEND'	 => $sn_can_add_friend,
 ));
 
 // Load relationships and family

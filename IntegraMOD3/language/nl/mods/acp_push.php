@@ -38,6 +38,7 @@ $lang = array_merge($lang, array(
     'PUSH_ALLOW_NEW_POST' => 'Meldingen van nieuwe berichten',
     'PUSH_ALLOW_NEW_POST_EXPLAIN' => 'Standaard alleen voor de staf. Oprichters, beheerders en moderators van dat forum ontvangen goedgekeurde en niet-goedgekeurde berichten. Geselecteerde groepen ontvangen alleen goedgekeurde berichten in forums die zij mogen lezen.',
     'PUSH_ALLOW_MENTION' => 'Meldingen van vermeldingen',
+    'PUSH_ALLOW_PROFILE' => 'Meldingen van profielupdates',
     'ACP_PUSH_AUDIENCE' => 'Ontvangers',
     'ACP_PUSH_AUDIENCE_EXPLAIN' => 'Gebruik deze opties om de bovenstaande stafmeldingen uit te breiden. Ze maken die meldingen niet beschikbaar voor elk lid.',
     'PUSH_REGISTER_MODS' => 'Moderators opnemen',

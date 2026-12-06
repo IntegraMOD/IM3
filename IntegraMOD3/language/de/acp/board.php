@@ -770,6 +770,33 @@ $lang = array_merge($lang, array(
 	'SHOW_RULES_EXPLAIN'	=> 'Regeln-Link in der Navigation anzeigen.',
 ));
 
+$lang = array_merge($lang, array(
+	'MOD_LINKS'			=> 'Mods und Navigationslinks',
+	'ACTIVITY_ENABLED'	=> 'Soziales Netzwerk aktiviert',
+	'BLOG_ENABLED'		=> 'Blog aktiviert',
+	'KB_ENABLED'		=> 'Wissensdatenbank aktiviert',
+	'CAL_ENABLED'		=> 'Kalender aktiviert',
+	'GALL_ENABLED'		=> 'Galerie aktiviert',
+	'CHT_ENABLED'		=> 'Chat aktiviert',
+	'DLS_ENABLED'		=> 'Downloads aktiviert',
+	'NOTES_ENABLED'		=> 'Notizen aktiviert',
+	'MEETING_ENABLED'	=> 'Treffen aktiviert',
+	'CONTACT_ENABLED'	=> 'Kontakt aktiviert',
+	'SHOW_ACTIVITY'		=> 'Link zum Sozialen Netzwerk in der Navigation anzeigen',
+	'SHOW_BLOG'			=> 'Blog-Link in der Navigation anzeigen',
+	'SHOW_KB'			=> 'Link zur Wissensdatenbank in der Navigation anzeigen',
+	'SHOW_CAL'			=> 'Kalender-Link in der Navigation anzeigen',
+	'SHOW_GALL'			=> 'Galerie-Link in der Navigation anzeigen',
+	'SHOW_CHT'			=> 'Chat-Link in der Navigation anzeigen',
+	'SHOW_DLS'			=> 'Download-Link in der Navigation anzeigen',
+	'SHOW_FAQ'			=> 'FAQ-Link in der Navigation anzeigen',
+	'SHOW_MEM'			=> 'Link zur Mitgliederliste in der Navigation anzeigen',
+	'SHOW_NOTES'		=> 'Notizen-Link in der Navigation anzeigen',
+	'SHOW_MEETING'		=> 'Treffen-Link in der Navigation anzeigen',
+	'SHOW_CONTACT'		=> 'Kontakt-Link in der Navigation anzeigen',
+	'SHOW_RULES'		=> 'Regeln-Link in der Navigation anzeigen',
+));
+
 // Notes settings by OXPUS
 $lang = array_merge($lang, array(
 	'ACP_NOTES_SETTINGS'		=> 'Max. Anzahl an Notizen pro Benutzer',

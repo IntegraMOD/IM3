@@ -728,6 +728,33 @@ $lang = array_merge($lang, array(
     'SHOW_RULES_EXPLAIN'        => 'Afficher le lien du Règlement dans la navigation.',
 ));
 
+$lang = array_merge($lang, array(
+    'MOD_LINKS'			=> 'Mods et liens de navigation',
+    'ACTIVITY_ENABLED'	=> 'Réseau social activé',
+    'BLOG_ENABLED'		=> 'Blog activé',
+    'KB_ENABLED'		=> 'Base de connaissances activée',
+    'CAL_ENABLED'		=> 'Calendrier activé',
+    'GALL_ENABLED'		=> 'Galerie activée',
+    'CHT_ENABLED'		=> 'Chat activé',
+    'DLS_ENABLED'		=> 'Téléchargements activés',
+    'NOTES_ENABLED'		=> 'Notes activées',
+    'MEETING_ENABLED'	=> 'Réunions activées',
+    'CONTACT_ENABLED'	=> 'Contactez-nous activé',
+    'SHOW_ACTIVITY'		=> 'Afficher le lien du Réseau social dans la navigation',
+    'SHOW_BLOG'			=> 'Afficher le lien du Blog dans la navigation',
+    'SHOW_KB'			=> 'Afficher le lien de la Base de connaissances dans la navigation',
+    'SHOW_CAL'			=> 'Afficher le lien du Calendrier dans la navigation',
+    'SHOW_GALL'			=> 'Afficher le lien de la Galerie dans la navigation',
+    'SHOW_CHT'			=> 'Afficher le lien du Chat dans la navigation',
+    'SHOW_DLS'			=> 'Afficher le lien des Téléchargements dans la navigation',
+    'SHOW_FAQ'			=> 'Afficher le lien de la FAQ dans la navigation',
+    'SHOW_MEM'			=> 'Afficher le lien de la Liste des membres dans la navigation',
+    'SHOW_NOTES'		=> 'Afficher le lien des Notes dans la navigation',
+    'SHOW_MEETING'		=> 'Afficher le lien des Réunions dans la navigation',
+    'SHOW_CONTACT'		=> 'Afficher le lien Contactez-nous dans la navigation',
+    'SHOW_RULES'		=> 'Afficher le lien du Règlement dans la navigation',
+));
+
 
 // Notes settings by OXPUS
 $lang = array_merge($lang, array(
