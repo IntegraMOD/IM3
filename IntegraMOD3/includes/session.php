@@ -1825,6 +1825,12 @@ class user extends session
 			$style = request_var('style', 0);
 			$SID .= '&amp;style=' . $style;
 			$_EXTRA_URL = array('style=' . $style);
+
+			// Persist the chosen style for links that do not carry the style parameter
+			if (!$config['override_user_style'])
+			{
+				$this->set_cookie('style', ($style != $this->data['user_style']) ? $style : 0, 0);
+			}
 		}
 		else
 		{
