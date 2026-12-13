@@ -1,7 +1,7 @@
 <!-- IDTAG block_calendar starts -->
 <script src="{ROOT_PATH}assets/js/php.js"></script>
 <script src="{ROOT_PATH}assets/js/sgp_ajax.js"></script>
-<!-- IF S_SHOW_UPCOMING_EVENTS or S_SHOW_UPCOMING_BIRTHDAYS -->
+<!-- IF S_SHOW_UPCOMING_EVENTS or S_SHOW_UPCOMING_BIRTHDAYS or S_SHOW_HOLIDAYS -->
 <div class="box" style="text-align:left; padding:0;margin:-4px;">
 	<div class="block_data_calc" style="float:left;margin:10px 7px 5px 10px">
 		<form id="hidden">
@@ -41,6 +41,17 @@
 				{L_CONGRATULATIONS}: <!-- BEGIN bday_list -->{bday_list.USERNAME_FULL} ({bday_list.AGE} {L_ON} {bday_list.ON_DAY})<!-- IF not bday_list.S_LAST_ROW -->, <!-- ENDIF --><!-- END bday_list -->
 			<!-- ELSE -->
 				{L_NO_UPCOMING_BIRTHDAYS}
+			<!-- ENDIF -->
+			<br />
+			</p>
+		<!-- ENDIF -->
+		<!-- IF S_SHOW_HOLIDAYS -->
+			<h3 style="margin-top:0px;">{L_UPCOMING_HOLIDAYS}{L_HOLIDAYS_TIMEFRAME}</h3>
+			<p>
+			<!-- IF S_IS_HOLIDAYS -->
+				<!-- BEGIN holiday_list -->{holiday_list.NAME} ({L_ON} {holiday_list.ON_DAY})<!-- IF not holiday_list.S_LAST_ROW -->, <!-- ENDIF --><!-- END holiday_list -->
+			<!-- ELSE -->
+				{L_NO_UPCOMING_HOLIDAYS}
 			<!-- ENDIF -->
 			<br />
 			</p>

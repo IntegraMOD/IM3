@@ -265,6 +265,23 @@ form#confirm .button2 {
     gap: 4px;
 }
 
+.ucp-form-row.ucp-form-row-inline {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.ucp-form-row.ucp-form-row-inline .ucp-form-label {
+    width: auto;
+    flex: 0 1 auto;
+}
+
+.ucp-form-row.ucp-form-row-inline .ucp-form-input {
+    width: 3.25rem;
+    flex: 0 0 auto;
+}
+
 .ucp-form-row > p {
     margin: 0;
     line-height: 1.3;

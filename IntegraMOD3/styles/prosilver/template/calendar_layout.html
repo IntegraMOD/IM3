@@ -268,6 +268,13 @@
                 <input type="text" name="cal_upcoming_birthdays_days" id="cal_upcoming_birthdays_days" size="2" maxlength="2" value="{UPCOMING_BIRTHDAYS_DAYS}" class="post" onkeyup="CheckMax(this, {BDAYS_LIST_MAX_DAYS})" />
             </dd>
         </dl>
+        <dl>
+            <dt><label for="cal_holidays">{L_SHOW_HOLIDAYS}</label></dt>
+            <dd>
+                <label for="holidays_on"><input type="radio" name="cal_holidays" id="holidays_on" value="1" <!-- IF S_SHOW_HOLIDAYS --> checked="checked"<!-- ENDIF --> /> {L_YES}</label>
+                <label for="holidays_off"><input type="radio" name="cal_holidays" id="holidays_off" value="0" <!-- IF not S_SHOW_HOLIDAYS --> checked="checked"<!-- ENDIF --> /> {L_NO}</label>
+            </dd>
+        </dl>
         <hr />
         <br />
         <dl>
@@ -306,6 +313,17 @@
                     {L_NO_UPCOMING_BIRTHDAYS}
                 <!-- ENDIF -->
             </div>
+            <br />
+        <!-- ENDIF -->
+        <!-- IF S_SHOW_HOLIDAYS -->
+            <h3>{L_UPCOMING_HOLIDAYS}{L_HOLIDAYS_TIMEFRAME}</h3>
+            <div>
+                <!-- IF S_IS_HOLIDAYS -->
+                    <!-- BEGIN holiday_list -->{holiday_list.NAME} ({L_ON} {holiday_list.ON_DAY})<!-- IF not holiday_list.S_LAST_ROW -->, <!-- ENDIF --><!-- END holiday_list -->
+                <!-- ELSE -->
+                    {L_NO_UPCOMING_HOLIDAYS}
+                <!-- ENDIF -->
+            </div>
         <!-- ENDIF -->
     <span class="corners-bottom"><span></span></span></div>
 </div>
@@ -332,7 +350,7 @@ function showAppropriate(p)
     {
         document.getElementById('submit-panel').style.display = 'none';
         document.getElementById('options-panel').style.display = 'none';
-        if({S_SHOW_UPCOMING_BIRTHDAYS} || {S_SHOW_UPCOMING_EVENTS})
+        if({S_SHOW_UPCOMING_BIRTHDAYS} || {S_SHOW_UPCOMING_EVENTS} || {S_SHOW_HOLIDAYS})
             document.getElementById('bday-panel').style.display = 'block';
         else
             document.getElementById('bday-panel').style.display = 'none';

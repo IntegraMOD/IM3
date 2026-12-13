@@ -959,11 +959,11 @@ $lang = array_merge($lang, array(
 
 $lang = array_merge($lang, array(
 	// ajaxlike
-	'AL_LIKE_NEW'					    => ' отримано нових лайків',	// header link message
-	'AL_LIKE_NEW_TITLE'				    => 'Список нових лайків',				// notification dialog title
-    'AL_LIKE_INFO'					    => 'лайкає ваш&nbsp;',				// userX `likes your` post
+	'AL_LIKE_NEW'				=> ' отримано нових реакцій',
+	'AL_LIKE_NEW_TITLE'				=> 'Список нових реакцій',
+    'AL_LIKE_INFO'					    => 'відреагував(ла) на ваш&nbsp;',				// userX `likes your` post
 	'AL_LIKE_SELF'				        => 'Перегляньте свою публікацію',
-	'AL_NO_LIKE_RECEIVED'				=> 'Поки що не отримано лайків.',
+	'AL_NO_LIKE_RECEIVED'				=> 'Поки що не отримано реакцій.',
 	// ajaxlike
 ));
 

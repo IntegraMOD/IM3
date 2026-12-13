@@ -124,6 +124,7 @@ $lang = array_merge($lang, array(
 
 	
 	'MODULES_BLOCK_ADDED'			=> 'Modules block added',
+	'SAVING_DATA'					=> 'Saving data...',
 	'DO_NOT_CHANGE'					=> '<br />Default type, not eidtable',
 	'CANT_DELETE'					=> 'You can\'t delete the welcome message',
 	'WELCOME'						=> 'welcome',

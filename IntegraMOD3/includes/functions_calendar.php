@@ -19,6 +19,8 @@ if (!defined('IN_PHPBB'))
 	exit;
 }
 
+include_once(__DIR__ . '/functions_calendar_holidays.php');
+
 /**
 * Some globals - Note that the file inclusion in any user facing file must be declared after $user->setup() to ensure
 * these variables can access the $user->lang array
@@ -207,6 +209,27 @@ function generate_month_array($mon, $year, $simple = false)
 				$month[$cal_id . ($birthday + $first_dom - $first_day_of_week)] = '<a href="'.append_sid("{$phpbb_root_path}calendar.$phpEx", 'mode=view&month=' . $mon . '&day=' . $birthday . '&year=' . $year) . '"><b>' . $birthday . '</b></a>';
 			}
 		}
+
+		if (calendar_show_holidays())
+		{
+			$holidays = get_holidays(0, $mon, $year, 'monthly');
+			$holiday_names = array();
+			if (is_array($holidays))
+			{
+				foreach ($holidays as $holiday)
+				{
+					$holiday_day = (int) gmdate('j', $holiday['holiday']);
+					$holiday_names[$holiday_day][] = $holiday['name'];
+				}
+			}
+			foreach ($holiday_names as $holiday_day => $names)
+			{
+				$holiday_key = $cal_id . ($holiday_day + $first_dom - $first_day_of_week);
+				$holiday_url = append_sid("{$phpbb_root_path}calendar.$phpEx", 'mode=view&month=' . $mon . '&day=' . $holiday_day . '&year=' . $year);
+				calendar_mark_minical_day($month, $holiday_key, $holiday_day, $holiday_url, implode(', ', $names));
+			}
+		}
+
 		$today = array();
 		[$today['mon'], $today['year'], $today['mday']] = explode('-', gmdate('n-Y-j', time() + $user->timezone + $user->dst));
 		//$today = getdate(gmdate('U', time()));

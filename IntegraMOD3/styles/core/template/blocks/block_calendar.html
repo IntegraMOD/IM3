@@ -16,7 +16,7 @@
 	<div class="calendar-table-wrap">
 		<table class="calendar">{CALENDAR_TABLE}</table>
 	</div>
-	<!-- IF S_SHOW_UPCOMING_EVENTS or S_SHOW_UPCOMING_BIRTHDAYS -->
+	<!-- IF S_SHOW_UPCOMING_EVENTS or S_SHOW_UPCOMING_BIRTHDAYS or S_SHOW_HOLIDAYS -->
 		<section class="calendar-upcoming" id="bday-panel">
 			<!-- IF S_SHOW_UPCOMING_EVENTS -->
 				<article class="calendar-upcoming-section">
@@ -46,12 +46,28 @@
 								</li>
 							<!-- END bday_list -->
 						</ul>
-					<!-- ELSE -->
-						<p>{L_NO_UPCOMING_BIRTHDAYS}</p>
-					<!-- ENDIF -->
-				</article>
-			<!-- ENDIF -->
-		</section>
+						<!-- ELSE -->
+									<p>{L_NO_UPCOMING_BIRTHDAYS}</p>
+								<!-- ENDIF -->
+							</article>
+						<!-- ENDIF -->
+						<!-- IF S_SHOW_HOLIDAYS -->
+							<article class="calendar-upcoming-section">
+								<h4>{L_UPCOMING_HOLIDAYS}{L_HOLIDAYS_TIMEFRAME}:</h4>
+								<!-- IF S_IS_HOLIDAYS -->
+									<ul>
+										<!-- BEGIN holiday_list -->
+											<li>
+												{holiday_list.NAME} ({L_ON} {holiday_list.ON_DAY})
+											</li>
+										<!-- END holiday_list -->
+									</ul>
+								<!-- ELSE -->
+									<p>{L_NO_UPCOMING_HOLIDAYS}</p>
+								<!-- ENDIF -->
+							</article>
+						<!-- ENDIF -->
+					</section>
 	<!-- ENDIF -->
 
 	<!-- IF S_NEW_EVENT -->

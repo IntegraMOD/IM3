@@ -43,14 +43,14 @@ if (empty($lang) || !is_array($lang))
 
 $lang = array_merge($lang, array(
 	// These lines are the same as in root/language/en/acp/common.php
-	'ACP_ABBCODES'				=> 'Advanced BBCode Box 3',
-	'ACP_ABBC3_SETTINGS'		=> 'ABBC3 Einstellungen',
-	'ACP_ABBC3_BBCODES'			=> 'ABBC3 BBCodes',
-	'LOG_CONFIG_ABBCODES'		=> '<strong>ABBC3 Einstellungen geändert</strong>',
-	'LOG_CONFIG_ABBCODES_ERROR'	=> '<strong>Fehler beim Speichern der ABBC3 Einstellungen</strong>',
+	'ACP_ABBCODES'				=> 'ABBCODE Box 4',
+	'ACP_ABBC3_SETTINGS'		=> 'ABBC4 Einstellungen',
+	'ACP_ABBC3_BBCODES'			=> 'ABBC4 BBCodes',
+	'LOG_CONFIG_ABBCODES'		=> '<strong>ABBC4 Einstellungen geändert</strong>',
+	'LOG_CONFIG_ABBCODES_ERROR'	=> '<strong>Fehler beim Speichern der ABBC4 Einstellungen</strong>',
 
 	// UCP settings
-	'UCP_ABBCODES'					=> 'Advanced BBCode Box 3',
+	'UCP_ABBCODES'					=> 'ABBCODE Box 4',
 	'UCP_ABBC3_SETTINGS'			=> 'Message-Editor BBCode schnittstelle',
 	'UCP_ABBC3_SETTINGS_EXPLAIN'	=> 'Beachten Sie, dass in <i>begrenzten</i> Modus nicht alle BBCodes verfügbar sein werden und müssen manuell eingegeben werden.',
 	'UCP_ABBC3_LIMITED'				=> 'Begrenzt - Einfach nur mit BBCodes keine Symbole',
@@ -58,23 +58,23 @@ $lang = array_merge($lang, array(
 	'UCP_ABBC3_STANDARD'			=> 'Standard - Ausführliche BBCodes Symbolleiste',
 
 	// ABBC3 settings page
-	'ABBCODES_SETINGS'					=> 'ABBC3 Einstellungen',
-	'ABBCODES_SETINGS_EXPLAIN'			=> 'Hier kannst du die Basiseinstellungen für den <strong>ABBC3</strong> festlegen, ihn aktivieren oder deaktivieren, sowie weitere Standardeinstellungen vornehmen.',
+	'ABBCODES_SETINGS'					=> 'ABBC4 Einstellungen',
+	'ABBCODES_SETINGS_EXPLAIN'			=> 'Hier kannst du die Basiseinstellungen für den <strong>ABBC4</strong> festlegen, ihn aktivieren oder deaktivieren, sowie weitere Standardeinstellungen vornehmen.',
 
 	'ABBCODES_VERSION_CHECK'			=> 'Versionsprüfung',
 	'ABBCODES_CURRENT_VERSION'			=> 'Derzeit installierte Version',
 	'ABBCODES_LATEST_VERSION'			=> 'Neueste Version',
 	'ABBCODES_DOWNLOAD_LATEST'			=> 'Neueste Version Herunterladen',
 
-	'ABBCODES_DISABLE'					=> 'ABBC3',
-	'ABBCODES_DISABLE_EXPLAIN'			=> 'Die <strong>Advanced BBCode Box 3</strong> für die Benutzer ein - bzw. ausschalten. Ist sie ausgeschaltet, werden die Standard Buttons von phpBB3 verwendet.',
+	'ABBCODES_DISABLE'					=> 'ABBC4',
+	'ABBCODES_DISABLE_EXPLAIN'			=> 'Die <strong>ABBCODE Box 4</strong> für die Benutzer ein - bzw. ausschalten. Ist sie ausgeschaltet, werden die Standard Buttons von phpBB3 verwendet.',
 	'ABBCODES_BG'						=> 'Hintergrundbild',
 	'ABBCODES_BG_EXPLAIN'				=> 'Ein Hintergrundbild für deine Icons.<br />Wähle  <em>Kein Bild</em> aus, um es passend zu deinem Style zu halten.',
 	'ABBCODES_TAB'						=> 'Zeige einen Trenner für die einzelnen Tags',
 	'ABBCODES_BOXRESIZE'				=> 'Verändere die Größe der Text Eingabebox',
 	'ABBCODES_BOXRESIZE_EXPLAIN'		=> 'Zeige Buttons, um die Größe Text Eingabe Box zu verändern.',
 	'ABBCODES_UCP_MODE'					=> 'UCP Kontrolloptionen',
-	'ABBCODES_UCP_MODE_EXPLAIN'			=> 'Erlaube den Benutzern ihren eigenen Editormodus zu verwenden. Sie können dann zwischen den standard phpBB3 BBCode Buttons, der ABBC3 “Erweiterten” oder der ABBC3 “Kompakt” Ansicht wählen.',
+	'ABBCODES_UCP_MODE_EXPLAIN'			=> 'Erlaube den Benutzern ihren eigenen Editormodus zu verwenden. Sie können dann zwischen den standard phpBB3 BBCode Buttons, der ABBC4 “Erweiterten” oder der ABBC4 “Kompakt” Ansicht wählen.',
 
 	'ABBCODES_WIZARD'					=> 'Helfer',
 	'ABBCODES_WIZARD_SIZE'				=> 'Größe der Helferanzeige',
@@ -88,7 +88,7 @@ $lang = array_merge($lang, array(
 	'ABBCODES_RESIZER'					=> 'Image Resizer',
 	'ABBCODES_RESIZE'					=> 'Große Bilder verkleinern',
 	'ABBCODES_RESIZE_EXPLAIN'			=> 'Hiermit wird der Fehler des [img] BBCode korrigiert, wenn jemand ein Bild hochlädt, das die Dimensionen deines Forums überschreitet.',
-	'ABBCODES_JAVASCRIPT_EXPLAIN'		=> '<strong>Hinweis:</strong> Die <em>AdvancedBox JS</em> ist eine Javascript Software, die Bilder in voller Größe anzeigt.<br />Du kannst  <strong>ABBC3</strong> aber auch anderen Scripts verwenden. Diese Scripts sind optional. Jedes Script hat seinen eigenen Support. Daher bin ich dafür nicht verantwortlich. Ich werde auch keinerlei Fragen zu Problemen oder Fehlern zu diesen Sripts beantworten.',
+	'ABBCODES_JAVASCRIPT_EXPLAIN'		=> '<strong>Hinweis:</strong> Die <em>AdvancedBox JS</em> ist eine Javascript Software, die Bilder in voller Größe anzeigt.<br />Du kannst  <strong>ABBC4</strong> aber auch anderen Scripts verwenden. Diese Scripts sind optional. Jedes Script hat seinen eigenen Support. Daher bin ich dafür nicht verantwortlich. Ich werde auch keinerlei Fragen zu Problemen oder Fehlern zu diesen Sripts beantworten.',
 	'ABBCODES_RESIZE_METHOD'			=> 'Änderungsmethode',
 	'ABBCODES_RESIZE_METHOD_EXPLAIN'	=> 'Wähle aus, wie die Bilder in verschiedenen Situationen als Vollbild dargestellt werden sollen.',
 	'ABBCODES_RESIZE_BAR'				=> 'Hinweis zur Größenänderung',
@@ -134,10 +134,10 @@ $lang = array_merge($lang, array(
 	'ABBCODES_SELECT_ALL'				=> 'Alle auswählen',
 
 	// ABBC3 BBCodes page
-	'ABBCODES_CONFIG'					=> 'ABBC3 Komponenteneinstellungen',
+	'ABBCODES_CONFIG'					=> 'ABBC4 Komponenteneinstellungen',
 	'ABBCODES_CONFIG_EXPLAIN'			=> 'Hier können Sie die Reihenfolge der BBCodes in der Symbolleiste (Drag-and-Drop die Tabellenzeilen zu organisieren) und bearbeiten Sie die Optionen für jede der BBCodes.',
 
-	'ABBCODES_EDIT'						=> 'ABBC3 BBCode bearbeiten',
+	'ABBCODES_EDIT'						=> 'ABBC4 BBCode bearbeiten',
 	'ABBCODES_EDIT_EXPLAIN'				=> 'Hier kannst du festlegen, wer welche BBCodes verwenden darf, sowie die Reihenfolge und das dazugehörige Icon festlegen.',
 
 	'ABBCODES_GROUPS_EXPLAIN'			=> '<strong>Gruppen verwalten:</strong> Wenn keine Gruppen angegeben wurden, kann dieser BBCode von allen Benutzer verwendet werden.<br />Um mehrere Gruppen gleichzeitig auszuwählen bzw. abzuwählen, verwende die CTRL Taste zusammen mit der Maus (Cmd beim Mac), um die gewünschten Gruppen auszuwählen. Falls du vergisst die CTRL/Cmd Taste gedrückt zu halten, gehen die vorherigen Einstellungen verloren.',
@@ -162,23 +162,23 @@ $lang = array_merge($lang, array(
 													'fancy'		=> '“witzigen” Auswähler',
 													'tigra'		=> 'Tigra Farbwähler'),
 
-	'ABBCODES_MOD_DISABLE'				=> 'Die <strong>Advanced BBCode Box 3</strong> ist deaktiviert.<br />',
+	'ABBCODES_MOD_DISABLE'				=> 'Die <strong>ABBCODE Box 4</strong> ist deaktiviert.<br />',
 	'ABBCODES_STATUS'					=> 'Status',
 	'ABBCODES_ACTIVATED'				=> 'aktiviert',
 	'ABBCODES_DEACTIVATED'				=> 'deaktiviert',
 
 	// UMIL Installer
 	// Main
-	'INSTALLER_TITLE'					=> 'Advanced BBCode Box 3',
-	'INSTALLER_TITLE_EXPLAIN'			=> 'Willkommen im <strong>ABBC3</strong> Installationsmenü',
+	'INSTALLER_TITLE'					=> 'ABBCODE Box 4',
+	'INSTALLER_TITLE_EXPLAIN'			=> 'Willkommen im <strong>ABBC4</strong> Installationsmenü',
 
-	'INSTALLER_INSTALL_WELCOME'			=> 'Wenn du auswählst, daß du ABBC3 installieren möchtest, werden alle Datenbankeinträge früherer Version gelöscht.',
+	'INSTALLER_INSTALL_WELCOME'			=> 'Wenn du auswählst, daß du ABBC4 installieren möchtest, werden alle Datenbankeinträge früherer Version gelöscht.',
 	'INSTALLER_INSTALL_WELCOME_NOTE'	=> 'Bitte beachte, daß einige BBCodes möglicherweise <strong>nicht</strong> korrekt angezeigt werden können.
 											<br />Falls du Probleme bei der Verwendung des <a href="http://www.phpbb.com/support/stk/" title="" onclick="window.open(this.href);return false;">Support Toolkit <em>(STK)</em></a> <strong> haben solltest, verwenden in den Admin Tools » Reparse BBCode</strong>.
 											<br /><br />Bevor du diese MOD auf deinem Board installierst, solltest du ein Backup der Dateien und der Datenbank machen.',
 	// Stages
-	'INSTALLER_CONFIGS_ADD'				=> 'ABBC3 Konfiguration',
-	'INSTALLER_BBCODES_ADD'				=> 'ABBC3 bbCodes',
+	'INSTALLER_CONFIGS_ADD'				=> 'ABBC4 Konfiguration',
+	'INSTALLER_BBCODES_ADD'				=> 'ABBC4 bbCodes',
 	// Misc
 	'INSTALLER_RESIZE_CHECK'			=> 'Image Resizer update-prüfung abgeschlossen',
 	'INSTALLER_BBVIDEO_UPDATER'			=> 'BBvideos wurden aktualisiert',

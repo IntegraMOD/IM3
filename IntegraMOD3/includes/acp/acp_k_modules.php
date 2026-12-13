@@ -213,6 +213,12 @@ class acp_k_modules
 		generate_smilies('inline', 0);
 		s_get_vars();
 
+		if (!function_exists('display_custom_bbcodes'))
+		{
+			include($phpbb_root_path . 'includes/functions_display.' . $phpEx);
+		}
+		display_custom_bbcodes();
+
 		switch ($mode)
 		{
 			case 'edit':
@@ -404,24 +410,9 @@ class acp_k_modules
 				}
 				else
 				{
-					$list = '';
-
-					$sql = 'SELECT DISTINCT mod_id, mod_name, mod_type FROM ' . K_MODULES_TABLE . ' GROUP BY mod_type';
-					$result = $db->sql_query($sql);
-
-					while ($row = $db->sql_fetchrow($result))
-					{
-						if ($row['mod_id'] != 1) // skip welcome_message
-						{
-							$list .= "'" . $row['mod_name'] . "'";
-							$list .= ",";
-						}
-					}
-					$db->sql_freeresult($result);
-
 					if ($add_style)
 					{
-						get_theme_data($list);
+						get_theme_data(0);
 					}
 					else
 					{
@@ -554,17 +545,15 @@ function get_mod_types()
 {
 	global $db, $template;
 
-	$sql = 'SELECT DISTINCT mod_id, mod_type FROM ' . K_MODULES_TABLE . ' GROUP BY mod_type';
+	// skip welcome_message (mod_id 1)
+	$sql = 'SELECT DISTINCT mod_type FROM ' . K_MODULES_TABLE . ' WHERE mod_id <> 1 ORDER BY mod_type';
 	$result = $db->sql_query($sql);
 
 	while ($row = $db->sql_fetchrow($result))
 	{
-		if ($row['mod_id'] != 1) // skip welcome_message
-		{
-			$template->assign_block_vars('available', array(
-				'S_AVAILABLE_TYPES'	=> $row['mod_type'],
-			));
-		}
+		$template->assign_block_vars('available', array(
+			'S_AVAILABLE_TYPES'	=> $row['mod_type'],
+		));
 	}
 	$db->sql_freeresult($result);
 }

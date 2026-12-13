@@ -87,6 +87,7 @@ function ajaxlike_fulllistbox(post_id, topic_id, forum_id, callback_url, like_on
 		jQuery("#dialog:ui-dialog").dialog("destroy");
 
 		jQuery("#ajaxlike-dialog").dialog({
+			classes: { 'ui-dialog': 'ajaxlike-dialog-window' },
 			width: '500',
 			height: '400',
 			modal: true,
@@ -195,6 +196,7 @@ function ajaxlike_liked_listbox(callback_url) {
 		jQuery("#dialog:ui-dialog").dialog("destroy");
 
 		jQuery("#ajaxlike-not-dialog").dialog({
+			classes: { 'ui-dialog': 'ajaxlike-dialog-window' },
 			width: '500',
 			height: '400',
 			modal: true,

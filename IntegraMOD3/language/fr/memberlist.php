@@ -168,13 +168,13 @@ $lang = array_merge($lang, array(
 
 $lang = array_merge($lang, array(
 	// ajaxlike
-	'AL_TITLE'				=> 'Derniers j’aime',
-	'AL_NO_LIKE'			=> 'Aucun message aimé pour le moment.',
+	'AL_TITLE'				=> 'Dernières réactions',
+	'AL_NO_LIKE'			=> 'Aucune réaction à un message pour le moment.',
 	'AL_BY'					=> 'posté par',			// like by
-	'AL_AT'					=> 'Aimé le',			// like date
+	'AL_AT'					=> 'Réagi le',			// like date
 	'AL_VIEW'				=> '[Voir le message]',
-	'AL_LIKE_COUNT_TEXT'	=> 'J’aime',				// number of likes
-	'AL_LIKED_COUNT_TEXT'	=> 'Aimé dans',			// number of recieved likes
+	'AL_LIKE_COUNT_TEXT'	=> 'Réactions',				// number of likes
+	'AL_LIKED_COUNT_TEXT'	=> 'Réactions reçues dans',			// number of recieved likes
 	'AL_POSTS_TEXT'			=> 'messages',
 	'AL_POST_TEXT'			=> 'message',
 	// ajaxlike

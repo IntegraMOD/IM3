@@ -4636,6 +4636,7 @@ CREATE TABLE phpbb_users (
 	user_push_web_sub_topic INTEGER DEFAULT 1 NOT NULL,
 	user_push_web_news INTEGER DEFAULT 1 NOT NULL,
 	user_push_web_announce INTEGER DEFAULT 1 NOT NULL,
+	user_push_web_profile INTEGER DEFAULT 0 NOT NULL,
 	user_push_sms_friend_req INTEGER DEFAULT 0 NOT NULL,
 	user_push_sms_friend_acc INTEGER DEFAULT 0 NOT NULL,
 	user_push_sms_pm INTEGER DEFAULT 0 NOT NULL,
@@ -4644,7 +4645,8 @@ CREATE TABLE phpbb_users (
 	user_push_sms_sub_post INTEGER DEFAULT 0 NOT NULL,
 	user_push_sms_sub_topic INTEGER DEFAULT 0 NOT NULL,
 	user_push_sms_news INTEGER DEFAULT 0 NOT NULL,
-	user_push_sms_announce INTEGER DEFAULT 0 NOT NULL
+	user_push_sms_announce INTEGER DEFAULT 0 NOT NULL ,
+	user_push_sms_profile INTEGER DEFAULT 0 NOT NULL
 );;
 
 ALTER TABLE phpbb_users ADD PRIMARY KEY (user_id);;

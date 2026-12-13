@@ -1000,11 +1000,11 @@ $lang = array_merge($lang, array(
 
 $lang = array_merge($lang, array(
 	// ajaxlike
-	'AL_LIKE_NEW'					=> ' nuevo(s) me gusta recibido(s)',	// header link message
-	'AL_LIKE_NEW_TITLE'				=> 'Lista de nuevos me gusta',				// notification dialog title
-	'AL_LIKE_INFO'					=> 'Le gusta su&nbsp;',				// userX `likes your` post
+	'AL_LIKE_NEW'				=> ' nueva(s) reacción(es) recibida(s)',
+	'AL_LIKE_NEW_TITLE'				=> 'Lista de nuevas reacciones',
+	'AL_LIKE_INFO'					=> 'reaccionó a tu&nbsp;',				// userX `likes your` post
 	'AL_LIKE_SELF'					=> 'Ver su mensaje',
-	'AL_NO_LIKE_RECEIVED'			=> 'Aún no ha recibido ningún me gusta.',
+	'AL_NO_LIKE_RECEIVED'				=> 'Aún no ha recibido ninguna reacción.',
 	// ajaxlike
 ));
 

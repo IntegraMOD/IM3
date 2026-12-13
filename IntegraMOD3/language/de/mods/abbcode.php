@@ -43,11 +43,11 @@ if (empty($lang) || !is_array($lang))
 
 $lang = array_merge($lang, array(
 // Help page
-	'ABBC3_HELP_TITLE'			=> 'Advanced BBCode Box 3 :: Hilfe Seite',
+	'ABBC3_HELP_TITLE'			=> 'ABBCODE Box 4 :: Hilfe Seite',
 	'ABBC3_HELP_DESC'			=> 'Beschreibung',
 	'ABBC3_HELP_WRITE'			=> 'Dein Schreibformat',
 	'ABBC3_HELP_VIEW'			=> 'Unser Anzeigeformat',
-	'ABBC3_HELP_ABOUT'			=> 'Advanced BBCode Box 3 by <a href="http://www.phpbb.com/customise/db/mod/advanced_bbcode_box_3/" onclick="window.open(this.href);return false;">mssti</a>',
+	'ABBC3_HELP_ABOUT'			=> 'ABBCODE Box 4 by <a href="http://www.phpbb.com/customise/db/mod/advanced_bbcode_box_3/" onclick="window.open(this.href);return false;">mssti</a>',
 //	'ABBC3_HELP_ALT'			=> 'Advanced BBCode Box 3 (aka ABBC3)',
 
 // Image Resizer JS
@@ -527,7 +527,7 @@ $lang = array_merge($lang, array(
 	'ABBC3_SEARCH_MOVER'		=> 'Gib das Suchwort ein',
 	'ABBC3_SEARCH_TIP'			=> '[search]text[/search] oder [search=bing|yahoo|google|altavista|lycos|wikipedia]text[/search]',
 ##	For translator:                                                              yes                                                 yes                                                   yes                                                    yes                                                       yes                                                   yes
-	'ABBC3_SEARCH_VIEW'			=> '[search]Advanced BBCode Box 3[/search]<br /> oder [search=bing]Advanced BBCode Box 3[/search]<br /> oder [search=yahoo]Advanced BBCode Box 3[/search]<br /> oder [search=google]Advanced BBCode Box 3[/search]<br /> oder [search=altavista]Advanced BBCode Box 3[/search]<br /> oder [search=lycos]Advanced BBCode Box 3[/search]<br /> oder [search=wikipedia]Advanced BBCode Box 3[/search]',
+	'ABBC3_SEARCH_VIEW'			=> '[search]ABBCODE Box 4[/search]<br /> oder [search=bing]ABBCODE Box 4[/search]<br /> oder [search=yahoo]ABBCODE Box 4[/search]<br /> oder [search=google]ABBCODE Box 4[/search]<br /> oder [search=altavista]ABBCODE Box 4[/search]<br /> oder [search=lycos]ABBCODE Box 4[/search]<br /> oder [search=wikipedia]ABBCODE Box 4[/search]',
 
 	// BBvideo Wizard
 	'ABBC3_BBVIDEO_TAG'			=> 'BBvideo',

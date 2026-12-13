@@ -607,7 +607,8 @@ $lang = array_merge($lang, array(
 	'CONFIG_SITE_DESC'				=> 'Een korte tekst om je forum te beschrijven',
 	'CONFIG_SITENAME'				=> 'mijndomein.nl',
 
-	'DEFAULT_INSTALL_POST'			=> 'Dit is een voorbeeldbericht in je phpBB3 installatie. Alles lijkt correct te functioneren. Je mag dit bericht, indien gewenst, verwijderen en verder gaan met het instellen van je forum. Tijdens de installatie werden een aantal permissies voor de voorgedefinieerde gebruikersgroepen (beheerders, bots, globale moderators, gasten, geregistreerde gebruikers en geregistreerde COPPA gebruikers) aan je eerste categorie en forum toegewezen. Het is aan te raden je eerste categorie en forum te hernoemen en nadien de permissies over te nemen als je een nieuwe categorie of forum aanmaakt. Als je er toch voor kiest om je eerste categorie en forum te verwijderen, vergeet dan niet permissies toe te wijzen aan deze gebruikersgroepen telkens je een nieuwe categorie of forum aanmaakt. Veel plezier!',
+	'DEFAULT_INSTALL_POST'			=> 'Dit is een voorbeeldbericht in je phpBB3 installatie. Alles lijkt correct te functioneren. Je mag dit bericht, indien gewenst, verwijderen en verder gaan met het instellen van je forum. Tijdens de installatie werden een aantal permissies voor de voorgedefinieerde gebruikersgroepen (beheerders, bots, globale moderators, gasten, geregistreerde gebruikers en geregistreerde COPPA gebruikers) aan je eerste categorie en forum toegewezen. [b]Het is aan te raden je eerste categorie en forum te hernoemen en nadien de permissies over te nemen als je een nieuwe categorie of forum aanmaakt.[/b] Als je er toch voor kiest om je eerste categorie en forum te verwijderen, vergeet dan niet permissies toe te wijzen aan deze gebruikersgroepen telkens je een nieuwe categorie of forum aanmaakt.
+[color=#4080FF][size=150]Veel plezier![/size][/color]',
 
 	'FORUMS_FIRST_CATEGORY'			=> 'Je eerste categorie',
 	'FORUMS_TEST_FORUM_DESC'		=> 'Omschrijving van je eerste forum.',

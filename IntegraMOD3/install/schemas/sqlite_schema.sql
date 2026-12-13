@@ -3108,6 +3108,7 @@ CREATE TABLE phpbb_users (
 	user_push_web_sub_topic INTEGER UNSIGNED NOT NULL DEFAULT '1',
 	user_push_web_news INTEGER UNSIGNED NOT NULL DEFAULT '1',
 	user_push_web_announce INTEGER UNSIGNED NOT NULL DEFAULT '1',
+	user_push_web_profile INTEGER UNSIGNED NOT NULL DEFAULT '0',
 	user_push_sms_friend_req INTEGER UNSIGNED NOT NULL DEFAULT '0',
 	user_push_sms_friend_acc INTEGER UNSIGNED NOT NULL DEFAULT '0',
 	user_push_sms_pm INTEGER UNSIGNED NOT NULL DEFAULT '0',
@@ -3116,7 +3117,8 @@ CREATE TABLE phpbb_users (
 	user_push_sms_sub_post INTEGER UNSIGNED NOT NULL DEFAULT '0',
 	user_push_sms_sub_topic INTEGER UNSIGNED NOT NULL DEFAULT '0',
 	user_push_sms_news INTEGER UNSIGNED NOT NULL DEFAULT '0',
-	user_push_sms_announce INTEGER UNSIGNED NOT NULL DEFAULT '0'
+	user_push_sms_announce INTEGER UNSIGNED NOT NULL DEFAULT '0' ,
+	user_push_sms_profile INTEGER UNSIGNED NOT NULL DEFAULT '0'
 );
 
 CREATE INDEX phpbb_users_user_birthday ON phpbb_users (user_birthday);

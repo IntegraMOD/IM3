@@ -131,7 +131,7 @@ $lang = array_merge($lang, array(
 	'SELECT_SORT_METHOD'	=> 'Оберіть метод сортування',
 	'SEND_IM'	=> 'Миттєві повідомлення',
 	'SEND_MESSAGE'	=> 'Повідомлення',
-	'SORT_EMAIL'	=> 'E-mail',
+	'SORT_EMAIL'	=> 'Ел. пошта',
 	'SORT_LAST_ACTIVE'	=> 'Останнє відвідування',
 	'SORT_POST_COUNT'	=> 'Кількість повідомлень',
 	'USERNAME_BEGINS_WITH'	=> 'Ім\'я починається з',
@@ -152,14 +152,14 @@ $lang = array_merge($lang, array(
 
 $lang = array_merge($lang, array(
 	// ajaxlike
-	'AL_TITLE'				=> 'Last Likes',
-	'AL_NO_LIKE'			=> 'No post liked yet.',
-	'AL_BY'					=> 'posted by',			// like by
-	'AL_AT'					=> 'Liked at',			// like date
-	'AL_VIEW'				=> '[View Post]',
-	'AL_LIKE_COUNT_TEXT'	=> 'Likes',				// number of likes
-	'AL_LIKED_COUNT_TEXT'	=> 'Liked in',			// number of recieved likes
-	'AL_POSTS_TEXT'			=> 'posts',
-	'AL_POST_TEXT'			=> 'post',
+	'AL_TITLE'				=> 'Останні реакції',
+	'AL_NO_LIKE'			=> 'Ще немає реакцій на дописи.',
+	'AL_BY'					=> 'автор',			// like by
+	'AL_AT'					=> 'Відреаговано',			// like date
+	'AL_VIEW'				=> '[Переглянути допис]',
+	'AL_LIKE_COUNT_TEXT'	=> 'Реакції',				// number of likes
+	'AL_LIKED_COUNT_TEXT'	=> 'Отримано реакцій у',			// number of recieved likes
+	'AL_POSTS_TEXT'			=> 'дописах',
+	'AL_POST_TEXT'			=> 'допис',
 	// ajaxlike
 ));

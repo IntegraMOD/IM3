@@ -541,7 +541,8 @@ $lang = array_merge($lang, array(
     'CONFIG_BOARD_EMAIL_SIG' => 'Gracias, La Administración',
     'CONFIG_SITE_DESC' => 'Un texto corto para describir su foro',
     'CONFIG_SITENAME' => 'sudominio.com',
-    'DEFAULT_INSTALL_POST' => 'Este es un mensaje de ejemplo en su instalación de IntegraMOD. Todo parece funcionar. Puede eliminar este mensaje si lo desea y continuar configurando su foro. Durante la instalación su primera categoría y su primer foro se asignan con un conjunto apropiado de permisos para los grupos predefinidos administradores, bots, moderadores globales, invitados, usuarios registrados y usuarios COPPA registrados. Si también elige eliminar su primera categoría y su primer foro, no olvide asignar permisos para todos estos grupos en todas las nuevas categorías y foros que cree. Se recomienda renombrar su primera categoría y su primer foro y copiar permisos desde éstos al crear nuevas categorías y foros. ¡Diviértase!',
+    'DEFAULT_INSTALL_POST' => 'Este es un mensaje de ejemplo en su instalación de IntegraMOD. Todo parece funcionar. Puede eliminar este mensaje si lo desea y continuar configurando su foro. Durante la instalación su primera categoría y su primer foro se asignan con un conjunto apropiado de permisos para los grupos predefinidos administradores, bots, moderadores globales, invitados, usuarios registrados y usuarios COPPA registrados. Si también elige eliminar su primera categoría y su primer foro, no olvide asignar permisos para todos estos grupos en todas las nuevas categorías y foros que cree. [b]Se recomienda renombrar su primera categoría y su primer foro y copiar permisos desde éstos al crear nuevas categorías y foros.[/b]
+[color=#4080FF][size=150]¡Diviértase![/size][/color]',
     'FORUMS_FIRST_CATEGORY' => 'Su primera categoría',
     'FORUMS_TEST_FORUM_DESC' => 'Descripción de su primer foro.',
     'FORUMS_TEST_FORUM_TITLE' => 'Su primer foro',

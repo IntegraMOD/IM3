@@ -268,6 +268,21 @@
 					<!-- END birthday_row -->
 				<!-- ENDIF -->
 			</p>
+			<!-- IF S_SHOW_HOLIDAYS -->
+				<h2>{L_HOLIDAYS} {I_MONTH}/{I_DAY}/{I_YEAR}</h2>
+				<p>
+					<!-- IF S_NO_HOLIDAY -->
+						{L_NO_HOLIDAYS_TODAY}
+					<!-- ELSE -->
+						<!-- BEGIN holiday_row -->
+							<span class="calendar-holiday">{holiday_row.NAME}</span>
+							<!-- IF not holiday_row.S_LAST_ROW -->
+								,
+							<!-- ENDIF -->
+						<!-- END holiday_row -->
+					<!-- ENDIF -->
+				</p>
+			<!-- ENDIF -->
 		</div>
 	</section>
 </section>

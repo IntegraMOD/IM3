@@ -16,7 +16,7 @@
 		</td>
     </tr>
 </table>
-<!-- IF S_SHOW_UPCOMING_EVENTS or S_SHOW_UPCOMING_BIRTHDAYS -->
+<!-- IF S_SHOW_UPCOMING_EVENTS or S_SHOW_UPCOMING_BIRTHDAYS or S_SHOW_HOLIDAYS -->
 <br />
 <table width="100%" cellpadding="1" cellspacing="1" border="0">
 <tr><td>
@@ -40,6 +40,17 @@
                         {L_CONGRATULATIONS}: <!-- BEGIN bday_list -->{bday_list.USERNAME_FULL} ({bday_list.AGE} {L_ON} {bday_list.ON_DAY})<!-- IF not bday_list.S_LAST_ROW --><hr /><!-- ENDIF --><!-- END bday_list -->
                     <!-- ELSE -->
                         {L_NO_UPCOMING_BIRTHDAYS}
+                    <!-- ENDIF -->
+                </div>
+                <br />
+            <!-- ENDIF -->
+            <!-- IF S_SHOW_HOLIDAYS -->
+                <strong>{L_UPCOMING_HOLIDAYS}{L_HOLIDAYS_TIMEFRAME}:</strong><hr />
+                <div>
+                    <!-- IF S_IS_HOLIDAYS -->
+                        <!-- BEGIN holiday_list -->{holiday_list.NAME} ({L_ON} {holiday_list.ON_DAY})<!-- IF not holiday_list.S_LAST_ROW --><hr /><!-- ENDIF --><!-- END holiday_list -->
+                    <!-- ELSE -->
+                        {L_NO_UPCOMING_HOLIDAYS}
                     <!-- ENDIF -->
                 </div>
             <!-- ENDIF -->

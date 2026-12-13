@@ -5915,6 +5915,7 @@ CREATE TABLE phpbb_users (
 	user_push_web_sub_topic number(1) DEFAULT '1' NOT NULL,
 	user_push_web_news number(1) DEFAULT '1' NOT NULL,
 	user_push_web_announce number(1) DEFAULT '1' NOT NULL,
+	user_push_web_profile number(1) DEFAULT '0' NOT NULL,
 	user_push_sms_friend_req number(1) DEFAULT '0' NOT NULL,
 	user_push_sms_friend_acc number(1) DEFAULT '0' NOT NULL,
 	user_push_sms_pm number(1) DEFAULT '0' NOT NULL,
@@ -5924,6 +5925,7 @@ CREATE TABLE phpbb_users (
 	user_push_sms_sub_topic number(1) DEFAULT '0' NOT NULL,
 	user_push_sms_news number(1) DEFAULT '0' NOT NULL,
 	user_push_sms_announce number(1) DEFAULT '0' NOT NULL,
+	user_push_sms_profile number(1) DEFAULT '0' NOT NULL,
 	CONSTRAINT pk_phpbb_users PRIMARY KEY (user_id),
 	CONSTRAINT u_phpbb_username_clean UNIQUE (username_clean)
 )

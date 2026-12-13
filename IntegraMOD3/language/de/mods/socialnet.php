@@ -344,9 +344,9 @@ $lang = array_merge($lang, array(
 	'SN_UP_TABS_SPINNER'					 => '<em>Laden&#8230;<\/em>',
 	'SN_UP_EMOTES'							 => 'Emote senden',
 
-	'SN_LIKED_POSTS'						 => 'Erhaltene Likes',
+	'SN_LIKED_POSTS'				=> 'Erhaltene Reaktionen',
 	'SN_SEARCH_LIKED_POSTS'					 => 'Beiträge mit „Gefällt mir“ suchen',
-	'SN_LIKES_SENT'         				 => 'Vergebene Likes',
+	'SN_LIKES_SENT'				=> 'Vergebene Reaktionen',
 	'SN_SEARCH_LIKES_SENT'  				 => 'Beiträge suchen, die du mit „Gefällt mir“ markiert hast',
 
 	'SN_UP_PROFILE_VALUE_DELETED'			 => '<em>Entfernt</em>',

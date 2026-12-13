@@ -165,10 +165,13 @@ function set_val(data, id)
 		<dd><br /><input class="post" size="17" maxlength="17" name="mod_last_updated" value="{edit.S_MOD_LAST_UPDATED}" type="text"></dd>
 	</dl>
 
-	<div style="padding:0px; margin: 0px; margin-top: -20px;">
-		<h2>{L_EDITOR_NAME}</h2>
+	<div>
 		<fieldset>
+			<!-- IF S_ABBC3_MOD and not S_ABBC3_DISABLED -->
+			<!-- INCLUDE posting_abbcode_buttons.html -->
+			<!-- ELSE -->
 			<!-- INCLUDE sgp_editor/sgp_quickreply_buttons.html -->
+			<!-- ENDIF -->
 			<div style="float:right; text-align:center; width:20%;"><strong style="padding:8px;">{L_SMILIES}</strong>
 				<span style="width:100%; min-height: 160px; float:right; text-align:center; padding:8px; border-left: solid 1px #B4BAC0;">
 					<!-- INCLUDE sgp_editor/sgp_quickreply_smilies.html -->
@@ -271,10 +274,13 @@ function set_val(data, id)
 		<dd>{L_INFO_2_EXPLAIN}</dd>
 	</dl>
 
-	<div style="padding:0px; margin: 0px; margin-top: -20px;">
-		<h2>{L_EDITOR_NAME}</h2>
+	<div>
 		<fieldset>
+			<!-- IF S_ABBC3_MOD and not S_ABBC3_DISABLED -->
+			<!-- INCLUDE posting_abbcode_buttons.html -->
+			<!-- ELSE -->
 			<!-- INCLUDE sgp_editor/sgp_quickreply_buttons.html -->
+			<!-- ENDIF -->
 			<div style="float:right; text-align:center; width:20%;"><strong style="padding:8px;">{L_SMILIES}</strong>
 				<span style="width:100%; min-height: 160px; float:right; text-align:center; padding:8px; border-left: solid 1px #B4BAC0;">
 					<!-- INCLUDE sgp_editor/sgp_quickreply_smilies.html -->
@@ -402,10 +408,13 @@ function set_val(data, id)
 		<dd><textarea id="mod_details" name="mod_details" rows="3" cols="200">{welcome.S_MOD_DETAILS}</textarea></dd>
 	</dl>
 -->
-	<div style="padding:0px; margin: 0px; margin-top: -20px;">
-		<h2>{L_EDITOR_NAME}</h2>
+	<div>
 		<fieldset>
+			<!-- IF S_ABBC3_MOD and not S_ABBC3_DISABLED -->
+			<!-- INCLUDE posting_abbcode_buttons.html -->
+			<!-- ELSE -->
 			<!-- INCLUDE sgp_editor/sgp_quickreply_buttons.html -->
+			<!-- ENDIF -->
 			<div style="float:right; text-align:center; width:20%;"><strong style="padding:8px;">{L_SMILIES}</strong>
 				<span style="width:100%; min-height: 160px; float:right; text-align:center; padding:8px; border-left: solid 1px #B4BAC0;">
 					<!-- INCLUDE sgp_editor/sgp_quickreply_smilies.html -->

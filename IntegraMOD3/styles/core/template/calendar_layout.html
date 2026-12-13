@@ -1,6 +1,6 @@
 <!-- INCLUDE overall_header.html -->
 
-<section class="calendar-page" data-calendar-page="1" data-active-tab="{ACTIVE_TAB}" data-show-upcoming="<!-- IF S_SHOW_UPCOMING_BIRTHDAYS or S_SHOW_UPCOMING_EVENTS -->1<!-- ELSE -->0<!-- ENDIF -->" data-monday-first="<!-- IF S_MONDAY_FIRST -->1<!-- ELSE -->0<!-- ENDIF -->" data-override-user="<!-- IF S_OVERRIDE_USER -->1<!-- ELSE -->0<!-- ENDIF -->">
+<section class="calendar-page" data-calendar-page="1" data-active-tab="{ACTIVE_TAB}" data-show-upcoming="<!-- IF S_SHOW_UPCOMING_BIRTHDAYS or S_SHOW_UPCOMING_EVENTS or S_SHOW_HOLIDAYS -->1<!-- ELSE -->0<!-- ENDIF -->" data-monday-first="<!-- IF S_MONDAY_FIRST -->1<!-- ELSE -->0<!-- ENDIF -->" data-override-user="<!-- IF S_OVERRIDE_USER -->1<!-- ELSE -->0<!-- ENDIF -->">
 	<h2>{L_CALENDAR_MONTH}</h2>
 
 	<!-- IF S_FORUM_RULES -->
@@ -157,7 +157,7 @@
 								</label>
 							</div>
 						</div>
-						<div class="ucp-form-row">
+						<div class="ucp-form-row ucp-form-row-inline">
 							<label class="ucp-form-label" for="cal_upcoming_events_days">{L_UPCOMING_EVENTS_DAYS}:</label>
 							<input type="text" name="cal_upcoming_events_days" id="cal_upcoming_events_days" size="2" maxlength="2" value="{UPCOMING_EVENTS_DAYS}" class="inputbox autowidth ucp-form-input" data-action="calendar-check-max" data-max="{EVENTS_LIST_MAX_DAYS}" />
 						</div>
@@ -183,9 +183,20 @@
 								</label>
 							</div>
 						</div>
-						<div class="ucp-form-row">
+						<div class="ucp-form-row ucp-form-row-inline">
 							<label class="ucp-form-label" for="cal_upcoming_birthdays_days">{L_UPCOMING_BIRTHDAYS_DAYS}:</label>
 							<input type="text" name="cal_upcoming_birthdays_days" id="cal_upcoming_birthdays_days" size="2" maxlength="2" value="{UPCOMING_BIRTHDAYS_DAYS}" class="inputbox autowidth ucp-form-input" data-action="calendar-check-max" data-max="{BDAYS_LIST_MAX_DAYS}" />
+						</div>
+						<div class="ucp-form-row">
+							<p class="ucp-form-label">{L_SHOW_HOLIDAYS}</p>
+							<div class="ucp-form-inline">
+								<label for="holidays_on">
+									<input type="radio" name="cal_holidays" id="holidays_on" value="1" <!-- IF S_SHOW_HOLIDAYS --> checked="checked"<!-- ENDIF --> /> {L_YES}
+								</label>
+								<label for="holidays_off">
+									<input type="radio" name="cal_holidays" id="holidays_off" value="0" <!-- IF not S_SHOW_HOLIDAYS --> checked="checked"<!-- ENDIF --> /> {L_NO}
+								</label>
+							</div>
 						</div>
 						<div class="ucp-actions">
 							<input type="submit" name="submit_settings" value="{L_SUBMIT}" class="button1" />
@@ -229,6 +240,23 @@
 							<!-- END bday_list -->
 						<!-- ELSE -->
 							{L_NO_UPCOMING_BIRTHDAYS}
+						<!-- ENDIF -->
+					</p>
+				</article>
+			<!-- ENDIF -->
+			<!-- IF S_SHOW_HOLIDAYS -->
+				<article class="calendar-upcoming-section">
+					<h3>{L_UPCOMING_HOLIDAYS}{L_HOLIDAYS_TIMEFRAME}</h3>
+					<p>
+						<!-- IF S_IS_HOLIDAYS -->
+							<!-- BEGIN holiday_list -->
+								{holiday_list.NAME} ({L_ON} {holiday_list.ON_DAY})
+								<!-- IF not holiday_list.S_LAST_ROW -->
+									,
+								<!-- ENDIF -->
+							<!-- END holiday_list -->
+						<!-- ELSE -->
+							{L_NO_UPCOMING_HOLIDAYS}
 						<!-- ENDIF -->
 					</p>
 				</article>

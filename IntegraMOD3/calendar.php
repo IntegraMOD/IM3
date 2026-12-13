@@ -699,6 +699,7 @@ if (!empty($event_data['event_end'])) {
 			$user->set_cookie('cal_upcoming_events_days', (int)request_var('cal_upcoming_events_days', ''), time() + 31536000);
 			$user->set_cookie('cal_birthdays_list', request_var('cal_birthdays_list', ''), time() + 31536000);
 			$user->set_cookie('cal_upcoming_birthdays_days', (int)request_var('cal_upcoming_birthdays_days', ''), time() + 31536000);
+			$user->set_cookie('cal_holidays', request_var('cal_holidays', ''), time() + 31536000);
 			$redirect = append_sid($phpbb_root_path . 'calendar.' . $phpEx . "?mode=main");
 			redirect($redirect);
 		}
@@ -1039,6 +1040,22 @@ if (!empty($event_data['event_end'])) {
 					'AGE'			=> $row['age'],
 				));
 			}
+
+			$template->assign_var('S_SHOW_HOLIDAYS', calendar_show_holidays());
+			$holiday_array = get_holidays($day, $month, $year, 'daily');
+			if (count($holiday_array) == 0)
+			{
+				$template->assign_var('S_NO_HOLIDAY', true);
+			}
+			else
+			{
+				foreach ($holiday_array as $row)
+				{
+					$template->assign_block_vars('holiday_row', array(
+						'NAME' => htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8'),
+					));
+				}
+			}
 		}
 		else
 		{
@@ -1146,6 +1163,8 @@ function build_calendar_panel()
 		$s_show_birthdays		 = (isset($_COOKIE[$config['cookie_name'] . '_' . 'cal_birthdays'])) ? request_var($config['cookie_name'] . '_' . 'cal_birthdays', '', false, true) : $config['calendar_show_birthdays_main'];
 	}
 
+	$s_show_holidays = calendar_show_holidays();
+
 	$cal_month = request_var('month', gmdate('m'));
 	$cal_year = request_var('year', gmdate('Y'));
 	$start_of_this_month = str_to_unix('00:00 am', ($cal_month) . "-01-$cal_year");
@@ -1156,6 +1175,7 @@ function build_calendar_panel()
 
 	$upcoming_events = get_events(0, $cal_month, $cal_year, 'monthly');
 	$upcoming_birthdays = get_birthdays(0, $cal_month, $cal_year, 'monthly');
+	$upcoming_holidays = get_holidays(0, $cal_month, $cal_year, 'monthly');
 
 	$rep_img = "{$phpbb_root_path}styles/" . $user->theme['theme_path'] . '/imageset/repeat_event_small.png';
 	$cont_img = "{$phpbb_root_path}styles/" . $user->theme['theme_path'] . '/imageset/continued_event_small.png';
@@ -1189,8 +1209,20 @@ function build_calendar_panel()
 				}
 			}
 
+			$holiday_array = array();
+			if ($s_show_holidays)
+			{
+				foreach ($upcoming_holidays as $holiday)
+				{
+					if (($holiday['holiday'] >= $time_from) && ($holiday['holiday'] <= $time_until))
+					{
+						$holiday_array[] = $holiday;
+					}
+				}
+			}
+
 			$todays_event_count = 0 ;
-			if ( (sizeof($event_array) > 0) || ((sizeof($bday_array) > 0) && $s_show_birthdays) )
+			if ( (sizeof($event_array) > 0) || ((sizeof($bday_array) > 0) && $s_show_birthdays) || (sizeof($holiday_array) > 0) )
 			{
 				// There is an event going on
 				$output_text = '';
@@ -1253,6 +1285,21 @@ function build_calendar_panel()
 				else
 				{
 					$output_text .= '&nbsp;<br>';
+				}
+
+				if (sizeof($holiday_array) > 0)
+				{
+					$day_url = 'calendar.php?mode=view&month=' . $cal_month . '&day=' . $week[$i] . '&year=' . $cal_year;
+					if (sizeof($holiday_array) > 1)
+					{
+						$output_text .= '<a class="calendar-holiday" href="' . $day_url . '" title="' . htmlspecialchars($user->lang['HOLIDAYS'], ENT_QUOTES, 'UTF-8') . '">' . $user->lang['HOLIDAYS'] . '</a><br>';
+					}
+					else
+					{
+						$holiday_name = $holiday_array[0]['name'];
+						$holiday_short = (mb_strlen($holiday_name) > 18) ? mb_substr($holiday_name, 0, 18) . '...' : $holiday_name;
+						$output_text .= '<a class="calendar-holiday" href="' . $day_url . '" title="' . htmlspecialchars($holiday_name, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($holiday_short, ENT_QUOTES, 'UTF-8') . '</a><br>';
+					}
 				}
 
 				$week[$i] = array(
@@ -1325,6 +1372,7 @@ function build_calendar_panel()
 		'S_MONDAY_FIRST'	 => $s_show_monday_first,
 		'S_SHOW_WEEK_NUMS'	=> $s_show_week_nums,
 		'S_SHOW_BIRTHDAYS'	=> $s_show_birthdays,
+		'S_SHOW_HOLIDAYS'	=> $s_show_holidays,
 	));
 }
 
@@ -1347,10 +1395,13 @@ function events_bdays_panel()
 		$upcoming_birthdays_days	= (isset($_COOKIE[$config['cookie_name'] . '_' . 'cal_upcoming_birthdays_days'])) ? request_var($config['cookie_name'] . '_' . 'cal_upcoming_birthdays_days', '', false, true) : $config['calendar_max_bdays_list_days'];
 	}
 
+	$s_show_holidays = calendar_show_holidays();
 	$is_events = false;
 	$is_birthdays = false;
+	$is_holidays = false;
+	$holiday_days = (int) $upcoming_birthdays_days;
 
-	if ($s_show_upcoming_events || $s_show_upcoming_birthdays)
+	if ($s_show_upcoming_events || $s_show_upcoming_birthdays || $s_show_holidays)
 	{
 		$cal_month = request_var('month', date('m', gmdate('U') + $user->timezone + $user->dst));
 		$cal_year = request_var('year', date('Y', gmdate('U') + $user->timezone + $user->dst));
@@ -1422,6 +1473,33 @@ function events_bdays_panel()
 				}
 			}
 		}
+
+		if ($s_show_holidays)
+		{
+			if ($config['calendar_override_user'] || $holiday_days < 1)
+			{
+				$holiday_days = (int) $config['calendar_default_bdays_list_days'];
+			}
+			if (!empty($config['calendar_max_bdays_list_days']) && $holiday_days > $config['calendar_max_bdays_list_days'])
+			{
+				$holiday_days = (int) $config['calendar_max_bdays_list_days'];
+			}
+			$holiday_list_end_time = $time_now + ($holiday_days * 24 * 60 * 60) - 1;
+			$upcoming_holidays = get_holidays(0, 0, $cal_year, $holiday_list_end_time - $time_now);
+
+			foreach ($upcoming_holidays as $holiday)
+			{
+				if (($holiday['holiday'] > $time_now) && $holiday['holiday'] < $holiday_list_end_time)
+				{
+					list($m, $d, $y) = explode(',', gmdate('m,d,Y', $holiday['holiday']));
+					$template->assign_block_vars('holiday_list', array(
+						'NAME'		=> '<a class="calendar-holiday" href="calendar.php?mode=view&month=' . $m . '&day=' . $d . '&year=' . $y . '">' . htmlspecialchars($holiday['name'], ENT_QUOTES, 'UTF-8') . '</a>',
+						'ON_DAY'	=> gmdate('D jS M', $holiday['holiday']),
+					));
+					$is_holidays = true;
+				}
+			}
+		}
 	}
 
 	$template->assign_vars(array(
@@ -1434,6 +1512,10 @@ function events_bdays_panel()
 		'UPCOMING_BIRTHDAYS_DAYS'	=> $upcoming_birthdays_days,
 		'L_BIRTHDAYS_TIMEFRAME'		=> sprintf($user->lang['UPCOMING_EVENTS_TIME_FRAME'], $upcoming_birthdays_days),
 		'S_IS_BIRTHDAYS'			=> $is_birthdays ? true : false,
+
+		'S_SHOW_HOLIDAYS'			=> $s_show_holidays,
+		'L_HOLIDAYS_TIMEFRAME'		=> sprintf($user->lang['UPCOMING_EVENTS_TIME_FRAME'], $holiday_days),
+		'S_IS_HOLIDAYS'				=> $is_holidays ? true : false,
 	));
 }
 

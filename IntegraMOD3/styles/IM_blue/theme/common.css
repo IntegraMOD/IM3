@@ -1649,3 +1649,103 @@ Topic Avatar Stack
 		text-align: center;
 	}
 }
+
+/* ajaxlike / reactions dialog */
+.ajaxlike-dialog-window {
+    --color-primary: #105289;
+    --on-primary-text: #ffffff;
+    --bg-main: #ffffff;
+    --text-primary: #333333;
+    --bg-ad-panel: #eef3f8;
+    --surface-border: #c7c3bf;
+    --btn-bg: #f4f4f4;
+    --btn-text: #105289;
+    --btn-border: #c7c3bf;
+    border: 1px solid var(--surface-border);
+    border-radius: 6px;
+    padding: 0;
+}
+
+.ajaxlike-dialog-window .ui-dialog-titlebar {
+    background: var(--color-primary);
+    color: var(--on-primary-text);
+    border-radius: 5px 5px 0 0;
+    padding: 10px 15px;
+    border: none;
+}
+
+.ajaxlike-dialog-window .ui-dialog-titlebar-close,
+.ajaxlike-dialog-window .ui-dialog-titlebar-close.ui-button {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    margin: -12px 0 0 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--on-primary-text) !important;
+    opacity: 0.8;
+    cursor: pointer;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    text-indent: -9999px;
+    outline: none !important;
+}
+
+.ajaxlike-dialog-window .ui-dialog-titlebar-close .ui-icon,
+.ajaxlike-dialog-window .ui-dialog-titlebar-close .ui-button-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -8px 0 0 -8px;
+}
+
+.ajaxlike-dialog-window .ui-dialog-titlebar-close:hover,
+.ajaxlike-dialog-window .ui-dialog-titlebar-close:focus {
+    opacity: 1;
+    background: transparent !important;
+}
+
+.ajaxlike-dialog-window .ui-dialog-content {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    padding: 15px;
+}
+
+.ajaxlike-dialog-window .ui-dialog-buttonpane {
+    background: var(--bg-ad-panel);
+    border-top: 1px solid var(--surface-border);
+    padding: 10px 15px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.ajaxlike-dialog-window .ui-dialog-buttonpane .ui-dialog-buttonset {
+    float: none;
+    display: flex;
+    gap: 8px;
+}
+
+.ajaxlike-dialog-window .ui-dialog-buttonpane .ui-button {
+    margin: 0 !important;
+    padding: 6px 16px !important;
+    border: 1px solid var(--btn-border, var(--surface-border)) !important;
+    background: var(--btn-bg, var(--bg-ad-panel)) !important;
+    color: var(--btn-text, var(--text-primary)) !important;
+    border-radius: 3px !important;
+    cursor: pointer;
+    font-size: inherit;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.ajaxlike-dialog-window .ui-dialog-buttonpane .ui-button:hover,
+.ajaxlike-dialog-window .ui-dialog-buttonpane .ui-button:focus {
+    background: var(--color-primary) !important;
+    color: var(--on-primary-text) !important;
+    border-color: var(--color-primary) !important;
+}

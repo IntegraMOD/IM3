@@ -16,7 +16,7 @@
 			</td>
 		</tr>
 	</table>
-	<!-- IF S_SHOW_UPCOMING_EVENTS or S_SHOW_UPCOMING_BIRTHDAYS -->
+	<!-- IF S_SHOW_UPCOMING_EVENTS or S_SHOW_UPCOMING_BIRTHDAYS or S_SHOW_HOLIDAYS -->
 	<br />
 	<div class="">
 	    <div class="panel">
@@ -28,7 +28,10 @@
 	                        <div class="list"><strong>{L_UPCOMING_EVENTS}{L_EVENTS_TIMEFRAME}:</strong></div>
 							<!-- ENDIF -->
 							<!-- IF S_SHOW_UPCOMING_BIRTHDAYS -->
-	                        <div class="list"><strong>{L_UPCOMING_BIRTHDAYS}{L_BIRTHDAYS_TIMEFRAME}:</strong></div>
+							<div class="list"><strong>{L_UPCOMING_BIRTHDAYS}{L_BIRTHDAYS_TIMEFRAME}:</strong></div>
+							<!-- ENDIF -->
+							<!-- IF S_SHOW_HOLIDAYS -->
+							<div class="list"><strong>{L_UPCOMING_HOLIDAYS}{L_HOLIDAYS_TIMEFRAME}:</strong></div>
 							<!-- ENDIF -->
 	                    </dt>
 	                </dl>
@@ -60,9 +63,21 @@
 	                                <!-- END bday_list -->
 	                            </div>
 	                            <!-- ELSE -->
-	                            <div class="no-birthdays">{L_NO_UPCOMING_BIRTHDAYS}</div>
+								<div class="no-birthdays">{L_NO_UPCOMING_BIRTHDAYS}</div>
 								<!-- ENDIF -->
-	                        </div>
+							</div>
+							<!-- ENDIF -->
+							<!-- IF S_SHOW_HOLIDAYS -->
+							<div class="list-inner">
+								<!-- IF S_IS_HOLIDAYS -->
+									<!-- BEGIN holiday_list -->
+									<div class="holiday-item">{holiday_list.NAME} ({L_ON} {holiday_list.ON_DAY})</div>
+									<!-- IF not holiday_list.S_LAST_ROW --><hr class="dashed" /><!-- ENDIF -->
+									<!-- END holiday_list -->
+								<!-- ELSE -->
+								<div class="no-holidays">{L_NO_UPCOMING_HOLIDAYS}</div>
+								<!-- ENDIF -->
+							</div>
 							<!-- ENDIF -->
 	                    </dt>
 	                </dl>

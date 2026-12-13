@@ -986,11 +986,11 @@ $lang = array_merge($lang, array(
 
 $lang = array_merge($lang, array(
 	// ajaxlike
-	'AL_LIKE_NEW'					    => ' nieuwe like(s) ontvangen',	// header link message
-	'AL_LIKE_NEW_TITLE'				    => 'Lijst met nieuwe likes',				// notification dialog title
-	'AL_LIKE_INFO'					    => 'Vindt jouw&nbsp;leuk',				// userX `likes your` post
+	'AL_LIKE_NEW'				=> ' nieuwe reactie(s) ontvangen',
+	'AL_LIKE_NEW_TITLE'				=> 'Lijst met nieuwe reacties',
+	'AL_LIKE_INFO'					    => 'heeft gereageerd op je&nbsp;',				// userX `likes your` post
 	'AL_LIKE_SELF'				        => 'Bekijk je bericht',
-	'AL_NO_LIKE_RECEIVED'				=> 'Nog geen like ontvangen.',
+	'AL_NO_LIKE_RECEIVED'				=> 'Nog geen reactie ontvangen.',
 	// ajaxlike
 ));
 

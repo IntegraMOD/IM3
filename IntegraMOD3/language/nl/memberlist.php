@@ -170,14 +170,14 @@ $lang = array_merge($lang, array(
 
 $lang = array_merge($lang, array(
 	// ajaxlike
-	'AL_TITLE'				=> 'Last Likes',
-	'AL_NO_LIKE'			=> 'No post liked yet.',
-	'AL_BY'					=> 'posted by',			// like by
-	'AL_AT'					=> 'Liked at',			// like date
-	'AL_VIEW'				=> '[View Post]',
-	'AL_LIKE_COUNT_TEXT'	=> 'Likes',				// number of likes
-	'AL_LIKED_COUNT_TEXT'	=> 'Liked in',			// number of recieved likes
-	'AL_POSTS_TEXT'			=> 'posts',
-	'AL_POST_TEXT'			=> 'post',
+	'AL_TITLE'				=> 'Laatste reacties',
+	'AL_NO_LIKE'			=> 'Nog op geen enkel bericht gereageerd.',
+	'AL_BY'					=> 'geplaatst door',			// like by
+	'AL_AT'					=> 'Gereageerd op',			// like date
+	'AL_VIEW'				=> '[Bericht bekijken]',
+	'AL_LIKE_COUNT_TEXT'	=> 'Reacties',				// number of likes
+	'AL_LIKED_COUNT_TEXT'	=> 'Reacties ontvangen in',			// number of recieved likes
+	'AL_POSTS_TEXT'			=> 'berichten',
+	'AL_POST_TEXT'			=> 'bericht',
 	// ajaxlike
 ));

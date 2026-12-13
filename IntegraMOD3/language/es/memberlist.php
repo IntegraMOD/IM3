@@ -180,7 +180,7 @@ $lang = array_merge($lang, array(
 		0		=> 'Ningún recordatorio enviado hasta este momento',
 		1		=> '%1$d recordatorio enviado<br />» %2$s',
 	),
-	'USER_ONLINE'			=> 'Online',
+	'USER_ONLINE'			=> 'En línea',
 	'USER_PRESENCE'			=> 'Presente en el foro',
 	
 	'VIEWING_PROFILE'	=> 'Viendo perfil - %s',
@@ -191,15 +191,15 @@ $lang = array_merge($lang, array(
 
 $lang = array_merge($lang, array(
 	// ajaxlike
-	'AL_TITLE'				=> 'Last Likes',
-	'AL_NO_LIKE'			=> 'No post liked yet.',
-	'AL_BY'					=> 'posted by',			// like by
-	'AL_AT'					=> 'Liked at',			// like date
-	'AL_VIEW'				=> '[View Post]',
-	'AL_LIKE_COUNT_TEXT'	=> 'Likes',				// number of likes
-	'AL_LIKED_COUNT_TEXT'	=> 'Liked in',			// number of recieved likes
-	'AL_POSTS_TEXT'			=> 'posts',
-	'AL_POST_TEXT'			=> 'post',
+	'AL_TITLE'				=> 'Últimas reacciones',
+	'AL_NO_LIKE'			=> 'Aún no ha reaccionado a ninguna publicación.',
+	'AL_BY'					=> 'publicado por',			// like by
+	'AL_AT'					=> 'Reaccionó el',			// like date
+	'AL_VIEW'				=> '[Ver mensaje]',
+	'AL_LIKE_COUNT_TEXT'	=> 'Reacciones',				// number of likes
+	'AL_LIKED_COUNT_TEXT'	=> 'Reacciones recibidas en',			// number of recieved likes
+	'AL_POSTS_TEXT'			=> 'mensajes',
+	'AL_POST_TEXT'			=> 'mensaje',
 	// ajaxlike
 
 	// Missing variables

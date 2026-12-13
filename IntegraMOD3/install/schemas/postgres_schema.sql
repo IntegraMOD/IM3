@@ -3922,6 +3922,7 @@ CREATE TABLE phpbb_users (
 	user_push_web_sub_topic INT2 DEFAULT '1' NOT NULL CHECK (user_push_web_sub_topic >= 0),
 	user_push_web_news INT2 DEFAULT '1' NOT NULL CHECK (user_push_web_news >= 0),
 	user_push_web_announce INT2 DEFAULT '1' NOT NULL CHECK (user_push_web_announce >= 0),
+	user_push_web_profile INT2 DEFAULT '0' NOT NULL CHECK (user_push_web_profile >= 0),
 	user_push_sms_friend_req INT2 DEFAULT '0' NOT NULL CHECK (user_push_sms_friend_req >= 0),
 	user_push_sms_friend_acc INT2 DEFAULT '0' NOT NULL CHECK (user_push_sms_friend_acc >= 0),
 	user_push_sms_pm INT2 DEFAULT '0' NOT NULL CHECK (user_push_sms_pm >= 0),
@@ -3931,6 +3932,7 @@ CREATE TABLE phpbb_users (
 	user_push_sms_sub_topic INT2 DEFAULT '0' NOT NULL CHECK (user_push_sms_sub_topic >= 0),
 	user_push_sms_news INT2 DEFAULT '0' NOT NULL CHECK (user_push_sms_news >= 0),
 	user_push_sms_announce INT2 DEFAULT '0' NOT NULL CHECK (user_push_sms_announce >= 0),
+	user_push_sms_profile INT2 DEFAULT '0' NOT NULL CHECK (user_push_sms_profile >= 0),
 	PRIMARY KEY (user_id)
 );
 

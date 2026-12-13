@@ -1,7 +1,7 @@
 <!-- IDTAG block_calendar starts -->
 <script src="{ROOT_PATH}assets/js/php.js"></script>
 <script src="{ROOT_PATH}assets/js/sgp_ajax.js"></script>
-<!-- IF S_SHOW_UPCOMING_EVENTS or S_SHOW_UPCOMING_BIRTHDAYS -->
+<!-- IF S_SHOW_UPCOMING_EVENTS or S_SHOW_UPCOMING_BIRTHDAYS or S_SHOW_HOLIDAYS -->
 	<section class="calendar-block calendar-block-wide">
 		<div class="block_data_calc calendar-wide-picker">
 			<form id="hidden" class="calendar-state-form">
@@ -48,12 +48,27 @@
 								,
 							<!-- ENDIF -->
 						<!-- END bday_list -->
-					<!-- ELSE -->
-						{L_NO_UPCOMING_BIRTHDAYS}
-					<!-- ENDIF -->
-				</p>
-			<!-- ENDIF -->
-		</div>
+						<!-- ELSE -->
+							{L_NO_UPCOMING_BIRTHDAYS}
+						<!-- ENDIF -->
+						</p>
+						<!-- ENDIF -->
+						<!-- IF S_SHOW_HOLIDAYS -->
+							<h3>{L_UPCOMING_HOLIDAYS}{L_HOLIDAYS_TIMEFRAME}</h3>
+							<p>
+								<!-- IF S_IS_HOLIDAYS -->
+									<!-- BEGIN holiday_list -->
+										{holiday_list.NAME} ({L_ON} {holiday_list.ON_DAY})
+										<!-- IF not holiday_list.S_LAST_ROW -->
+											,
+										<!-- ENDIF -->
+									<!-- END holiday_list -->
+								<!-- ELSE -->
+									{L_NO_UPCOMING_HOLIDAYS}
+								<!-- ENDIF -->
+							</p>
+						<!-- ENDIF -->
+					</div>
 	</section>
 <!-- ENDIF -->
 <!-- IDTAG block_calendar ends -->

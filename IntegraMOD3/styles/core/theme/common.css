@@ -190,14 +190,25 @@ body { margin: 0; font-family: sans-serif; background-color: var(--bg-main, #fff
     border: none;
 }
 
-.ajaxlike-dialog-window .ui-dialog-titlebar-close {
-    background: transparent;
-    border: none;
-    color: var(--on-primary-text);
+.ajaxlike-dialog-window .ui-dialog-titlebar-close,
+.ajaxlike-dialog-window .ui-dialog-titlebar-close.ui-button {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    margin: -12px 0 0 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--on-primary-text) !important;
     opacity: 0.8;
     cursor: pointer;
-    width: 24px;
-    height: 24px;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    text-indent: -9999px;
+    outline: none !important;
 }
 
 .ajaxlike-dialog-window .ui-dialog-titlebar-close .ui-icon,
@@ -208,8 +219,10 @@ body { margin: 0; font-family: sans-serif; background-color: var(--bg-main, #fff
     margin: -8px 0 0 -8px;
 }
 
-.ajaxlike-dialog-window .ui-dialog-titlebar-close:hover {
+.ajaxlike-dialog-window .ui-dialog-titlebar-close:hover,
+.ajaxlike-dialog-window .ui-dialog-titlebar-close:focus {
     opacity: 1;
+    background: transparent !important;
 }
 
 .ajaxlike-dialog-window .ui-dialog-content {
@@ -227,18 +240,30 @@ body { margin: 0; font-family: sans-serif; background-color: var(--bg-main, #fff
     justify-content: flex-end;
 }
 
-.ajaxlike-dialog-window .ui-dialog-buttonpane .ui-button {
-    padding: 6px 12px;
-    border: 1px solid var(--btn-border);
-    background: var(--btn-bg);
-    color: var(--btn-text);
-    border-radius: 3px;
-    cursor: pointer;
-    font-size: inherit;
+.ajaxlike-dialog-window .ui-dialog-buttonpane .ui-dialog-buttonset {
+    float: none;
+    display: flex;
+    gap: 8px;
 }
 
-.ajaxlike-dialog-window .ui-dialog-buttonpane .ui-button:hover {
-    filter: brightness(0.9);
+.ajaxlike-dialog-window .ui-dialog-buttonpane .ui-button {
+    margin: 0 !important;
+    padding: 6px 16px !important;
+    border: 1px solid var(--btn-border, var(--surface-border)) !important;
+    background: var(--btn-bg, var(--bg-ad-panel)) !important;
+    color: var(--btn-text, var(--text-primary)) !important;
+    border-radius: 3px !important;
+    cursor: pointer;
+    font-size: inherit;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.ajaxlike-dialog-window .ui-dialog-buttonpane .ui-button:hover,
+.ajaxlike-dialog-window .ui-dialog-buttonpane .ui-button:focus {
+    background: var(--color-primary) !important;
+    color: var(--on-primary-text) !important;
+    border-color: var(--color-primary) !important;
 }
 /* Links */
 a { color: var(--link-color); text-decoration: none; }

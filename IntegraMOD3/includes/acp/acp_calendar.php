@@ -24,7 +24,10 @@ class acp_calendar
 
 	function main($id, $mode)
 	{
-		global $template, $db, $user, $config, $cash;
+		global $template, $db, $user, $config, $cash, $phpbb_root_path, $phpEx;
+
+		include_once($phpbb_root_path . 'includes/functions_calendar_holidays.' . $phpEx);
+		calendar_ensure_holiday_config();
 
 		$this->tpl_name = 'mods/calendar/acp_calendar';
 		$user->add_lang('acp/mods/calendar');
@@ -50,6 +53,8 @@ class acp_calendar
                         'calendar_show_events_list'         => array('lang' => 'SHOW_EVENTS_LIST',          'validate' => 'bool',    'type' => 'radio:yes_no', 'explain' => true),
                         'calendar_show_birthdays_list'      => array('lang' => 'SHOW_BIRTHDAYS_LIST',       'validate' => 'bool',    'type' => 'radio:yes_no', 'explain' => true),
                         'calendar_show_birthdays_main'      => array('lang' => 'SHOW_BIRTHDAYS_MAIN',       'validate' => 'bool',    'type' => 'radio:yes_no', 'explain' => true),
+                        'calendar_show_holidays'            => array('lang' => 'SHOW_HOLIDAYS',             'validate' => 'bool',    'type' => 'radio:yes_no', 'explain' => true),
+                        'calendar_holiday_region'           => array('lang' => 'HOLIDAY_REGION',            'validate' => 'string', 'type' => 'select', 'method' => 'holiday_region_select', 'explain' => true),
                         'calendar_allow_index_minical'      => array('lang' => 'ALLOW_INDEX_MINICAL',       'validate' => 'bool',    'type' => 'radio:yes_no', 'explain' => true),
                         'calendar_max_events_list_days'     => array('lang' => 'MAX_EVENTS_LIST_DAYS',      'validate' => 'int',    'type' => 'text:3:4', 'explain' => true, 'append' => ' ' . $user->lang['DAYS']),
                         'calendar_default_events_list_days' => array('lang' => 'DEFAULT_EVENTS_LIST_DAYS',  'validate' => 'int',    'type' => 'text:3:4', 'explain' => true, 'append' => ' ' . $user->lang['DAYS']),
@@ -91,6 +96,11 @@ class acp_calendar
         if (sizeof($error))
         {
             $submit = false;
+        }
+
+        if (isset($cfg_array['calendar_holiday_region']) && !isset(calendar_holiday_regions()[$cfg_array['calendar_holiday_region']]))
+        {
+            $cfg_array['calendar_holiday_region'] = 'us';
         }
 
         // We go through the display_vars to make sure no one is trying to set variables he/she is not allowed to...
@@ -187,6 +197,24 @@ class acp_calendar
         $radio_ary = array(0 => 'SUNDAY', 1 => 'MONDAY');
 
         return h_radio('config[calendar_monday_first]', $radio_ary, $value, $key);
-    }    
+    }
+
+    /**
+    * Holiday region select options
+    */
+    function holiday_region_select($value, $key = '')
+    {
+        global $user;
+
+        $html = '';
+        foreach (calendar_holiday_regions() as $region => $lang_key)
+        {
+            $selected = ((string) $value === (string) $region) ? ' selected="selected"' : '';
+            $label = (isset($user->lang[$lang_key])) ? $user->lang[$lang_key] : $region;
+            $html .= '<option value="' . $region . '"' . $selected . '>' . $label . '</option>';
+        }
+
+        return $html;
+    }
 
 }

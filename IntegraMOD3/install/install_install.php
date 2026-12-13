@@ -1333,6 +1333,43 @@ class install_install extends module
 		}
 		unset($sql_query);
 
+		// Store the welcome post BBCode in parsed form so it renders
+		$sql = 'SELECT post_text
+			FROM ' . $data['table_prefix'] . 'posts
+			WHERE post_id = 1';
+		$result = $db->sql_query($sql);
+		$welcome_text = (string) $db->sql_fetchfield('post_text');
+		$db->sql_freeresult($result);
+
+		if ($welcome_text !== '' && strpos($welcome_text, '[') !== false)
+		{
+			$welcome_uid = substr(md5(mt_rand() . microtime()), 0, 8);
+			$welcome_bits = 0;
+			$welcome_text = htmlspecialchars(str_replace("\r", '', $welcome_text), ENT_COMPAT, 'UTF-8');
+
+			$welcome_text = preg_replace('#\[b\](.*?)\[/b\]#s', '[b:' . $welcome_uid . ']$1[/b:' . $welcome_uid . ']', $welcome_text, -1, $count);
+			$welcome_bits |= ($count) ? 64 : 0;
+			$welcome_text = preg_replace('#\[size=(\d+)\](.*?)\[/size\]#s', '[size=$1:' . $welcome_uid . ']$2[/size:' . $welcome_uid . ']', $welcome_text, -1, $count);
+			$welcome_bits |= ($count) ? 4 : 0;
+			$welcome_text = preg_replace('#\[color=(\#[0-9A-Fa-f]{6}|[a-z]+)\](.*?)\[/color\]#s', '[color=$1:' . $welcome_uid . ']$2[/color:' . $welcome_uid . ']', $welcome_text, -1, $count);
+			$welcome_bits |= ($count) ? 2 : 0;
+
+			if ($welcome_bits)
+			{
+				$sql_ary = array(
+					'post_text'			=> $welcome_text,
+					'post_checksum'		=> md5($welcome_text),
+					'bbcode_uid'		=> $welcome_uid,
+					'bbcode_bitfield'	=> base64_encode(chr($welcome_bits)),
+				);
+
+				$sql = 'UPDATE ' . $data['table_prefix'] . 'posts
+					SET ' . $db->sql_build_array('UPDATE', $sql_ary) . '
+					WHERE post_id = 1';
+				$db->sql_query($sql);
+			}
+		}
+
 		$current_time = time();
 
 		$user_ip = (!empty($_SERVER['REMOTE_ADDR'])) ? htmlspecialchars($_SERVER['REMOTE_ADDR'], ENT_COMPAT) : '';
@@ -2894,6 +2931,7 @@ class install_install extends module
 				'ACP_K_CONFIG',
 				'ACP_K_BLOCKS',
 				'ACP_K_MENUS',
+				'ACP_K_MODULES',
 				'ACP_K_PAGES',
 				'ACP_K_VARS_AND_RESOURCES',
 			),

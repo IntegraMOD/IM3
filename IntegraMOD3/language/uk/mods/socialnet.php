@@ -344,9 +344,9 @@ $lang = array_merge($lang, array(
 	'SN_UP_TABS_SPINNER'					 => '<em>Завантаження&#8230;<\/em>',
 	'SN_UP_EMOTES'							 => 'Надіслати емоцію',
 
-	'SN_LIKED_POSTS'						 => 'Отримані вподобання',
+	'SN_LIKED_POSTS'				=> 'Отримані реакції',
 	'SN_SEARCH_LIKED_POSTS'					 => 'Пошук дописів, які вподобав користувач',
-	'SN_LIKES_SENT'         				 => 'Надіслані вподобання',
+	'SN_LIKES_SENT'				=> 'Надіслані реакції',
 	'SN_SEARCH_LIKES_SENT'  				 => 'Пошук дописів, які ви вподобали',
 
 	'SN_UP_PROFILE_VALUE_DELETED'			 => '<em>Видалено</em>',

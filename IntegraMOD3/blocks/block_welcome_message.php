@@ -58,9 +58,12 @@ if (!defined('IN_PHPBB'))
 
 		if ($row['mod_bbcode_bitfield'])
 		{
-			//include($phpbb_root_path . 'includes/bbcode.' . $phpEx);
-			$bbcode = new bbcode();
-			$bbcode->bbcode_second_pass($info, $row['mod_bbcode_uid'], $row['mod_bbcode_bitfield']);
+			if (!class_exists('bbcode'))
+			{
+				include($phpbb_root_path . 'includes/bbcode.' . $phpEx);
+			}
+			$bbcode = new bbcode($row['mod_bbcode_bitfield']);
+			$bbcode->bbcode_second_pass($mod_details, $row['mod_bbcode_uid'], $row['mod_bbcode_bitfield']);
 		}
 
 		$mod_details = bbcode_nl2br($mod_details);
@@ -68,17 +71,17 @@ if (!defined('IN_PHPBB'))
 
 		// note [you] is a pseudo bbcode //
 
-		/*
-		if ($user->data['username'] == 'Anonymous')
+		if (strpos($mod_details, '[you]') !== false)
 		{
-
-			$mod_details = str_replace("[you]", $user->lang['GUEST'], $mod_details);
+			if ($user->data['user_id'] == ANONYMOUS)
+			{
+				$mod_details = str_replace('[you]', $user->lang['GUEST'], $mod_details);
+			}
+			else
+			{
+				$mod_details = str_replace('[you]', '<strong>' . get_username_string('no_profile', $user->data['user_id'], $user->data['username'], $user->data['user_colour']) . '</strong>', $mod_details);
+			}
 		}
-		else
-		{
-			$mod_details = str_replace("[you]", ('<span style="font-weight:bold; color:#' . $user->data['user_colour'] . ';">' . $user->data['username'] . '</span>'), $mod_details);
-		}
-		*/
 
 		$mod_details = process_for_admin_bbcodes($mod_details);
 

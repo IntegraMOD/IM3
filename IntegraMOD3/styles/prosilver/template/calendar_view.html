@@ -131,4 +131,21 @@
         <span class="corners-bottom"><span></span></span></div>
     </div>
 
+    <!-- IF S_SHOW_HOLIDAYS -->
+    <h2>{L_HOLIDAYS} {I_MONTH}/{I_DAY}/{I_YEAR}</h2>
+    <div class="panel bg2">
+        <div class="inner"><span class="corners-top"><span></span></span>
+            <div>
+                <br />
+                <!-- IF S_NO_HOLIDAY -->
+                    {L_NO_HOLIDAYS_TODAY}
+                <!-- ELSE -->
+                    <!-- BEGIN holiday_row --><span class="calendar-holiday">{holiday_row.NAME}</span><!-- IF not holiday_row.S_LAST_ROW -->, <!-- ENDIF --><!-- END holiday_row -->
+                <!-- ENDIF -->
+                <br />&nbsp;
+            </div>
+        <span class="corners-bottom"><span></span></span></div>
+    </div>
+    <!-- ENDIF -->
+
     <!-- INCLUDE overall_footer.html -->

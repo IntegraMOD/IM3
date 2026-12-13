@@ -121,6 +121,7 @@ $lang = array_merge($lang, array(
 	'MODULE_BLOCK_DELETED'			=> 'Bloc de module supprimé',
 
 	'MODULES_BLOCK_ADDED'			=> 'Bloc de modules ajouté',
+	'SAVING_DATA'					=> 'Enregistrement des donn&eacute;es...',
 	'DO_NOT_CHANGE'					=> '<br />Type par défaut, non modifiable',
 	'CANT_DELETE'					=> 'Vous ne pouvez pas supprimer le message de bienvenue',
 	'WELCOME'						=> 'bienvenue',

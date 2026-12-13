@@ -5397,6 +5397,7 @@ CREATE TABLE [phpbb_users] (
 	[user_push_web_sub_topic] [int] DEFAULT (1) NOT NULL ,
 	[user_push_web_news] [int] DEFAULT (1) NOT NULL ,
 	[user_push_web_announce] [int] DEFAULT (1) NOT NULL ,
+	[user_push_web_profile] [int] DEFAULT (0) NOT NULL ,
 	[user_push_sms_friend_req] [int] DEFAULT (0) NOT NULL ,
 	[user_push_sms_friend_acc] [int] DEFAULT (0) NOT NULL ,
 	[user_push_sms_pm] [int] DEFAULT (0) NOT NULL ,
@@ -5405,7 +5406,8 @@ CREATE TABLE [phpbb_users] (
 	[user_push_sms_sub_post] [int] DEFAULT (0) NOT NULL ,
 	[user_push_sms_sub_topic] [int] DEFAULT (0) NOT NULL ,
 	[user_push_sms_news] [int] DEFAULT (0) NOT NULL ,
-	[user_push_sms_announce] [int] DEFAULT (0) NOT NULL 
+	[user_push_sms_announce] [int] DEFAULT (0) NOT NULL ,
+	[user_push_sms_profile] [int] DEFAULT (0) NOT NULL 
 )GO
 
 ALTER TABLE [phpbb_users] WITH NOCHECK ADD 

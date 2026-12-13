@@ -4428,6 +4428,7 @@ function get_schema_struct()
 			'user_push_web_sub_topic'		=> array('BOOL', 1),
 			'user_push_web_news'			=> array('BOOL', 1),
 			'user_push_web_announce'		=> array('BOOL', 1),
+			'user_push_web_profile'		=> array('BOOL', 0),
 			'user_push_sms_friend_req'		=> array('BOOL', 0),
 			'user_push_sms_friend_acc'		=> array('BOOL', 0),
 			'user_push_sms_pm'				=> array('BOOL', 0),
@@ -4437,6 +4438,7 @@ function get_schema_struct()
 			'user_push_sms_sub_topic'		=> array('BOOL', 0),
 			'user_push_sms_news'			=> array('BOOL', 0),
 			'user_push_sms_announce'		=> array('BOOL', 0),
+			'user_push_sms_profile'		=> array('BOOL', 0),
 		),
 		'PRIMARY_KEY'	=> 'user_id',
 		'KEYS'			=> array(

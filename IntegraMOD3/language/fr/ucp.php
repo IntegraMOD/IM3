@@ -598,7 +598,7 @@ $lang = array_merge($lang, array(
 	'UCP_CAT_MCHAT'		=> 'mChat',
 	'UCP_MCHAT_CONFIG'	=> 'Préférences',
 // ajaxlike
-	'AJ_SHOW_LIKES'		=> 'Afficher les derniers j’aime dans le profil',
+	'AJ_SHOW_LIKES'		=> 'Afficher les dernières réactions dans le profil',
 //Begin : Show Password Strength
 	'PS_VERY_WEAK'		=> 'Très faible',
 	'PS_WEAK'			=> 'Faible',

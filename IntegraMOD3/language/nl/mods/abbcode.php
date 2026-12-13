@@ -42,11 +42,11 @@ if (empty($lang) || !is_array($lang))
 
 $lang = array_merge($lang, array(
 // Help page
-	'ABBC3_HELP_TITLE'			=> 'Advanced BBCode Box 3 :: Help Page',
+	'ABBC3_HELP_TITLE'			=> 'ABBCODE Box 4 :: Help Page',
 	'ABBC3_HELP_DESC'			=> 'Description',
 	'ABBC3_HELP_WRITE'			=> 'BBCode usage format',
 	'ABBC3_HELP_VIEW'			=> 'Result',
-	'ABBC3_HELP_ABOUT'			=> 'Advanced BBCode Box 3 by <a href="http://www.phpbb.com/customise/db/mod/advanced_bbcode_box_3/" onclick="window.open(this.href);return false;">mssti</a>',
+	'ABBC3_HELP_ABOUT'			=> 'ABBCODE Box 4 by <a href="http://www.phpbb.com/customise/db/mod/advanced_bbcode_box_3/" onclick="window.open(this.href);return false;">mssti</a>',
 //	'ABBC3_HELP_ALT'			=> 'Advanced BBCode Box 3 (aka ABBC3)',
 
 // Image Resizer JS
@@ -112,7 +112,7 @@ $lang = array_merge($lang, array(
 	'ABBC3_EXAMPLE'				=> 'Example',
 	'ABBC3_EXAMPLES'			=> 'Examples',
 	'ABBC3_SHORT'				=> 'Select BBCode',
-	'ABBC3_DEPRECATED'			=> '<div class="error">The <em>%1$s</em> BBCode has been deprecated as of ABBC3 version <em>%2$s</em></div>',
+	'ABBC3_DEPRECATED'			=> '<div class="error">The <em>%1$s</em> BBCode has been deprecated as of ABBC4 version <em>%2$s</em></div>',
 	'ABBC3_UNAUTHORISED'		=> 'You cannot use certain words : <br /><strong> %s </strong>',
 	'ABBC3_NOSCRIPT'			=> 'Your browser has disabled scripts or does not support client-side scripting. <em>( JavaScript! )</em>',
 	'ABBC3_NOSCRIPT_EXPLAIN'	=> 'The page you are viewing requires the use of JavaScript for best performance.<br />If you have intentionally disabled JavaScript, please enable it.',
@@ -521,7 +521,7 @@ $lang = array_merge($lang, array(
 	'ABBC3_SEARCH_MOVER'		=> 'Insert search word',
 	'ABBC3_SEARCH_TIP'			=> '[search]text[/search] or [search=bing|yahoo|google|altavista|lycos|wikipedia]text[/search]',
 ##	For translator:                                                              yes                                                 yes                                                   yes                                                    yes                                                       yes                                                   yes
-	'ABBC3_SEARCH_VIEW'			=> '[search]Advanced BBCode Box 3[/search]<br /> or [search=bing]Advanced BBCode Box 3[/search]<br /> or [search=yahoo]Advanced BBCode Box 3[/search]<br /> or [search=google]Advanced BBCode Box 3[/search]<br /> or [search=altavista]Advanced BBCode Box 3[/search]<br /> or [search=lycos]Advanced BBCode Box 3[/search]<br /> or [search=wikipedia]Advanced BBCode Box 3[/search]',
+	'ABBC3_SEARCH_VIEW'			=> '[search]ABBCODE Box 4[/search]<br /> or [search=bing]ABBCODE Box 4[/search]<br /> or [search=yahoo]ABBCODE Box 4[/search]<br /> or [search=google]ABBCODE Box 4[/search]<br /> or [search=altavista]ABBCODE Box 4[/search]<br /> or [search=lycos]ABBCODE Box 4[/search]<br /> or [search=wikipedia]ABBCODE Box 4[/search]',
 
 	// BBvideo Wizard
 	'ABBC3_BBVIDEO_TAG'			=> 'BBvideo',
