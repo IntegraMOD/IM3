@@ -357,7 +357,7 @@ if ($keywords || $author || $author_id || $search_id || $submit)
 					$user->add_lang('mods/socialnet');
 				}
 
-				$l_search_title = $user->lang['SN_SEARCH_LIKED_POSTS'] ?? ($user->lang['SEARCH_LIKED_POSTS'] ?? 'Search user’s liked posts');
+				$l_search_title = $user->lang['SN_SEARCH_LIKED_POSTS'] ?? ($user->lang['SEARCH_LIKED_POSTS'] ?? 'Search post reactions received');
 
 				// Force post-level results
 				$show_results = 'posts';
@@ -391,7 +391,7 @@ if ($keywords || $author || $author_id || $search_id || $submit)
 					$user->add_lang('mods/socialnet');
 				}
 
-				$l_search_title = $user->lang['SN_SEARCH_LIKES_SENT'] ?? 'Search posts you liked';
+				$l_search_title = $user->lang['SN_SEARCH_LIKES_SENT'] ?? 'Search post reactions';
 
 				// Force post-level results
 				$show_results = 'posts';

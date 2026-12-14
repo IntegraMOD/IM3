@@ -345,9 +345,9 @@ $lang = array_merge($lang, array(
 	'SN_UP_EMOTES'							 => 'Enviar Emote',
 
 	'SN_LIKED_POSTS'				=> 'Reacciones recibidas',
-	'SN_SEARCH_LIKED_POSTS'					 => 'Buscar publicaciones que le gustan al usuario',
+	'SN_SEARCH_LIKED_POSTS'					 => 'Buscar reacciones recibidas en mensajes',
 	'SN_LIKES_SENT'				=> 'Reacciones enviadas',
-	'SN_SEARCH_LIKES_SENT'  				 => 'Buscar publicaciones que te han gustado',
+	'SN_SEARCH_LIKES_SENT'  				 => 'Buscar reacciones en mensajes',
 
 	'SN_UP_PROFILE_VALUE_DELETED'			 => '<em>Eliminado</em>',
 

@@ -345,9 +345,9 @@ $lang = array_merge($lang, array(
 	'SN_UP_EMOTES'							 => 'Emote senden',
 
 	'SN_LIKED_POSTS'				=> 'Erhaltene Reaktionen',
-	'SN_SEARCH_LIKED_POSTS'					 => 'Beiträge mit „Gefällt mir“ suchen',
+	'SN_SEARCH_LIKED_POSTS'					 => 'Erhaltene Beitragsreaktionen suchen',
 	'SN_LIKES_SENT'				=> 'Vergebene Reaktionen',
-	'SN_SEARCH_LIKES_SENT'  				 => 'Beiträge suchen, die du mit „Gefällt mir“ markiert hast',
+	'SN_SEARCH_LIKES_SENT'  				 => 'Beitragsreaktionen suchen',
 
 	'SN_UP_PROFILE_VALUE_DELETED'			 => '<em>Entfernt</em>',
 

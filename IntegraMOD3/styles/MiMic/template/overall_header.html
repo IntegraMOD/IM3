@@ -198,7 +198,6 @@ function notes() {
 <!-- IF STARGATE -->
 <div id="page-width" class="stylewidth">
 <!-- ENDIF -->
-
 <div id="wrap" class="wrap">
 	<a id="top" class="top-anchor" accesskey="t"></a>
 	<div id="page-header">
@@ -217,9 +216,49 @@ function notes() {
 				</div>
 			</div>
 		</div>
-		
 		<div id="phpbb-navbar" class="phpbb-navbar">
 			<div class="nav-button but-menu"><a href="#" id="phpbb-menu-toggle" title="Show menu">Menu</a></div>
+			<div class="navbar-tools">
+			<!-- IF not S_IS_BOT and S_USER_LOGGED_IN -->
+				<div id="username_logged_in" class="nav-button dropdown-container">
+					<a href="#" class="header-avatar dropdown-trigger"><i class="fa-solid fa-screwdriver-wrench"></i> {AVATAR_IMG} <span style="color: red; font-weight: bold;">{S_USERNAME}</span></a>
+					<div class="sub-menu" style="display:none;">
+					<div class="pointer"><div class="pointer-inner"></div></div>
+						<ul role="menu">
+						<!-- IF U_RESTORE_PERMISSIONS -->
+							<li><a href="{U_RESTORE_PERMISSIONS}"><i class="fa-solid fa-rotate"></i><span> {L_RESTORE_PERMISSIONS}</span></a></li>
+						<!-- ENDIF -->
+							<li><a href="{U_PROFILE}" title="{L_PROFILE}" role="menuitem"><i class="fa-solid fa-sliders"></i><span> {L_PROFILE}</span></a></li>
+						<!-- IF U_USER_PROFILE -->
+							<li><a href="{U_USER_PROFILE}" title="{L_READ_PROFILE}" role="menuitem"><i class="fa-solid fa-user"></i><span> {L_READ_PROFILE}</span></a></li>
+						<!-- ENDIF -->
+						<!-- IF S_DISPLAY_SEARCH -->
+							<li><a href="{U_SEARCH_SELF}"><i class="fa-regular fa-file fa-lg"></i> {L_SEARCH_SELF}</a></li>
+						<!-- ENDIF -->
+						<!-- IF S_SHOW_NOTES -->
+							<li><a href="{U_PERS_NOTES}"><i class="fa-solid fa-note-sticky"></i> {L_PERS_NOTES}</a></li>
+						<!-- ENDIF -->
+						<!-- Start Ultimate Points -->
+						<!-- IF S_POINTS_ENABLE -->
+							<li><a href="{U_POINTS}" title="{L_POINTS_EXPLAIN}"><i class="fa-solid fa-sack-dollar fa-lg"></i> {POINTS_LINK}<!-- IF S_USER_LOGGED_IN and S_USE_POINTS --> [ {USER_POINTS} ] <!-- ENDIF --></a></li>
+						<!-- ENDIF -->
+						<!-- End Ultimate Points -->
+						<!-- IF AJAXLIKE_ENABLE -->
+							<li><a href="#" onclick="ajaxlike_liked_listbox('{AJAXLIKE_NOTIFY_CALLBACK}'); return false;"><i class="fa-solid fa-thumbs-up fa-lg"></i><span id="ajaxlike_not_new"><strong> {AL_NEW_LIKE}</strong>{L_AL_LIKE_NEW}</span></a></li>
+						<!-- ENDIF -->
+						</ul>
+						<ul>
+						<!-- IF U_ACP -->
+							<li><a href="{U_ACP}" title="{L_ACP}" role="menuitem"><i class="fa-solid fa-gears"></i><span> {L_ACP}</span></a></li>
+						<!-- ENDIF -->
+						<!-- IF U_MCP -->
+							<li><a href="{U_MCP}" title="{L_MCP}" role="menuitem"><i class="fa-solid fa-gavel"></i><span> {L_MCP}</span></a></li>
+						<!-- ENDIF -->
+							<li><a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x" role="menuitem"><i class="fa-solid fa-power-off"></i><span> {L_LOGIN_LOGOUT}</span></a></li>
+						</ul>
+					</div>
+				</div>
+			<!-- ENDIF -->
 			<!-- IF S_DISPLAY_SEARCH and not S_IN_SEARCH -->
 			<div id="search-box" class="search-box" role="search">
 				<form action="{U_SEARCH}" method="get" id="search">
@@ -230,10 +269,11 @@ function notes() {
 				</form>
 			</div>
 			<!-- ENDIF -->
+			</div>
 			<!-- INCLUDE oa_social_login_widget.html -->
 			<ul id="phpbb-menu" class="phpbb-menu">
 				<!-- BEGIN nav_primary -->
-				<li class="nav-button but-home"><a href="{nav_primary.U_LINK}"<!-- IF nav_primary.S_INDEX --> accesskey="h"<!-- ENDIF --><!-- IF nav_primary.S_ACTIVE --> aria-current="page"<!-- ENDIF -->>{nav_primary.LINK_LABEL}</a></li>
+				<li class="nav-button"><a href="{nav_primary.U_LINK}"<!-- IF nav_primary.S_INDEX --> accesskey="h"<!-- ENDIF --><!-- IF nav_primary.S_ACTIVE --> aria-current="page"<!-- ENDIF -->>{nav_primary.LINK_LABEL}</a></li>
 				<!-- END nav_primary -->
 				<li id="quick-links" class="nav-button quick-links dropdown-container responsive-menu<!-- IF not S_USER_LOGGED_IN -->  hidden<!-- ENDIF -->" data-skip-responsive="true">
 					<a href="#" class="dropdown-trigger">
@@ -242,53 +282,24 @@ function notes() {
 					<div class="sub-menu" style="display:none;">
 						<div class="pointer"><div class="pointer-inner"></div></div>
 						<ul>
-							
 							<!-- IF S_DISPLAY_SEARCH -->
 							<li class="separator"></li>
 							<!-- IF S_REGISTERED_USER -->
-								<li>
-									<a href="{U_SEARCH_SELF}" role="menuitem">
-										<i class="fa-regular fa-file"></i><span> {L_SEARCH_SELF}</span>
-									</a>
-								</li>
+								<li><a href="{U_SEARCH_SELF}" role="menuitem"><i class="fa-regular fa-file"></i><span> {L_SEARCH_SELF}</span></a></li>
 								<!-- ENDIF -->
 								<!-- IF S_USER_LOGGED_IN -->
-								<li>
-									<a href="{U_SEARCH_NEW}" role="menuitem">
-										<i class="fa-regular fa-file" style="color: #e60a0d;"></i><span> {L_SEARCH_NEW}</span>
-									</a>
-								</li>
+								<li><a href="{U_SEARCH_NEW}" role="menuitem"><i class="fa-regular fa-file" style="color: #e60a0d;"></i><span> {L_SEARCH_NEW}</span></a></li>
 								<!-- ENDIF -->
 								<!-- IF S_LOAD_UNREADS -->
-								<li>
-									<a href="{U_SEARCH_UNREAD}" role="menuitem">
-										<i class="fa-regular fa-file" style="color: #e60a0d;"></i><span> {L_SEARCH_UNREAD}</span>
-									</a>
-								</li>
+								<li><a href="{U_SEARCH_UNREAD}" role="menuitem"><i class="fa-regular fa-file" style="color: #e60a0d;"></i><span> {L_SEARCH_UNREAD}</span></a></li>
 								<!-- ENDIF -->
-								<li>
-									<a href="{U_SEARCH_UNANSWERED}" role="menuitem">
-										<i class="fa-regular fa-file" style="color: #929090;"></i><span> {L_SEARCH_UNANSWERED}</span>
-									</a>
-								</li>
-								<li>
-									<a href="{U_SEARCH_ACTIVE_TOPICS}" role="menuitem">
-										<i class="fa-regular fa-file" style="color: #3184f2;"></i><span> {L_SEARCH_ACTIVE_TOPICS}</span>
-									</a>
-								</li>
+								<li><a href="{U_SEARCH_UNANSWERED}" role="menuitem"><i class="fa-regular fa-file" style="color: #929090;"></i><span> {L_SEARCH_UNANSWERED}</span></a></li>
+								<li><a href="{U_SEARCH_ACTIVE_TOPICS}" role="menuitem"><i class="fa-regular fa-file" style="color: #3184f2;"></i><span> {L_SEARCH_ACTIVE_TOPICS}</span></a></li>
 								<!-- IF S_SEARCH_UNREAD_BLOGS -->
-								<li>
-									<a href="{U_SEARCH_UNREAD_BLOGS}" role="menuitem">
-										<i class="fa-regular fa-file" style="color: #e60a0d;"></i><span> {L_SEARCH_UNREAD_BLOGS_COUNT}</span>
-									</a>
-								</li>
+								<li><a href="{U_SEARCH_UNREAD_BLOGS}" role="menuitem"><i class="fa-regular fa-file" style="color: #e60a0d;"></i><span> {L_SEARCH_UNREAD_BLOGS_COUNT}</span></a></li>
 								<!-- ENDIF -->
 								<li class="separator"></li>
-								<li>
-									<a href="{U_SEARCH}" role="menuitem">
-										<i class="fa-solid fa-magnifying-glass"></i><span> {L_SEARCH}</span>
-									</a>
-								</li>
+								<li><a href="{U_SEARCH}" role="menuitem"><i class="fa-solid fa-magnifying-glass"></i><span> {L_SEARCH}</span></a></li>
 							<!-- ENDIF -->
 							<!-- IF not S_IS_BOT and S_DISPLAY_MEMBERLIST or U_TEAM or S_SHOW_RULES-->
 								<li class="separator"></li>
@@ -296,18 +307,10 @@ function notes() {
 							    <li><a href="{U_RULES}" title="{L_FORUM_RULES_LINK}"><i class="fa-solid fa-circle-question fa-lg"></i> {L_FORUM_RULES}</a></li>
 							    <!-- ENDIF -->
 								<!-- IF S_SHOW_MEM and S_DISPLAY_MEMBERLIST -->
-									<li>
-										<a href="{U_MEMBERLIST}" role="menuitem">
-											<i class="fa-solid fa-users"></i><span> {L_MEMBERLIST}</span>
-										</a>
-									</li>
+									<li><a href="{U_MEMBERLIST}" role="menuitem"><i class="fa-solid fa-users"></i><span> {L_MEMBERLIST}</span></a></li>
 								<!-- ENDIF -->
 								<!-- IF U_TEAM -->
-									<li>
-										<a href="{U_TEAM}" role="menuitem">
-											<i class="fa-solid fa-people-group"></i><span> {L_THE_TEAM}</span>
-										</a>
-									</li>
+									<li><a href="{U_TEAM}" role="menuitem"><i class="fa-solid fa-people-group"></i><span> {L_THE_TEAM}</span></a></li>
 								<!-- ENDIF -->
 							<!-- ENDIF -->							
 							</ul>
@@ -345,90 +348,14 @@ function notes() {
 					</div>
 				</li>
 				<!-- IF S_SHOW_FAQ -->
-				<li class="nav-button" <!-- IF not S_USER_LOGGED_IN -->data-skip-responsive="true"<!-- ELSE -->data-last-responsive="true"<!-- ENDIF -->>
-					<a href="{U_FAQ}" rel="help" title="{L_FAQ_EXPLAIN}" role="menuitem">
-						<i class="fa-regular fa-circle-question"></i><span> {L_FAQ}</span>
-					</a>
-				</li>
+				<li class="nav-button" <!-- IF not S_USER_LOGGED_IN -->data-skip-responsive="true"<!-- ELSE -->data-last-responsive="true"<!-- ENDIF -->><a href="{U_FAQ}" rel="help" title="{L_FAQ_EXPLAIN}" role="menuitem"><i class="fa-regular fa-circle-question"></i><span> {L_FAQ}</span></a></li>
 				<!-- ENDIF -->
-			<!-- IF U_ACP -->
-				<li class="nav-button" data-last-responsive="true">
-					<a href="{U_ACP}" title="{L_ACP}" role="menuitem">
-						<i class="fa-solid fa-gears"></i><span> {L_ACP_SHORT}</span>
-					</a>
-				</li>
-			<!-- ENDIF -->
-			<!-- IF U_MCP -->
-				<li class="nav-button" data-last-responsive="true">
-					<a href="{U_MCP}" title="{L_MCP}" role="menuitem">
-						<i class="fa-solid fa-gavel"></i><span> {L_MCP_SHORT}</span>
-					</a>
-				</li>
-			<!-- ENDIF -->
-		<!-- IF not S_USER_LOGGED_IN -->
-				<li class="nav-button" data-skip-responsive="true">
-					<a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x" role="menuitem">
-						<i class="fa-solid fa-power-off"></i><span> {L_LOGIN_LOGOUT}</span>
-					</a>
-				</li>
-			<!-- IF S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) and not S_USER_LOGGED_IN -->
-				<li class="nav-button" data-skip-responsive="true">
-					<a href="{U_REGISTER}" role="menuitem">
-						<i class="fa-solid fa-pen-to-square"></i><span> {L_REGISTER}</span>
-					</a>
-				</li>
-			<!-- ENDIF -->
-		<!-- ENDIF -->
-
-			<!-- IF not S_IS_BOT and S_USER_LOGGED_IN -->
-				<li id="username_logged_in" class="nav-button dropdown-container responsive-menu" data-skip-responsive="true"><a class="header-avatar dropdown-trigger"><i class="fa-solid fa-screwdriver-wrench"></i> {AVATAR_IMG} <span style="color: red; font-weight: bold;">{S_USERNAME}</span></a>
-					<div class="sub-menu" style="display:none;">
-					<div class="pointer"><div class="pointer-inner"></div></div>
-					    <ul role="menu">
-						<!-- IF U_RESTORE_PERMISSIONS -->
-							<li>
-								<a href="{U_RESTORE_PERMISSIONS}">
-									<i class="fa-solid fa-rotate"></i><span> {L_RESTORE_PERMISSIONS}</span>
-								</a>
-							</li>
-						<!-- ENDIF -->
-
-							<li>
-								<a href="{U_PROFILE}" title="{L_PROFILE}" role="menuitem">
-									<i class="fa-solid fa-sliders"></i><span> {L_PROFILE}</span>
-								</a>
-							</li>
-						<!-- IF U_USER_PROFILE -->
-							<li>
-								<a href="{U_USER_PROFILE}" title="{L_READ_PROFILE}" role="menuitem">
-									<i class="fa-solid fa-user"></i><span> {L_READ_PROFILE}</span>
-								</a>
-							</li>
-						<!-- ENDIF -->
-						<!-- IF S_DISPLAY_SEARCH -->
-							<li><a href="{U_SEARCH_SELF}"><i class="fa-regular fa-file fa-lg"></i> {L_SEARCH_SELF}</a></li>
-						<!-- ENDIF -->
-						<!-- IF S_SHOW_NOTES -->
-							<li><a href="{U_PERS_NOTES}"><i class="fa-solid fa-note-sticky"></i> {L_PERS_NOTES}</a></li>
-						<!-- ENDIF -->
-						<!-- Start Ultimate Points -->
-						<!-- IF S_POINTS_ENABLE -->
-							<li><a href="{U_POINTS}" title="{L_POINTS_EXPLAIN}"><i class="fa-solid fa-sack-dollar fa-lg"></i> {POINTS_LINK}<!-- IF S_USER_LOGGED_IN and S_USE_POINTS --> [ {USER_POINTS} ] <!-- ENDIF --></a></li>
-						<!-- ENDIF -->
-						<!-- End Ultimate Points -->
-						<!-- IF AJAXLIKE_ENABLE -->
-							<li><a href="#" onclick="ajaxlike_liked_listbox('{AJAXLIKE_NOTIFY_CALLBACK}'); return false;"><i class="fa-solid fa-thumbs-up fa-lg"></i><span id="ajaxlike_not_new"><strong> {AL_NEW_LIKE}</strong>{L_AL_LIKE_NEW}</span></a></li>
-						<!-- ENDIF -->
-					    </ul>
-						<ul>
-							<li><a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x" role="menuitem"><i class="fa-solid fa-power-off"></i></i><span> {L_LOGIN_LOGOUT}</span></a></li>
-						</ul>
-					</div>
-				</li>
-			<!-- ENDIF -->
-
-
-
+			    <!-- IF not S_USER_LOGGED_IN -->
+				<li class="nav-button" data-skip-responsive="true"><a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x" role="menuitem"><i class="fa-solid fa-power-off"></i><span> {L_LOGIN_LOGOUT}</span></a></li>
+			    <!-- IF S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) -->
+				<li class="nav-button" data-skip-responsive="true"><a href="{U_REGISTER}" role="menuitem"><i class="fa-solid fa-pen-to-square"></i><span> {L_REGISTER}</span></a></li>
+			    <!-- ENDIF -->
+		        <!-- ENDIF -->
 			</ul>
 		</div>		
 		<br/>		
@@ -442,29 +369,29 @@ function notes() {
 				
 			<!-- IF not S_IS_BOT and S_USER_LOGGED_IN -->
 			<ul class="linklist navlinks">
-				<li>
-				    <!-- IF not S_IS_BOT and not S_USER_LOGGED_IN and S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) -->
-				    <a href="{U_REGISTER}" title="{L_REGISTER}"><i class="fa-regular fa-handshake fa-lg"></i> {L_REGISTER}</a>
-				    <!-- ENDIF -->
-				    <!-- IF not S_IS_BOT and not S_USER_LOGGED_IN --> 
-				    <a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x"><i class="fa-solid fa-power-off fa-lg"></i> {L_LOGIN_LOGOUT}</a>
-				    <!-- ENDIF -->	
-					<!-- IF S_DISPLAY_PM --> <a href="{U_PRIVATEMSGS}"><i class="fa-regular fa-message fa-lg"></i> {PRIVATE_MESSAGE_INFO}</a> &bull; <!-- ENDIF -->
-                    <a href="{U_SEARCH_NEW}">{L_NEW_POST}</a>
-				    <!-- IF SN_MODULE_ACTIVITYPAGE_ENABLED --> &bull;
-				    <span id="sn-ntf-notify"><a href="{U_VIEW_NOTIFY}" class="snbadge">{S_SN_USER_UNREAD_NOTIFY}</a></span><a href="{U_SN_ACTIVITYPAGE}"> {L_SN_AP_ACTIVITYPAGE}</a>
-				    <!-- ENDIF -->					
+				<li class="header-quicklinks">
+					<!-- IF not S_IS_BOT and not S_USER_LOGGED_IN and S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) -->
+					<a href="{U_REGISTER}" title="{L_REGISTER}"><i class="fa-regular fa-handshake fa-lg"></i> {L_REGISTER}</a>
+					<!-- ENDIF -->
+					<!-- IF not S_IS_BOT and not S_USER_LOGGED_IN --> 
+					<a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x"><i class="fa-solid fa-power-off fa-lg"></i> {L_LOGIN_LOGOUT}</a>
+					<!-- ENDIF -->	
+					<!-- IF S_DISPLAY_PM --><a href="{U_PRIVATEMSGS}"><i class="fa-regular fa-message fa-lg"></i> {PRIVATE_MESSAGE_INFO}</a> &bull; <!-- ENDIF -->
+					<a href="{U_SEARCH_NEW}">{L_NEW_POST}</a>
+					<!-- IF SN_MODULE_ACTIVITYPAGE_ENABLED --> &bull;
+					<span class="navlink-pair"><span id="sn-ntf-notify"><a href="{U_VIEW_NOTIFY}" class="snbadge">{S_SN_USER_UNREAD_NOTIFY}</a></span><a href="{U_SN_ACTIVITYPAGE}"> {L_SN_AP_ACTIVITYPAGE}</a></span>
+					<!-- ENDIF -->					
 					<!-- IF S_SHOW_MEETING and L_MEETING_LINK_N --> &bull; 
-				    <a href="{U_MEETING_LINK_N}" title="{L_MEETING}"><i class="far fa-handshake fa-lg"></i> {L_MEETING_LINK_N}</a>
-				    <!-- ENDIF -->
+					<a href="{U_MEETING_LINK_N}" title="{L_MEETING}">{L_MEETING_LINK_N}</a>
+					<!-- ENDIF -->
 					<!-- IF U_RESTORE_PERMISSIONS --> &bull; 
 					<a href="{U_RESTORE_PERMISSIONS}">{L_RESTORE_PERMISSIONS}</a>
 					<!-- ENDIF -->
-                    <!-- Ajax like notification -->
-                    <!-- IF AJAXLIKE_ENABLE --> &bull; 
-                    <a href="#" onclick="ajaxlike_liked_listbox('{AJAXLIKE_NOTIFY_CALLBACK}'); return false;"><span id="ajaxlike_not_new"><strong><span class="badge">{AL_NEW_LIKE}</span></strong>{L_AL_LIKE_NEW}</span></a>
+					<!-- Ajax like notification -->
+					<!-- IF AJAXLIKE_ENABLE --> &bull; 
+					<a href="#" onclick="ajaxlike_liked_listbox('{AJAXLIKE_NOTIFY_CALLBACK}'); return false;"><span id="ajaxlike_not_new"><strong><span class="badge">{AL_NEW_LIKE}</span></strong>{L_AL_LIKE_NEW}</span></a>
 					<!-- ENDIF -->
-                    <!-- Ajax like notification -->
+					<!-- Ajax like notification -->
 					<!-- IF U_USER_FLAG_NEW --> &bull; 
 					<a href="{U_USER_FLAG_NEW}" style="color: red; font-weight: bold;">{L_USER_FLAG_NEW}</a>
 					<!-- ENDIF -->
@@ -474,24 +401,15 @@ function notes() {
 		        <!-- ENDIF -->
 				<!-- IF S_HACKLIST_ON --> &bull; <li class="icon-hacklist"><a href="{U_HACKLIST}" title="{L_HACKLIST}">{L_HACKLIST}</a></li><!-- ENDIF -->
 				<!-- IF S_BUGTRACKER_ON --> &bull; <li class="icon-tracker"><a href="{U_BUG_TRACKER}" title="{L_BUG_TRACKER}">{L_BUG_TRACKER}</a></li><!-- ENDIF -->
-			
-				
 				<!-- IF U_EMAIL_TOPIC --><li class="rightside"><a href="{U_EMAIL_TOPIC}" title="{L_EMAIL_TOPIC}" class="sendemail">{L_EMAIL_TOPIC}</a></li><!-- ENDIF -->
 				<!-- IF U_EMAIL_PM --><li class="rightside"><a href="{U_EMAIL_PM}" title="{L_EMAIL_PM}" class="sendemail">{L_EMAIL_PM}</a></li><!-- ENDIF -->
 				<!-- IF U_PRINT_TOPIC --><li class="rightside"><a href="{U_PRINT_TOPIC}" title="{L_PRINT_TOPIC}" accesskey="p" class="print">{L_PRINT_TOPIC}</a></li><!-- ENDIF -->
 				<!-- IF U_PRINT_PM --><li class="rightside"><a href="{U_PRINT_PM}" title="{L_PRINT_PM}" accesskey="p" class="print">{L_PRINT_PM}</a></li><!-- ENDIF -->
 			</ul>
 			<!-- ENDIF -->
-
-
-
-
 			</div>
 		</div>
 	</div>
-
-
-
 
 	<!-- IF ADS_2 -->
 	<br />
@@ -512,27 +430,19 @@ function notes() {
 	<!-- ENDIF -->
 	<a name="start_here"></a>
 	<div id="page-body">
-
 		<!-- IF S_NEW_DL_MESSAGE -->
 			<div id="message" class="rules">
-				<div class="inner">
-					{NEW_DOWNLOAD_MESSAGE}
-				</div>
+				<div class="inner">{NEW_DOWNLOAD_MESSAGE}</div>
 			</div>
 		<!-- ENDIF -->
-
 		<!-- IF S_NOTES_MEM -->
 			<div id="message" class="rules">
-				<div class="inner">
-					{NOTES_MEM}
-				</div>
+				<div class="inner">{NOTES_MEM}</div>
 			</div>
 		<!-- ENDIF -->
 		<!-- IF S_BOARD_DISABLED and S_USER_LOGGED_IN and (U_MCP or U_ACP) -->
 		<div id="information" class="rules">
-			<div class="inner">
-				<strong>{L_INFORMATION}:</strong> {L_BOARD_DISABLED}
-			</div>
+			<div class="inner"><strong>{L_INFORMATION}:</strong> {L_BOARD_DISABLED}</div>
 		</div>
 		<!-- ENDIF -->
 		<!-- IF STARGATE -->

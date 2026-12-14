@@ -49,6 +49,20 @@ body.simple {
 	background-color: #DCDEE2;
 }
 
+/* Quick links may wrap between items, but a link and its pill stay together */
+ul.linklist.navlinks > li.header-quicklinks {
+	float: left;
+	max-width: 100%;
+	white-space: normal;
+}
+
+ul.linklist.navlinks > li.header-quicklinks > a,
+ul.linklist.navlinks > li.header-quicklinks > .navlink-pair {
+	display: inline-block;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
 .nav-main {
 	text-align: left !important;
 	margin-left: 0px;
@@ -224,6 +238,50 @@ body.hosting li.but-hosting > a {
 	border-top: 0.375em double #FFF;
 }
 
+/* User menu stays immediately left of the search box at every width */
+.phpbb-navbar .navbar-tools {
+	float: right;
+	display: flex;
+	align-items: stretch;
+	position: relative;
+	z-index: 12;
+}
+
+.phpbb-navbar .navbar-tools #username_logged_in {
+	float: none;
+	flex: 0 0 auto;
+	margin: 0;
+	position: relative;
+}
+
+.phpbb-navbar .navbar-tools #username_logged_in > a {
+	white-space: nowrap;
+	border-radius: 0;
+}
+
+.phpbb-navbar .navbar-tools #username_logged_in:hover > a,
+.phpbb-navbar .navbar-tools #username_logged_in.hovering > a {
+	border-radius: 0;
+	background: rgb(88,93,96);
+	background: linear-gradient(180deg, rgba(88,93,96,1) 0%, rgba(177,183,188,1) 10%, rgba(177,183,188,1) 100%);
+}
+
+.phpbb-navbar .navbar-tools #username_logged_in > .sub-menu {
+	left: auto;
+	right: -1.25rem;
+	top: 25px;
+	width: min(370px, calc(100vw - 24px));
+}
+
+.rtl .phpbb-navbar .navbar-tools {
+	float: left;
+}
+
+.rtl .phpbb-navbar .navbar-tools #username_logged_in > .sub-menu {
+	right: auto;
+	left: -1.25rem;
+}
+
 /* Search box
 --------------------------------------------- */
 .phpbb-navbar #search-box {
@@ -233,6 +291,11 @@ body.hosting li.but-hosting > a {
 	height: 30px;
 	margin: 0;
 	position: static;
+}
+
+.phpbb-navbar .navbar-tools #search-box {
+	float: none;
+	flex: 0 0 auto;
 }
 
 .phpbb-navbar #search-box fieldset {
@@ -460,6 +523,34 @@ body.hosting li.but-hosting > a {
 		top: 0;
 		left: 100%;
 		border-top-left-radius: 0;
+	}
+
+	.phpbb-navbar .navbar-tools #username_logged_in {
+		float: none;
+		margin: 0;
+	}
+
+	.phpbb-navbar .navbar-tools #username_logged_in > a {
+		padding-right: 10px;
+		border-radius: 0;
+	}
+
+	.phpbb-navbar .navbar-tools #username_logged_in > .sub-menu {
+		top: 25px;
+		left: auto;
+		right: -1.25rem;
+		border-top-left-radius: 5px;
+		width: min(280px, calc(100vw - 24px));
+	}
+
+	.phpbb-navbar .navbar-tools #username_logged_in > .sub-menu ul {
+		float: none;
+		width: 100% !important;
+	}
+
+	.rtl .phpbb-navbar .navbar-tools #username_logged_in > .sub-menu {
+		right: auto;
+		left: -1.25rem;
 	}
 }
 

@@ -36,12 +36,13 @@
  
                 var $phpbbNavbar = $('#phpbb-navbar');
                 var $phpbbMenu = $('#phpbb-menu');
+                var $userMenu = $('#username_logged_in');
                 var $phpbbSidebar;
                 var $phpbbSidebarToggle;
- 
+
                 // Setup the drop downs for mouse-hover
                 if ($.fn.hoverIntent) {
-                    $phpbbMenu.children('li').hoverIntent({
+                    $phpbbMenu.children('li').add($userMenu).hoverIntent({
                         over: function() {
                             // Show
                             if (!(phpbb.isTouch && $(window).width() < 900)) {
@@ -60,7 +61,7 @@
                     });
                 } else {
                     console.warn('hoverIntent plugin not loaded. Fallback to normal hover behavior.');
-                    $phpbbMenu.children('li').hover(
+                    $phpbbMenu.children('li').add($userMenu).hover(
                         function() {
                             if (!(phpbb.isTouch && $(window).width() < 900)) {
                                 $('> .sub-menu', this).show();

@@ -98,6 +98,133 @@ a:active	{ color: #d2d2d2; text-decoration: none; }
   color: #4D678E;
 }
 
+/* Navbar menus: links left, user right, pill links wrap below */
+.navbar-menus {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	clear: both;
+	width: 100%;
+}
+
+.rtl .navbar-menus {
+	flex-direction: row-reverse;
+}
+
+.navbar-menus > .dropdown {
+	float: none;
+	width: calc(13em + 3.125rem);
+	max-width: min(calc(13em + 3.125rem), 48%);
+	margin: 1px 0 0;
+	flex: 0 1 auto;
+}
+
+.navbar-menus > .dropdown-links > .dropdown-content {
+	left: 0;
+	right: auto;
+	width: 100%;
+}
+
+.navbar-menus > .dropdown-links > .dropdown-content li {
+	left: -100%;
+}
+
+.navbar-menus > .dropdown-links:focus-within > .dropdown-content li {
+	left: 0;
+}
+
+.navbar-menus > .dropdown-user > .dropdown-content {
+	left: auto;
+	right: 0;
+	width: 100%;
+}
+
+.navbar-menus > .dropdown-user > .dropdown-btn {
+	justify-content: flex-end;
+	align-items: center;
+	text-align: right;
+	width: 100%;
+	gap: 0.45rem;
+	padding-right: 0.5em;
+}
+
+.rtl .navbar-menus > .dropdown-user > .dropdown-btn {
+	justify-content: flex-start;
+}
+
+.navbar-menus > .dropdown-user > .dropdown-btn > .arrow {
+	float: none;
+	margin: 0;
+}
+
+.navbar-menus > .dropdown-user > .dropdown-btn .username {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.navbar-menus .header-avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.85rem;
+	height: 1.85rem;
+	border-radius: 50%;
+	background: #0E4675;
+	color: #FFFFFF;
+	font-size: 0.75rem;
+	font-weight: 700;
+	overflow: hidden;
+	flex: 0 0 auto;
+}
+
+.navbar-menus .header-avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+.navbar-menus > .guest-links {
+	margin-left: auto;
+}
+
+.rtl .navbar-menus > .guest-links {
+	margin-left: 0;
+	margin-right: auto;
+}
+
+.navbar-menus > .guest-links ul.rightside,
+.navbar-menus > .guest-links ul.rightside li {
+	float: none;
+	margin: 0;
+	text-align: right;
+}
+
+ul.linklist.header-quicklinks-row {
+	clear: both;
+	float: none;
+	width: 100%;
+	margin: 0;
+	text-align: left;
+}
+
+ul.linklist.header-quicklinks-row > li.header-quicklinks {
+	float: none;
+	display: block;
+	width: auto;
+	max-width: 100%;
+	white-space: normal;
+}
+
+ul.linklist.header-quicklinks-row > li.header-quicklinks > a,
+ul.linklist.header-quicklinks-row > li.header-quicklinks > .navlink-pair {
+	display: inline-block;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
 /* Links on gradient backgrounds */
 #search-box a:link, .navbg a:link, .forumbg .header a:link, .forabg .header a:link, th a:link {
 	color: #FFFFFF;

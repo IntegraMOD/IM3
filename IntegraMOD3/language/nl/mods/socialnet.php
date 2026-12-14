@@ -345,9 +345,9 @@ $lang = array_merge($lang, array(
 	'SN_UP_EMOTES'							 => 'Emote versturen',
 
 	'SN_LIKED_POSTS'				=> 'Ontvangen reacties',
-	'SN_SEARCH_LIKED_POSTS'					 => 'Door de gebruiker gelikete berichten zoeken',
+	'SN_SEARCH_LIKED_POSTS'					 => 'Ontvangen berichtreacties zoeken',
 	'SN_LIKES_SENT'				=> 'Verzonden reacties',
-	'SN_SEARCH_LIKES_SENT'  				 => 'Berichten zoeken die je leuk vond',
+	'SN_SEARCH_LIKES_SENT'  				 => 'Berichtreacties zoeken',
 	'SN_UP_PROFILE_VALUE_DELETED'			 => '<em>Verwijderd</em>',
 
 	'SN_NTF_EMOTE_CB_TITLE'					 => 'Emote verzonden',

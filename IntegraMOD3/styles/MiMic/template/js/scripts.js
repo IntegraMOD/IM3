@@ -15,11 +15,12 @@
  
         var $phpbbNavbar = $('#phpbb-navbar');
         var $phpbbMenu = $('#phpbb-menu');
+        var $userMenu = $('#username_logged_in');
         var $phpbbSidebar;
         var $phpbbSidebarToggle;
- 
+
         // Setup the drop downs for mouse-hover
-        $phpbbMenu.children('li').hoverIntent({
+        $phpbbMenu.children('li').add($userMenu).hoverIntent({
             over: function() {
                 // Show
                 if (!(phpbb.isTouch && $(window).width() < 900)) {
@@ -68,6 +69,19 @@
             e.preventDefault();
         });
  
+        $userMenu.children('.dropdown-trigger').on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!(phpbb.isTouch || $(window).width() < 915)) {
+                return;
+            }
+            var $itemMenu = $(this).siblings('.sub-menu');
+            var willShow = !$itemMenu.is(':visible');
+            $phpbbMenu.find('.sub-menu').hide();
+            $itemMenu.toggle(willShow);
+            $(this).toggleClass('hovering', willShow);
+        });
+
         // Add fly-out toggle buttons for responsive submenus
         if (phpbb.isTouch) {
             $phpbbMenu.find('.nav-button').each(function() {
@@ -110,6 +124,10 @@
             if (!$target.closest($phpbbNavbar).length) {
                 $phpbbMenu.removeClass('show');
                 $phpbbNavbar.removeClass('menu-open');
+            }
+            if (!$target.closest($userMenu).length) {
+                $userMenu.children('.sub-menu').hide();
+                $userMenu.children('.dropdown-trigger').removeClass('hovering');
             }
             if (typeof $phpbbSidebar !== 'undefined' && !$target.closest($phpbbSidebar).length) {
                 $phpbbSidebar.removeClass('show');

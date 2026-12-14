@@ -345,9 +345,9 @@ $lang = array_merge($lang, array(
 	'SN_UP_EMOTES'							 => 'Надіслати емоцію',
 
 	'SN_LIKED_POSTS'				=> 'Отримані реакції',
-	'SN_SEARCH_LIKED_POSTS'					 => 'Пошук дописів, які вподобав користувач',
+	'SN_SEARCH_LIKED_POSTS'					 => 'Пошук отриманих реакцій на дописи',
 	'SN_LIKES_SENT'				=> 'Надіслані реакції',
-	'SN_SEARCH_LIKES_SENT'  				 => 'Пошук дописів, які ви вподобали',
+	'SN_SEARCH_LIKES_SENT'  				 => 'Пошук реакцій на дописи',
 
 	'SN_UP_PROFILE_VALUE_DELETED'			 => '<em>Видалено</em>',
 

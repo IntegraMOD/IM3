@@ -354,11 +354,11 @@ $lang = array_merge($lang, array(
 	'SN_UP_EMOTES'							 => 'Send Emote',
 
 	'SN_LIKED_POSTS'				=> 'Reactions Received',
-	'SN_SEARCH_LIKED_POSTS'					 => 'Search user’s liked posts',
+	'SN_SEARCH_LIKED_POSTS'					 => 'Search post reactions received',
 	'SN_LIKES_SENT'				=> 'Reactions Sent',
-	'SN_SEARCH_LIKES_SENT'  				 => 'Search posts you liked',
+	'SN_SEARCH_LIKES_SENT'  				 => 'Search post reactions',
 	
-	'SN_SEARCH_LIKED_POSTS'					 => 'Search user’s liked posts',
+	'SN_SEARCH_LIKED_POSTS'					 => 'Search post reactions received',
 	
 	'SN_UP_PROFILE_VALUE_DELETED'			 => '<em>Removed</em>',
 

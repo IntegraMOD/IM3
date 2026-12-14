@@ -261,82 +261,8 @@ function notes() {
 				<!-- IF U_PRINT_PM --><li class="rightside"><a href="{U_PRINT_PM}" title="{L_PRINT_PM}" accesskey="p" class="print">{L_PRINT_PM}</a></li><!-- ENDIF -->
 			</ul>
 
-			<!-- IF not S_IS_BOT and S_USER_LOGGED_IN -->
-			<ul class="linklist leftside">
-				<li>
-				    <!-- IF not S_IS_BOT and not S_USER_LOGGED_IN and S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) -->
-				    <a href="{U_REGISTER}" title="{L_REGISTER}"><i class="fa-regular fa-handshake fa-lg"></i> {L_REGISTER}</a>
-				    <!-- ENDIF -->
-				    <!-- IF not S_IS_BOT and not S_USER_LOGGED_IN --> 
-				    <a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x"><i class="fa-solid fa-power-off fa-lg"></i> {L_LOGIN_LOGOUT}</a>
-				    <!-- ENDIF -->	
-					<!-- IF S_DISPLAY_PM --> <a href="{U_PRIVATEMSGS}"><i class="fa-regular fa-message fa-lg"></i> {PRIVATE_MESSAGE_INFO}</a> &bull; <!-- ENDIF -->
-                    <a href="{U_SEARCH_NEW}">{L_NEW_POST}</a><!-- IF S_SEARCH_UNREAD_BLOGS --> &bull; <a href="{U_SEARCH_UNREAD_BLOGS}">{L_UNREAD_BLOGS}</a><!-- ENDIF -->
-				    <!-- IF SN_MODULE_ACTIVITYPAGE_ENABLED --> &bull; 
-				    <span id="sn-ntf-notify"><a href="{U_VIEW_NOTIFY}" class="snbadge">{S_SN_USER_UNREAD_NOTIFY}</a></span><a href="{U_SN_ACTIVITYPAGE}"> {L_SN_AP_ACTIVITYPAGE}</a>
-				    <!-- ENDIF -->					
-					<!-- IF S_SHOW_MEETING and L_MEETING_LINK_N --> &bull; 
-				    <a href="{U_MEETING_LINK_N}" title="{L_MEETING}">{L_MEETING_LINK_N}</a>
-				    <!-- ENDIF -->
-					<!-- IF U_RESTORE_PERMISSIONS --> &bull; 
-					<a href="{U_RESTORE_PERMISSIONS}">{L_RESTORE_PERMISSIONS}</a>
-					<!-- ENDIF -->
-                    <!-- Ajax like notification -->
-                    <!-- IF AJAXLIKE_ENABLE --> &bull; 
-                    <a href="#" onclick="ajaxlike_liked_listbox('{AJAXLIKE_NOTIFY_CALLBACK}'); return false;"><span id="ajaxlike_not_new"><strong><span class="badge">{AL_NEW_LIKE}</span></strong>{L_AL_LIKE_NEW}</span></a>
-					<!-- ENDIF -->
-                    <!-- Ajax like notification -->
-					<!-- IF U_USER_FLAG_NEW --> &bull; 
-					<a href="{U_USER_FLAG_NEW}" style="color: red; font-weight: bold;">{L_USER_FLAG_NEW}</a>
-					<!-- ENDIF -->
-				</li>
-				<!-- IF S_HACKLIST_ON --> &bull; <li class="icon-hacklist"><a href="{U_HACKLIST}" title="{L_HACKLIST}">{L_HACKLIST}</a></li><!-- ENDIF -->
-				<!-- IF S_BUGTRACKER_ON --> &bull; <li class="icon-tracker"><a href="{U_BUG_TRACKER}" title="{L_BUG_TRACKER}">{L_BUG_TRACKER}</a></li><!-- ENDIF -->
-			</ul>
-			<!-- ENDIF -->
-
-			<!-- IF not S_IS_BOT and S_USER_LOGGED_IN -->
-			<div class="dropdown" tabindex="0">
-			<button class="dropdown-btn" aria-haspopup="membermenu"><span class="username">{S_USERNAME}&nbsp;</span><span class="arrow"></span></button>
-			<ul class="dropdown-content" role="membermenu">
-				<!-- IF SN_MODULE_PROFILE_ENABLED -->
-				<li style="--delay: 1;"><a href="{U_SN_MY_PROFILE}" title="{L_SN_MYPROFILE}"><i class="fa-solid fa-user fa-lg"></i> <strong>{S_USERNAME}</strong></a></li>
-				<!-- ELSE -->
-				<li style="--delay: 1;"><a href="{U_USER_PROFILE}" title="{L_READ_PROFILE}"><i class="fa-solid fa-user fa-lg"></i> {L_READ_PROFILE}</a></li>
-				<!-- ENDIF -->
-				<li style="--delay: 2;"><a href="{U_PROFILE}" title="{L_PROFILE}" accesskey="e"><i class="fa-solid fa-user-gear fa-lg"></i> {L_PROFILE}</a></li>
-	            <!-- IF S_DISPLAY_SEARCH -->
-				<li style="--delay: 3;"><a href="{U_SEARCH_SELF}"><i class="fa-regular fa-file fa-lg"></i> {L_SEARCH_SELF}</a></li>
-				<!-- ENDIF -->
-				<!-- IF S_SHOW_NOTES -->
-				<li style="--delay: 4;"><a href="{U_PERS_NOTES}"><i class="fa-solid fa-note-sticky"></i> {L_PERS_NOTES}</a></li>
-				<!-- ENDIF -->
-				<!-- Start Ultimate Points -->
-				<!-- IF S_POINTS_ENABLE -->
-				<li style="--delay: 5;"><a href="{U_POINTS}" title="{L_POINTS_EXPLAIN}"><i class="fa-solid fa-sack-dollar fa-lg"></i> {POINTS_LINK}<!-- IF S_USER_LOGGED_IN and S_USE_POINTS --> [ {USER_POINTS} ] <!-- ENDIF --></a></li>
-				<!-- ENDIF -->
-				<!-- End Ultimate Points -->
-                <!-- IF AJAXLIKE_ENABLE -->
-				<li style="--delay: 6;"><a href="#" onclick="ajaxlike_liked_listbox('{AJAXLIKE_NOTIFY_CALLBACK}'); return false;"><i class="fa-solid fa-thumbs-up fa-lg"></i><span id="ajaxlike_not_new"><strong> {AL_NEW_LIKE}</strong>{L_AL_LIKE_NEW}</span></a></li>
-				<!-- ENDIF -->
-				<li style="--delay: 7;"><a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x"><i class="fa-solid fa-power-off fa-lg"></i> {L_LOGIN_LOGOUT}</a></li>
-                <!-- IF U_ACP -->
-				<li style="--delay: 8;"><a href="{U_ACP}"><i class="fa-solid fa-gears fa-lg"></i> {L_ACP}</a></li>
-				<!-- ENDIF -->
-			</ul>
-			</div>
-			<!-- ENDIF -->
-			<div>
-			<ul class="linklist rightside">
-			<!-- IF not S_IS_BOT and not S_USER_LOGGED_IN and S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) -->
-				<li><a href="{U_REGISTER}" title="{L_REGISTER}"><i class="fa-regular fa-handshake fa-lg"></i><b> {L_REGISTER}</b></a></li>
-				<!-- ENDIF -->
-				<!-- IF not S_IS_BOT and not S_USER_LOGGED_IN --> 
-				<li><a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x"><i class="fa-solid fa-power-off fa-lg"></i><b> {L_LOGIN_LOGOUT}</b></a></li>
-				<!-- ENDIF -->
-		    </ul>
-			</div>
-			<div class="dropdown" tabindex="1">
+			<div class="navbar-menus">
+			<div class="dropdown dropdown-links" tabindex="1">
 			<button class="dropdown-btn" aria-haspopup="menu"><span><b><i class="fa-solid fa-bars fa-lg"></i></b> {L_LINKS}</span></button>
 			<ul class="dropdown-content" role="menu">
 				<!-- IF not S_IS_BOT and not S_USER_LOGGED_IN and S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) -->
@@ -382,6 +308,88 @@ function notes() {
 				<!-- ENDIF -->
 		    </ul>
 		    </div>
+			<!-- IF not S_IS_BOT and S_USER_LOGGED_IN -->
+			<div class="dropdown dropdown-user" tabindex="0">
+			<button class="dropdown-btn" aria-haspopup="membermenu"><span class="header-avatar" aria-hidden="true"><!-- IF AVATAR_SMALL_IMG -->{AVATAR_SMALL_IMG}<!-- ELSE -->{S_USERNAME}<!-- ENDIF --></span><span class="username">{S_USERNAME}</span><span class="arrow"></span></button>
+			<ul class="dropdown-content" role="membermenu">
+				<!-- IF SN_MODULE_PROFILE_ENABLED -->
+				<li style="--delay: 1;"><a href="{U_SN_MY_PROFILE}" title="{L_SN_MYPROFILE}"><i class="fa-solid fa-user fa-lg"></i> <strong>{S_USERNAME}</strong></a></li>
+				<!-- ELSE -->
+				<li style="--delay: 1;"><a href="{U_USER_PROFILE}" title="{L_READ_PROFILE}"><i class="fa-solid fa-user fa-lg"></i> {L_READ_PROFILE}</a></li>
+				<!-- ENDIF -->
+				<li style="--delay: 2;"><a href="{U_PROFILE}" title="{L_PROFILE}" accesskey="e"><i class="fa-solid fa-user-gear fa-lg"></i> {L_PROFILE}</a></li>
+	            <!-- IF S_DISPLAY_SEARCH -->
+				<li style="--delay: 3;"><a href="{U_SEARCH_SELF}"><i class="fa-regular fa-file fa-lg"></i> {L_SEARCH_SELF}</a></li>
+				<!-- ENDIF -->
+				<!-- IF S_SHOW_NOTES -->
+				<li style="--delay: 4;"><a href="{U_PERS_NOTES}"><i class="fa-solid fa-note-sticky"></i> {L_PERS_NOTES}</a></li>
+				<!-- ENDIF -->
+				<!-- Start Ultimate Points -->
+				<!-- IF S_POINTS_ENABLE -->
+				<li style="--delay: 5;"><a href="{U_POINTS}" title="{L_POINTS_EXPLAIN}"><i class="fa-solid fa-sack-dollar fa-lg"></i> {POINTS_LINK}<!-- IF S_USER_LOGGED_IN and S_USE_POINTS --> [ {USER_POINTS} ] <!-- ENDIF --></a></li>
+				<!-- ENDIF -->
+				<!-- End Ultimate Points -->
+                <!-- IF AJAXLIKE_ENABLE -->
+				<li style="--delay: 6;"><a href="#" onclick="ajaxlike_liked_listbox('{AJAXLIKE_NOTIFY_CALLBACK}'); return false;"><i class="fa-solid fa-thumbs-up fa-lg"></i><span id="ajaxlike_not_new"><strong> {AL_NEW_LIKE}</strong>{L_AL_LIKE_NEW}</span></a></li>
+				<!-- ENDIF -->
+				<li style="--delay: 7;"><a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x"><i class="fa-solid fa-power-off fa-lg"></i> {L_LOGIN_LOGOUT}</a></li>
+                <!-- IF U_ACP -->
+				<li style="--delay: 8;"><a href="{U_ACP}"><i class="fa-solid fa-gears fa-lg"></i> {L_ACP}</a></li>
+				<!-- ENDIF -->
+				<!-- IF U_MCP -->
+				<li style="--delay: 9;"><a href="{U_MCP}"><i class="fa-solid fa-gavel fa-lg"></i> {L_MCP}</a></li>
+				<!-- ENDIF -->
+			</ul>
+			</div>
+			<!-- ENDIF -->
+			<!-- IF not S_IS_BOT and not S_USER_LOGGED_IN -->
+			<div class="guest-links">
+			<ul class="linklist rightside">
+			<!-- IF not S_IS_BOT and not S_USER_LOGGED_IN and S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) -->
+				<li><a href="{U_REGISTER}" title="{L_REGISTER}"><i class="fa-regular fa-handshake fa-lg"></i><b> {L_REGISTER}</b></a></li>
+				<!-- ENDIF -->
+				<!-- IF not S_IS_BOT and not S_USER_LOGGED_IN --> 
+				<li><a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x"><i class="fa-solid fa-power-off fa-lg"></i><b> {L_LOGIN_LOGOUT}</b></a></li>
+				<!-- ENDIF -->
+		    </ul>
+			</div>
+			<!-- ENDIF -->
+			</div>
+
+			<!-- IF not S_IS_BOT and S_USER_LOGGED_IN -->
+			<ul class="linklist leftside header-quicklinks-row">
+				<li class="header-quicklinks">
+				    <!-- IF not S_IS_BOT and not S_USER_LOGGED_IN and S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) -->
+				    <a href="{U_REGISTER}" title="{L_REGISTER}"><i class="fa-regular fa-handshake fa-lg"></i> {L_REGISTER}</a>
+				    <!-- ENDIF -->
+				    <!-- IF not S_IS_BOT and not S_USER_LOGGED_IN --> 
+				    <a href="{U_LOGIN_LOGOUT}" title="{L_LOGIN_LOGOUT}" accesskey="x"><i class="fa-solid fa-power-off fa-lg"></i> {L_LOGIN_LOGOUT}</a>
+				    <!-- ENDIF -->	
+					<!-- IF S_DISPLAY_PM --> <a href="{U_PRIVATEMSGS}"><i class="fa-regular fa-message fa-lg"></i> {PRIVATE_MESSAGE_INFO}</a> &bull; <!-- ENDIF -->
+                    <a href="{U_SEARCH_NEW}">{L_NEW_POST}</a><!-- IF S_SEARCH_UNREAD_BLOGS --> &bull; <a href="{U_SEARCH_UNREAD_BLOGS}">{L_UNREAD_BLOGS}</a><!-- ENDIF -->
+				    <!-- IF SN_MODULE_ACTIVITYPAGE_ENABLED --> &bull; 
+				    <span class="navlink-pair"><span id="sn-ntf-notify"><a href="{U_VIEW_NOTIFY}" class="snbadge">{S_SN_USER_UNREAD_NOTIFY}</a></span><a href="{U_SN_ACTIVITYPAGE}"> {L_SN_AP_ACTIVITYPAGE}</a></span>
+				    <!-- ENDIF -->					
+					<!-- IF S_SHOW_MEETING and L_MEETING_LINK_N --> &bull; 
+				    <a href="{U_MEETING_LINK_N}" title="{L_MEETING}">{L_MEETING_LINK_N}</a>
+				    <!-- ENDIF -->
+					<!-- IF U_RESTORE_PERMISSIONS --> &bull; 
+					<a href="{U_RESTORE_PERMISSIONS}">{L_RESTORE_PERMISSIONS}</a>
+					<!-- ENDIF -->
+                    <!-- Ajax like notification -->
+                    <!-- IF AJAXLIKE_ENABLE --> &bull; 
+                    <a href="#" onclick="ajaxlike_liked_listbox('{AJAXLIKE_NOTIFY_CALLBACK}'); return false;"><span id="ajaxlike_not_new"><strong><span class="badge">{AL_NEW_LIKE}</span></strong>{L_AL_LIKE_NEW}</span></a>
+					<!-- ENDIF -->
+                    <!-- Ajax like notification -->
+					<!-- IF U_USER_FLAG_NEW --> &bull; 
+					<a href="{U_USER_FLAG_NEW}" style="color: red; font-weight: bold;">{L_USER_FLAG_NEW}</a>
+					<!-- ENDIF -->
+				</li>
+				<!-- IF S_HACKLIST_ON --> &bull; <li class="icon-hacklist"><a href="{U_HACKLIST}" title="{L_HACKLIST}">{L_HACKLIST}</a></li><!-- ENDIF -->
+				<!-- IF S_BUGTRACKER_ON --> &bull; <li class="icon-tracker"><a href="{U_BUG_TRACKER}" title="{L_BUG_TRACKER}">{L_BUG_TRACKER}</a></li><!-- ENDIF -->
+			</ul>
+			<!-- ENDIF -->
+
 			<span class="corners-bottom"><span></span></span></div>
 		</div>
 	</div>

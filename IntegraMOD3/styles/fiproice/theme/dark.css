@@ -306,6 +306,11 @@ tr.cal_block_header, td.calendar, table.calendar {
   color: #2A8FF7 !important;
 }
 
+.navbar-menus .header-avatar {
+  background: #2A8FF7;
+  color: #FFFFFF;
+}
+
 .arrow {
   border-top: 6px solid #2A8FEA;
 }

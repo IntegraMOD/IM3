@@ -355,9 +355,9 @@ $lang = array_merge($lang, array(
 	'SN_UP_EMOTES'							 => 'Envoyer une émoticône',
 
 	'SN_LIKED_POSTS'				=> 'Réactions reçues',
-	'SN_SEARCH_LIKED_POSTS'					 => 'Rechercher les publications aimées par l’utilisateur',
+	'SN_SEARCH_LIKED_POSTS'					 => 'Rechercher les réactions reçues sur les messages',
 	'SN_LIKES_SENT'				=> 'Réactions envoyées',
-	'SN_SEARCH_LIKES_SENT'  				 => 'Rechercher les publications que vous avez aimées',
+	'SN_SEARCH_LIKES_SENT'  				 => 'Rechercher les réactions sur les messages',
 	'SN_UP_PROFILE_VALUE_DELETED'			 => '<em>Supprimé</em>',
 
 	'SN_NTF_EMOTE_CB_TITLE'					 => 'Émoticône envoyée',
