@@ -134,14 +134,26 @@ class blog_plugins
 			$tpl_path = $phpbb_root_path . 'styles/' . $user->theme['template_path'] . '/template/';
 		}
 
-		// If the template file does not exist, we will have the system fall back and use the one in the _portal_common folder
+		// Missing style file: inherited template first, then styles/_portal_common.
 		if (!file_exists($tpl_path . $template_file))
 		{
-			$template_path = '../../../styles/_portal_common/template/';
-
-			if (!file_exists($tpl_path . $template_path . $template_file))
+			$template_path = '';
+			if (!$blog_style && !empty($user->theme['template_inherit_path']))
 			{
-				trigger_error('PLUGIN_TEMPLATE_MISSING');
+				$inherit_path = '../../../styles/' . $user->theme['template_inherit_path'] . '/template/';
+				if (file_exists($tpl_path . $inherit_path . $template_file))
+				{
+					$template_path = $inherit_path;
+				}
+			}
+
+			if ($template_path === '')
+			{
+				$template_path = '../../../styles/_portal_common/template/';
+				if (!file_exists($tpl_path . $template_path . $template_file))
+				{
+					trigger_error('PLUGIN_TEMPLATE_MISSING');
+				}
 			}
 		}
 		else

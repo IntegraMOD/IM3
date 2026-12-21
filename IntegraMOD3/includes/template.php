@@ -267,6 +267,42 @@ class template
 	}
 
 	/**
+	* Point a missing style template at styles/_portal_common when that copy exists.
+	* Call only after the current style and its inherited template have both missed.
+	* Independent of the portal being enabled.
+	* @access private
+	*/
+	function _resolve_portal_common_file($handle)
+	{
+		global $user;
+
+		if (empty($this->files[$handle]) || file_exists($this->files[$handle]))
+		{
+			return;
+		}
+
+		$style_folders = array();
+		if (!empty($user->theme['template_path']))
+		{
+			$style_folders[] = $user->theme['template_path'];
+		}
+		if (!empty($user->theme['template_inherit_path']))
+		{
+			$style_folders[] = $user->theme['template_inherit_path'];
+		}
+
+		foreach ($style_folders as $style_folder)
+		{
+			$common_file = str_replace($style_folder, '_portal_common', (string) $this->files[$handle]);
+			if ($common_file !== $this->files[$handle] && file_exists($common_file))
+			{
+				$this->files[$handle] = $common_file;
+				return;
+			}
+		}
+	}
+
+	/**
 	* Load a compiled template if possible, if not, recompile it
 	* @access private
 	*/
@@ -295,34 +331,14 @@ class template
 		}
 		else if ($config['load_tplcompile'])
 		{
-			if (defined('STARGATE') && STARGATE)
-			{
-				// Stargate Common files Mod. http://stargate-portal.com/forum/viewtopic.php?p=3438#p3438
-				// Force this code to look in the common folder when comparing file times.
-				// That is, find the correct file and substitute it...
-
-				if (!file_exists($this->files[$handle]))
-				{
-					// SGP file inheritance Mod. Any file can be inherited Mike //
-					global $user, $phpbb_root_path;
-
-					$missing_file = $this->files[$handle];
-					$missing_filename = basename((string) $missing_file);
-
-					$style_folder = $user->theme['template_path'];
-					$missing_file = str_replace($style_folder, '_portal_common', (string) $missing_file);
-
-					$this->files[$handle] = $missing_file;
-					// Stargate Common files Mod
-				}
-			}
-			// No way around it: we need to check inheritance here
-			if ($user->theme['template_inherits_id'] && !file_exists($this->files[$handle]))
+			// Current style, then inherited template, then styles/_portal_common.
+			if ($user->theme['template_inherits_id'] && !file_exists($this->files[$handle]) && !empty($this->files_inherit[$handle]) && file_exists($this->files_inherit[$handle]))
 			{
 				$this->files[$handle] = $this->files_inherit[$handle];
 				$this->files_template[$handle] = $user->theme['template_inherits_id'];
 			}
-			$recompile = (@filemtime($filename) < filemtime($this->files[$handle])) ? true : false;
+			$this->_resolve_portal_common_file($handle);
+			$recompile = (@filemtime($filename) < @filemtime($this->files[$handle])) ? true : false;
 		}
 
 		// Recompile page if the original template is newer, otherwise load the compiled version
@@ -338,12 +354,13 @@ class template
 			include($phpbb_root_path . 'includes/functions_template.' . $phpEx);
 		}
 
-		// Inheritance - we point to another template file for this one. Equality is also used for store_db
-		if (isset($user->theme['template_inherits_id']) && $user->theme['template_inherits_id'] && !file_exists($this->files[$handle]))
+		// Current style, then inherited template, then styles/_portal_common.
+		if (isset($user->theme['template_inherits_id']) && $user->theme['template_inherits_id'] && !file_exists($this->files[$handle]) && !empty($this->files_inherit[$handle]) && file_exists($this->files_inherit[$handle]))
 		{
 			$this->files[$handle] = $this->files_inherit[$handle];
 			$this->files_template[$handle] = $user->theme['template_inherits_id'];
 		}
+		$this->_resolve_portal_common_file($handle);
 
 		$compile = new template_compile($this);
 

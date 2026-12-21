@@ -60,25 +60,44 @@ class template_compile
 		// Try and open template for read
 		if (!file_exists($this->template->files[$handle]))
 		{
-			// Stargate Common files Mod. http://stargate-portal.com/forum/viewtopic.php?p=3438#p3438
-			// Force this code to look in the common folder when comparing file times.
-			// That is, find the correct file and substitute it... 18 March 2010
+			// Style file, then inherited template, then styles/_portal_common.
+			// The common folder is used even when the portal itself is disabled.
+			global $user;
 
-			global $user, $phpbb_root_path;
+			$store = $this->template->files[$handle];
+			$missing_file = $store;
 
-			$store = $missing_file = $this->template->files[$handle];
-
-			// allow for phpBB inheritance //
-			if ($user->theme['template_inherits_id'])
+			if (!empty($user->theme['template_path']) && !empty($user->theme['template_inherit_path']))
 			{
-				$style_folder = $user->theme['template_inherit_path'];
-			}
-			else
-			{
-				$style_folder = $user->theme['template_path'];
+				$inherit_file = str_replace($user->theme['template_path'], $user->theme['template_inherit_path'], (string) $store);
+				if ($inherit_file !== $store && file_exists($inherit_file))
+				{
+					$missing_file = $inherit_file;
+				}
 			}
 
-			$missing_file = str_replace($style_folder, '_portal_common', (string) $missing_file);
+			if (!file_exists($missing_file))
+			{
+				$style_folders = array();
+				if (!empty($user->theme['template_path']))
+				{
+					$style_folders[] = $user->theme['template_path'];
+				}
+				if (!empty($user->theme['template_inherit_path']))
+				{
+					$style_folders[] = $user->theme['template_inherit_path'];
+				}
+
+				foreach ($style_folders as $style_folder)
+				{
+					$candidate = str_replace($style_folder, '_portal_common', (string) $store);
+					if ($candidate !== $store && file_exists($candidate))
+					{
+						$missing_file = $candidate;
+						break;
+					}
+				}
+			}
 
 			$this->template->files[$handle] = $missing_file;
 
@@ -86,7 +105,6 @@ class template_compile
 			{
 				trigger_error ("template->_tpl_load_file()" . sprintf($user->lang['MISSING_FILES'], $store, $missing_file), E_USER_ERROR);
 			}
-			// End of mod //
 		}
 
 		$this->template->compiled_code[$handle] = $this->compile(trim(@file_get_contents($this->template->files[$handle])));

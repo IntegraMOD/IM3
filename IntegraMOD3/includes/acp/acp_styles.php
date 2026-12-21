@@ -1090,33 +1090,6 @@ inherit_from = {INHERIT_FROM}
 
 			$file_tpl = "{$phpbb_root_path}styles/{$template_row['template_path']}/template/$tpl_file.html";
 			$inherited = false;
-			// SGP MOD Redirect for common files starts //
-			if (STARGATE)
-			{
-				// Check to see if file exists in current template, if not process common files //
-				if (!file_exists($file_tpl))
-				{
-					// temp store //
-					$store = $file_tpl;
-
-					// replace template path with portal_common files path then check again //
-					$file_tpl = str_replace($template_row['template_path'], '_portal_common', $file_tpl);
-
-					if (file_exists($file_tpl))
-					{
-						$path = '_portal_common';
-
-						// we found the common file so alter $file_tpl //
-						$file_tpl = "{$phpbb_root_path}styles/{$path}/template/$tpl_file.html";
-					}
-					else
-					{
-						// no sign of it so put back original path //
-						$file_tpl = $store;
-					}
-				}
-			}
-			// SGP MOD Redirect for common files ends //
 
 			if (isset($template_row['template_inherits_id']) && $template_row['template_inherits_id'])
 			{
@@ -1124,8 +1097,12 @@ inherit_from = {INHERIT_FROM}
 				{
 					if (!file_exists($file_tpl))
 					{
-						$file_tpl = "{$phpbb_root_path}styles/{$template_row['template_inherit_path']}/template/$tpl_file.html";
-						$inherited = true;
+						$inherit_tpl = "{$phpbb_root_path}styles/{$template_row['template_inherit_path']}/template/$tpl_file.html";
+						if (file_exists($inherit_tpl))
+						{
+							$file_tpl = $inherit_tpl;
+							$inherited = true;
+						}
 					}
 				}
 				else
@@ -1135,6 +1112,17 @@ inherit_from = {INHERIT_FROM}
 						$file_tpl = "{$phpbb_root_path}styles/{$template_row['template_inherit_path']}/template/$tpl_file.html";
 						$inherited = true;
 					}
+				}
+			}
+
+			// Shared MOD templates, after the style and its parent have both missed.
+			if (!file_exists($file_tpl))
+			{
+				$common_tpl = "{$phpbb_root_path}styles/_portal_common/template/$tpl_file.html";
+				if (file_exists($common_tpl))
+				{
+					$file_tpl = $common_tpl;
+					$inherited = false;
 				}
 			}
 
