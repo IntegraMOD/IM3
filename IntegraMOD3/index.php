@@ -292,7 +292,7 @@ if ( isset($config['points_name']) && !empty($config['points_enable']) )
 		'TOTAL_POINTS_USER'			=> sprintf($user->lang['POINTS_TOTAL'], number_format_points($totalpoints), $config['points_name']),
 		'LOTTERY_TIME'				=> sprintf($user->lang['POINTS_LOTTERY_TIME'], $lottery_time),
 		'S_DISPLAY_LOTTERY'			=> ($points_config['display_lottery_stats']) ? true : false,
-		'S_DISPLAY_POINTS_STATS'	=> ($points_config['stats_enable']) ? true : false,
+		'S_DISPLAY_POINTS_STATS'	=> (!empty($points_config['stats_enable']) && ($user->data['is_registered'] || !empty($points_config['stats_guests_enable']))) ? true : false,
 		'S_DISPLAY_INDEX'			=> ($points_values['number_show_top_points'] > 0) ? true : false,
 	));
 }

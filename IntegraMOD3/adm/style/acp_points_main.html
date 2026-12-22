@@ -41,6 +41,11 @@
 			<label><input type="radio" class="radio" name="stats_enable" value="0"<!-- IF not STATS_ENABLE --> id="stats_enable" checked="checked" <!-- ENDIF --> /> {L_NO}</label></dd>
 	</dl>
 	<dl>
+		<dt><label>{L_POINTS_STATS_GUESTS}:</label><br />{L_POINTS_STATS_GUESTS_EXPLAIN}</dt>
+		<dd><label><input type="radio" class="radio" name="stats_guests_enable" value="1"<!-- IF STATS_GUESTS_ENABLE --> id="stats_guests_enable" checked="checked" <!-- ENDIF --> /> {L_YES}</label>
+			<label><input type="radio" class="radio" name="stats_guests_enable" value="0"<!-- IF not STATS_GUESTS_ENABLE --> id="stats_guests_enable" checked="checked" <!-- ENDIF --> /> {L_NO}</label></dd>
+	</dl>
+	<dl>
 		<dt><label>{L_POINTS_TRANSFER_PM}:</label><br />{L_POINTS_TRANSFER_PM_EXPLAIN}</dt>
 		<dd><label><input type="radio" class="radio" name="transfer_pm_enable" value="1"<!-- IF TRANSFER_PM_ENABLE --> id="transfer_pm_enable" checked="checked" <!-- ENDIF --> /> {L_YES}</label>
 			<label><input type="radio" class="radio" name="transfer_pm_enable" value="0"<!-- IF not TRANSFER_PM_ENABLE --> id="transfer_pm_enable" checked="checked" <!-- ENDIF --> /> {L_NO}</label></dd>

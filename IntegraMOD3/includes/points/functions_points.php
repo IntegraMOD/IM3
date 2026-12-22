@@ -649,8 +649,7 @@ function set_points_config($config_name, $config_value, $is_dynamic = false)
 	{
 		$sql = 'INSERT INTO ' . POINTS_CONFIG_TABLE . ' ' . $db->sql_build_array('INSERT', array(
 			'config_name'	=> $config_name,
-			'config_value'	=> $config_value,
-			'is_dynamic'	=> ($is_dynamic) ? 1 : 0));
+			'config_value'	=> $config_value));
 		$db->sql_query($sql);
 	}
 

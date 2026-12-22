@@ -93,6 +93,7 @@ class acp_points
 					$transfer_pm_enable			= request_var('transfer_pm_enable', 0);
 					$comments_enable			= request_var('comments_enable', 0);
 					$stats_enable				= request_var('stats_enable', 0);
+					$stats_guests_enable		= request_var('stats_guests_enable', 0);
 					$logs_enable				= request_var('logs_enable', 0);
 					$images_topic_enable 		= request_var('images_topic_enable', 0);
 					$images_memberlist_enable 	= request_var('images_memberlist_enable', 0);
@@ -136,6 +137,7 @@ class acp_points
 					if ( $transfer_pm_enable != $points_config['transfer_pm_enable'] ) set_points_config('transfer_pm_enable', $transfer_pm_enable);
 					if ( $comments_enable != $points_config['comments_enable'] ) set_points_config('comments_enable', $comments_enable);
 					if ( $stats_enable != $points_config['stats_enable'] ) set_points_config('stats_enable', $stats_enable);
+					if ( $stats_guests_enable != (isset($points_config['stats_guests_enable']) ? $points_config['stats_guests_enable'] : 0) ) set_points_config('stats_guests_enable', $stats_guests_enable);
 					if ( $logs_enable != $points_config['logs_enable'] ) set_points_config('logs_enable', $logs_enable);
 					if ( $images_topic_enable != $points_config['images_topic_enable'] ) set_points_config('images_topic_enable', $images_topic_enable);
 					if ( $images_memberlist_enable != $points_config['images_memberlist_enable'] ) set_points_config('images_memberlist_enable', $images_memberlist_enable);
