@@ -982,6 +982,15 @@ $lang = array_merge($lang, array(
 	'EXPAND_CODE'					=> 'Expandir/Contraer',
 ));
 
+// Block Names
+$lang = array_merge($lang, array(
+	'ADMIN_OPTIONS'           => 'Opciones admin',
+	'BUG_TRACKER'             => 'rastreador de errores',
+	'TRANSLATE_SITE'          => '<strong>Seleccionar idioma</strong>',
+	'TRANSLATE_RESET'         => '<strong>Restablecer lengua original</strong>',
+	'ANNOUNCEMENTS_AND_NEWS'  => 'Noticias y Anuncios',
+));
+
 // Notes settings by OXPUS
 $lang = array_merge($lang, array(
 	'NOTES'			=> 'Notas',

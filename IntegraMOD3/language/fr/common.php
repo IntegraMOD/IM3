@@ -978,6 +978,15 @@ $lang = array_merge($lang, array(
 	'EXPAND_CODE'				    => 'Développer/Réduire',
 ));
 
+// Block Names
+$lang = array_merge($lang, array(
+	'ADMIN_OPTIONS'           => 'Options d’administration',
+	'BUG_TRACKER'             => 'Suivi des bugs',
+	'TRANSLATE_SITE'          => '<strong>Choisir la langue</strong>',
+	'TRANSLATE_RESET'         => '<strong>Réinitialiser à la langue d’origine</strong>',
+	'ANNOUNCEMENTS_AND_NEWS'  => 'Actualités et annonces',
+));
+
 // Notes settings by OXPUS
 $lang = array_merge($lang, array(
 	'NOTES'			=> 'Notes',

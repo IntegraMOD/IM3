@@ -976,6 +976,14 @@ $lang = array_merge($lang, array(
 	'EXPAND_CODE'				    => 'Expand/Contract',
 ));
 
+$lang = array_merge($lang, array(
+	'ADMIN_OPTIONS'           => 'Admin Options',
+	'BUG_TRACKER'             => 'Bug Tracker',
+	'TRANSLATE_SITE'          => '<strong>Select Language</strong>',
+	'TRANSLATE_RESET'         => '<strong>Reset to original language</strong>',
+	'ANNOUNCEMENTS_AND_NEWS'  => 'News and Announcements',
+));
+
 // Notes settings by OXPUS
 $lang = array_merge($lang, array(
 	'NOTES'			=> 'Notes',
