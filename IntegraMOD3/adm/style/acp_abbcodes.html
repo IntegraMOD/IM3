@@ -200,7 +200,7 @@
 		var U_AJAX_REQUEST = "{U_AJAX_REQUEST}";
 	// ]]>
 	</script>
-	<script type="text/javascript" src="style/acp_abbcodes.js?{S_ABBC3_VERSION}"></script>
+	<script src="style/acp_abbcodes.js?{S_ABBC3_VERSION}" defer></script>
 	<!-- ENDIF -->
 
 	<span style="float: {S_CONTENT_FLOW_END};">&laquo; <!-- IF U_BACK --><a href="{U_BACK}">{L_BACK}</a><!-- ELSE -->{U_ABBC3}<!-- ENDIF --> &raquo;</span>
@@ -233,7 +233,7 @@
 	<!-- ENDIF -->
 			<!-- IF not S_BBCODE_EDIT --><table id="acp_bbcodes_table" cellspacing="1"><!-- ELSE --><table cellspacing="1"><!-- ENDIF -->
 				<thead>
-					<tr class="nodrag">
+					<tr class="nodrag nodrop">
 						<!-- IF S_BBCODE_EDIT --> <!-- DEFINE $COLSPAN = 7 --> <!-- ELSE --> <!-- DEFINE $COLSPAN = 1 --> <!-- ENDIF -->
 						<th colspan="{$COLSPAN}">{L_ABBCODES_NAME}</th>
 						<!-- IF not S_BBCODE_EDIT -->
@@ -264,7 +264,7 @@
 
 					<!-- IF not S_BBCODE_EDIT --><td><!-- IF items.TAG_NAME --><strong>{items.TAG_NAME}</strong><!-- ENDIF --></td><!-- ENDIF -->
 					<td>
-					<!-- IF items.IMG_SRC and not S_BBCODE_EDIT --><img src="{items.IMG_SRC}" title="{items.NAME}" alt="{items.NAME}" style="float: right;" /><!-- ENDIF -->
+					<!-- IF items.IMG_SRC and not S_BBCODE_EDIT --><img src="{items.IMG_SRC}" title="{items.NAME}" alt="{items.NAME}" style="float: right; height: 20px; width: auto;" /><!-- ENDIF -->
 					<!-- IF items.TAG_NAME and S_BBCODE_EDIT --><strong>{items.TAG_NAME}</strong><!-- ELSE -->{items.TAG_EXPLAIN}<!-- ENDIF -->
 					<input type="hidden" name="id[{items.ID}]" value="{items.ID}" />
 					<input type="hidden" name="name[{items.ID}]" value="{items.NAME}" />

@@ -1416,6 +1416,17 @@ function function_exists( function_name ) {
     }
 }// }}}
 
+// {{{ php_js_includes
+function php_js_includes() {
+    // Returns the Map of loaded files and how often each was loaded, shared by
+    // get_included_files, include, include_once, require and require_once
+    if (!window.php_js) window.php_js = {};
+    if (!(window.php_js.includes instanceof Map)) {
+        window.php_js.includes = new Map([[window.location.href, 1]]);
+    }
+    return window.php_js.includes;
+}// }}}
+
 // {{{ get_included_files
 function get_included_files() {
     // Returns an array with the names of included or required files
@@ -1426,19 +1437,7 @@ function get_included_files() {
     // *     example 1: get_included_files();
     // *     returns 1: ['http://kevin.vanzonneveld.net/pj_tester.php']
 
-    var cur_file = {};
-    cur_file[window.location.href] = 1;
-    if(!this.__php_js) this.__php_js = {};
-    if(!this.__php_js.includes) this.__php_js.includes = cur_file;
-
-    var includes = new Array();
-    var i = 0;
-    for(var key in this.__php_js.includes){
-        includes[i] = key;
-        i++;
-    }
-
-    return includes;
+    return Array.from(php_js_includes().keys());
 }// }}}
 
 // {{{ include
@@ -1462,18 +1461,11 @@ function include( filename ) {
     document.getElementsByTagName('HEAD')[0].appendChild(js);
 
     // save include state for reference by include_once
-    var cur_file = {};
-    cur_file[window.location.href] = 1;
+    var includes = php_js_includes();
+    var count = (includes.get(filename) || 0) + 1;
+    includes.set(filename, count);
 
-    if (!window.php_js) window.php_js = {};
-    if (!window.php_js.includes) window.php_js.includes = cur_file;
-    if (!window.php_js.includes[filename]) {
-        window.php_js.includes[filename] = 1;
-    } else {
-        window.php_js.includes[filename]++;
-    }
-
-    return window.php_js.includes[filename];
+    return count;
 }// }}}
 
 // {{{ include_once
@@ -1493,12 +1485,7 @@ function include_once( filename ) {
     // *     example 1: include_once('/pj_test_supportfile_2.js');
     // *     returns 1: true
 
-    var cur_file = {};
-    cur_file[window.location.href] = 1;
-
-    if (!window.php_js) window.php_js = {};
-    if (!window.php_js.includes) window.php_js.includes = cur_file;
-    if (!window.php_js.includes[filename]) {
+    if (!php_js_includes().has(filename)) {
         if(include(filename)){
             return true;
         }
@@ -1534,17 +1521,12 @@ function require( filename ) {
         document.getElementsByTagName("head")[0].appendChild(script_block);
 
         // save include state for reference by include_once and require_once()
-        var cur_file = {};
-        cur_file[window.location.href] = 1;
+        var includes = php_js_includes();
+        var count = (includes.get(filename) || 0) + 1;
+        includes.set(filename, count);
 
-        if (!window.php_js) window.php_js = {};
-        if (!window.php_js.includes) window.php_js.includes = cur_file;
-
-        if (!window.php_js.includes[filename]) {
-            window.php_js.includes[filename] = 1;
-        } else {
-            // Use += 1 because ++ waits until AFTER the original value is returned to increment the value.
-            return window.php_js.includes[filename] += 1;
+        if (count > 1) {
+            return count;
         }
     }
 }// }}}
@@ -1564,13 +1546,7 @@ function require_once(filename) {
     // *     example 1: require_once('/pj_test_supportfile_2.js');
     // *     returns 1: true
 
-    var cur_file = {};
-    cur_file[window.location.href] = 1;
-
-    // save include state for reference by include_once and require_once()
-    if (!window.php_js) window.php_js = {};
-    if (!window.php_js.includes) window.php_js.includes = cur_file;
-    if (!window.php_js.includes[filename]) {
+    if (!php_js_includes().has(filename)) {
         if(require(filename)){
             return true;
         }
