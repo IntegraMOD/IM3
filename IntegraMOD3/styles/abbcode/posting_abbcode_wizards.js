@@ -7,7 +7,7 @@ var text_name = '{TEXT_NAME}';
 
 function win_close(text)
 {
-	var in_popup = <!-- IF S_ABBC3_WIZARD_MODE eq '2' -->false<!-- ELSE -->true<!-- ENDIF -->;
+	var in_popup = ('{S_ABBC3_WIZARD_MODE}' != '2');
 	var textarea;
 
 	if (is_ie && !in_popup)
@@ -266,7 +266,7 @@ function gradient(thetext, priv)
 function gradient_preview(submit)
 {
 	var doc;
-	var in_popup = <!-- IF S_ABBC3_WIZARD_MODE eq '2' -->false<!-- ELSE -->true<!-- ENDIF -->;
+	var in_popup = ('{S_ABBC3_WIZARD_MODE}' != '2');
 
 	if (in_popup)
 	{

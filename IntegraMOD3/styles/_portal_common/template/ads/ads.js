@@ -1,5 +1,3 @@
-<script type="text/javascript">
-
 	function countAdClick(id)
 	{
 	   loadXMLDoc('{ADS_CLICK_FILE}?a=' + id);
@@ -34,4 +32,3 @@
 	      req.send(null);
 	   }
 	}
-</script>

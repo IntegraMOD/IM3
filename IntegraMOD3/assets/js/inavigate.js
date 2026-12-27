@@ -39,7 +39,7 @@ function menuCat(id, rows)
 var menuCats = [];
 
 <!-- BEGIN catrow -->
-menuCats['menuCat_{catrow.MENU_CAT_ID}'] = new menuCat('{catrow.MENU_CAT_ID}', {catrow.MENU_CAT_ROWS});
+menuCats['menuCat_{catrow.MENU_CAT_ID}'] = new menuCat('{catrow.MENU_CAT_ID}', parseInt('{catrow.MENU_CAT_ROWS}', 10));
 <!-- END catrow -->
 
 function getObj(obj)

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html dir="{S_CONTENT_DIRECTION}" lang="{S_USER_LANG}">
 <head>
 
@@ -175,7 +175,9 @@ function notes() {
 } 
 // 
 </script>
+<script type="text/javascript">
 <!-- INCLUDE ads/ads.js -->
+</script>
 
 <!-- MOD : MSSTI ABBC3 (v{S_ABBC3_VERSION}) - Start //-->
 <!-- INCLUDE ./../../abbcode/abbcode_header.html -->
@@ -188,11 +190,11 @@ function notes() {
 <script>
 // <![CDATA[
 	jQuery.noConflict();
-	jQuery(document).ready(function()
+	jQuery(document).ready(function() {
 		jQuery(".toggleMenuButton").click(function () {
 			jQuery(".tabs").slideToggle("fast");
 			jQuery(".toggleMenuButton").toggleClass("active");
-		})
+		});
 
 		jQuery(window).resize(function() {
 		    //small-screen

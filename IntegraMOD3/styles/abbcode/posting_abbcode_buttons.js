@@ -2,14 +2,14 @@ var copy_paste = '';
 /**
 * Default values for width and height values for the wizard pop-up window
 **/
-var popup_width		= <!-- IF S_ABBC3_WIZARD_WIDTH -->{S_ABBC3_WIZARD_WIDTH}<!-- ELSE -->700<!-- ENDIF -->;
-var popup_height	= <!-- IF S_ABBC3_WIZARD_HEIGHT -->{S_ABBC3_WIZARD_HEIGHT}<!-- ELSE -->400<!-- ENDIF -->;
+var popup_width		= parseInt('{S_ABBC3_WIZARD_WIDTH}', 10) || 700;
+var popup_height	= parseInt('{S_ABBC3_WIZARD_HEIGHT}', 10) || 400;
 
 /**
 * Default wizard mode
 * 0=Disable wizards | 1=Pop Up window | 2=In post (Ajax)
 **/
-var popup_wizards	= <!-- IF S_ABBC3_WIZARD_MODE eq '0' -->false<!-- ELSE -->true<!-- ENDIF -->;
+var popup_wizards	= ('{S_ABBC3_WIZARD_MODE}' != '0');
 
 /**
 * Replace all bbcodes to a plain text
@@ -317,7 +317,7 @@ function bbstyle2(bbcode, bbopen, bbclose, is_abbcode)
 			}
 
 			var wizards_url = '{S_ABBC3_WIZARD_PAGE}';
-			var wizards_params = '&amp;abbc3=' + bbcode + '&amp;form_name=' + form_name + '&amp;text_name=' + text_name<!-- IF S_ABBC3_IN_ADMIN --> + '&amp;admin=1'<!-- ENDIF -->;
+			var wizards_params = '&amp;abbc3=' + bbcode + '&amp;form_name=' + form_name + '&amp;text_name=' + text_name + '<!-- IF S_ABBC3_IN_ADMIN -->&amp;admin=1<!-- ENDIF -->';
 		<!-- IF S_ABBC3_WIZARD_MODE eq '2' -->
 			ABBC3_Ajax_send(wizards_url, wizards_params, bbcode);
 		<!-- ELSE -->
