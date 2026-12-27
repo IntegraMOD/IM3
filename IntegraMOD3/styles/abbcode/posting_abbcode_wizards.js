@@ -338,7 +338,7 @@ function gradient_update(el, content)
 	if (gradient_El !== null && typeof(content) !== 'undefined')
 	{
 		gradient_El.textContent = '';
-		gradient_El.appendChild(typeof(content) === 'string' ? document.createTextNode(content) : content);
+		gradient_El.append(content);
 	}
 }
 

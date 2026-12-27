@@ -206,7 +206,7 @@ function get_ads($user_id = 1, $forum_id = 0, $accurate_view_count = true)
 			if ($accurate_view_count && $config['ads_accurate_views'])
 			{
 				//$code = '<img src="' . $phpbb_root_path . 'images/spacer.gif" alt="" onload="countAdView(' . $ad_id . ');" />' . $code;
-				$code = '<script type="text/javascript" >countAdView(' . $ad_id . ')</script>' . $code;
+				$code = '<script>countAdView(' . $ad_id . ')</script>' . $code;
 			}
 
 			$return_list[$position_id] = $code;

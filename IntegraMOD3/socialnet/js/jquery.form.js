@@ -168,12 +168,6 @@ $.fn.ajaxSubmit = function(options) {
 		}
    }
    else {
-		// IE7 massage (see issue 57)
-		if ($.browser.msie && method == 'get' && typeof options.type === "undefined") {
-			var ieMeth = $form[0].getAttribute('method');
-			if (typeof ieMeth === 'string')
-				options.type = ieMeth;
-		}
 		$.ajax(options);
    }
 
@@ -213,7 +207,7 @@ $.fn.ajaxSubmit = function(options) {
 		s.context = s.context || s;
 		id = 'jqFormIO' + (new Date().getTime());
 		if (s.iframeTarget) {
-			$io = $(s.iframeTarget);
+			$io = typeof s.iframeTarget === 'string' ? $(document).find(s.iframeTarget) : $($.makeArray(s.iframeTarget));
 			n = $io.attr('name');
 			if (n == null)
 			 	$io.attr('name', id);
@@ -221,7 +215,7 @@ $.fn.ajaxSubmit = function(options) {
 				id = n;
 		}
 		else {
-			$io = $('<iframe name="' + id + '" src="'+ s.iframeSrc +'" />');
+			$io = $('<iframe>').attr({ name: id, src: s.iframeSrc });
 			$io.css({ position: 'absolute', top: '-1000px', left: '-1000px' });
 		}
 		io = $io[0];
@@ -338,7 +332,7 @@ $.fn.ajaxSubmit = function(options) {
 				if (s.extraData) {
 					for (var n in s.extraData) {
 						extraInputs.push(
-							$('<input type="hidden" name="'+n+'" />').attr('value',s.extraData[n])
+							$('<input type="hidden">').attr({ name: n, value: s.extraData[n] })
 								.appendTo(form)[0]);
 					}
 				}

@@ -912,7 +912,7 @@ $.fn.position = function( options ) {
 		// Make sure string options are treated as CSS selectors
 		target = typeof options.of === "string" ?
 			$( document ).find( options.of ) :
-			$( options.of ),
+			$( options.of.nodeType ? [ options.of ] : $.makeArray( options.of ) ),
 
 		within = $.position.getWithinInfo( options.within ),
 		scrollInfo = $.position.getScrollInfo( within ),

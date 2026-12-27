@@ -62,7 +62,10 @@ phpbb.showTimeoutMessage = function () {
 	var $alert = $('#phpbb_alert');
 
 	if ($loadingIndicator.is(':visible')) {
-		phpbb.alert($alert.attr('data-l-err'), $alert.attr('data-l-timeout-processing-req'));
+		phpbb.alert(
+			phpbb.textNode($alert.attr('data-l-err')),
+			phpbb.textNode($alert.attr('data-l-timeout-processing-req'))
+		);
 	}
 };
 
@@ -89,12 +92,23 @@ phpbb.closeDarkenWrapper = function(delay) {
 };
 
 /**
+ * Wrap plain text so that phpbb.alert() shows it as text instead of parsing it as HTML.
+ *
+ * @param {string} text Plain text.
+ *
+ * @returns {Text} Returns a DOM text node.
+ */
+phpbb.textNode = function(text) {
+	return document.createTextNode(text || '');
+};
+
+/**
  * Display a simple alert similar to JSs native alert().
  *
  * You can only call one alert or confirm box at any one time.
  *
- * @param {string} title Title of the message, eg "Information" (HTML).
- * @param {string} msg Message to display (HTML).
+ * @param {string|Node} title Title of the message, eg "Information" (HTML or DOM node).
+ * @param {string|Node} msg Message to display (HTML or DOM node).
  *
  * @returns {object} Returns the div created.
  */
@@ -287,14 +301,13 @@ phpbb.ajaxify = function(options) {
 			if (typeof responseText === 'string' && responseText.length > 0) {
 				errorText = responseText;
 			} else if (typeof errorThrown === 'string' && errorThrown.length > 0) {
-				errorText = errorThrown;
+				errorText = phpbb.textNode(errorThrown);
 			} else {
-				errorText = $dark.attr('data-ajax-error-text-' + textStatus);
-				if (typeof errorText !== 'string' || !errorText.length) {
-					errorText = $dark.attr('data-ajax-error-text');
-				}
+				errorText = phpbb.textNode(
+					$dark.attr('data-ajax-error-text-' + textStatus) || $dark.attr('data-ajax-error-text')
+				);
 			}
-			phpbb.alert($dark.attr('data-ajax-error-title'), errorText);
+			phpbb.alert(phpbb.textNode($dark.attr('data-ajax-error-title')), errorText);
 		}
 
 		/**

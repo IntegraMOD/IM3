@@ -115,6 +115,26 @@ phpbb.addAjaxCallback('notification.mark_read', function(res) {
 });
 
 /**
+ * Only allow web addresses, so a link can never be pointed at a javascript: URL.
+ *
+ * @param {string} value The URL to check.
+ *
+ * @returns {string} The absolute URL, or an empty string if it is missing or not allowed.
+ */
+function safeUrl(value) {
+	if (!value) {
+		return '';
+	}
+
+	try {
+		var url = new URL(value, document.baseURI);
+		return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+	} catch (e) {
+		return '';
+	}
+}
+
+/**
  * Mark notification popup rows as read.
  *
  * @param {jQuery} $popup jQuery object(s) to mark read.
@@ -128,7 +148,11 @@ phpbb.markNotifications = function($popup, unreadCount) {
 	// Update the notification link to the real URL.
 	$popup.each(function() {
 		var link = $(this).find('a');
-		link.attr('href', link.attr('data-real-url'));
+		var realUrl = safeUrl(link.attr('data-real-url'));
+
+		if (realUrl) {
+			link.attr('href', realUrl);
+		}
 	});
 
 	// Update the unread count.
