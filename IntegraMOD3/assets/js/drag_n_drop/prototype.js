@@ -620,8 +620,9 @@ Object.extend(String.prototype, (function() {
     return this.replace(/^\s+/, '').replace(/\s+$/, '');
   }
 
+  // Quoted values are matched whole; an unclosed quote runs to the next ">".
   function stripTags() {
-    return this.replace(/<\w+(\s+("[^"]*"|'[^']*'|[^>])+)?(\/)?>|<\/\w+>/gi, '');
+    return this.replace(/<\w+(?:\s(?!>)(?:"[^"]*"|'[^']*'|[^>"'])*(?:["'][^>]*)?|\/)?>|<\/\w+>/gi, '');
   }
 
   function stripScripts() {

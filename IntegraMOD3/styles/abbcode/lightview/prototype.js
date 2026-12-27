@@ -592,8 +592,9 @@ Object.extend(String.prototype, (function() {
     return this.replace(/^\s+/, '').replace(/\s+$/, '');
   }
 
+  // Quoted values are matched whole; an unclosed quote runs to the next ">".
   function stripTags() {
-    return this.replace(/<\w+(\s+("[^"]*"|'[^']*'|[^>])+)?>|<\/\w+>/gi, '');
+    return this.replace(/<\w+(?:\s(?!>)(?:"[^"]*"|'[^']*'|[^>"'])*(?:["'][^>]*)?)?>|<\/\w+>/gi, '');
   }
 
   function stripScripts() {
@@ -3971,7 +3972,7 @@ Prototype._original_property = window.Sizzle;
  */
 (function(){
 
-var chunker = /((?:\((?:\([^()]+\)|[^()]+)+\)|\[(?:\[[^[\]]*\]|['"][^'"]*['"]|[^[\]'"]+)+\]|\\.|[^ >+~,(\[\\]+)+|[>+~])(\s*,\s*)?((?:.|\r|\n)*)/g,
+var chunker = /((?:\((?:\([^()]+\)|[^()])+\)|\[(?:\[[^[\]]*\]|['"][^'"]*['"]|[^[\]'"])+\]|\\.|[^ >+~,(\[\\])+|[>+~])(\s*,\s*)?((?:.|\r|\n)*)/g,
 	done = 0,
 	toString = Object.prototype.toString,
 	hasDuplicate = false,
@@ -4237,7 +4238,7 @@ var Expr = Sizzle.selectors = {
 		TAG: /^((?:[\w\u00c0-\uFFFF\*-]|\\.)+)/,
 		CHILD: /:(only|nth|last|first)-child(?:\((even|odd|[\dn+-]*)\))?/,
 		POS: /:(nth|eq|gt|lt|first|last|even|odd)(?:\((\d*)\))?(?=[^-]|$)/,
-		PSEUDO: /:((?:[\w\u00c0-\uFFFF-]|\\.)+)(?:\((['"]*)((?:\([^\)]+\)|[^\2\(\)]*)+)\2\))?/
+		PSEUDO: /:((?:[\w\u00c0-\uFFFF-]|\\.)+)(?:\((['"]*)((?:\([^\)]+\)|[^\2\(\)])*)\2\))?/
 	},
 	leftMatch: {},
 	attrMap: {

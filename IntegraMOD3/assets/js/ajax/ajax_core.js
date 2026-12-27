@@ -183,12 +183,12 @@ function setInnerText(obj, newtext)
 // This function is a workaround for long posts being truncated in PITA browsers
 function parseResult(response)
 {
-	var res = response.match(/\<response\>((.|\s)+?)\<\/response\>/gm);
+	var res = response.match(/\<response\>([\s\S]+?)\<\/response\>/gm);
 	var fields = new Array();
 	if (res != null)
 	{
 		contents = RegExp.$1;
-		res = contents.match(/\<.+?\>((.|\s)+?)\<\/.+?\>/gm);
+		res = contents.match(/\<.+?\>([\s\S]+?)\<\/.+?\>/gm);
 		if (res == null)
 		{
 			return fields;
@@ -199,7 +199,7 @@ function parseResult(response)
 			var field = new Array();
 			res[i].match(/^\<(.+?)\>/g);
 			field[0] = RegExp.$1;
-			res[i].match(/\<.+?\>((.|\s)+)\<\/.+?\>/gm);
+			res[i].match(/\<.+?\>([\s\S]+)\<\/.+?\>/gm);
 			field[1] = unhtmlspecialchars(RegExp.$1);
 
 			fields[i] = field;
