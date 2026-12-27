@@ -200,6 +200,8 @@ function interpolate(x1, y1, x3, y3, x2)
 function gradient(thetext, priv)
 {
 	var grad      = "";
+	var preview   = document.createDocumentFragment();
+	var letter;
 	var thecolors = getValue('clr1');
 	thecolors    += getValue('clr2');
 	thecolors    += getValue('clr3');
@@ -243,7 +245,10 @@ function gradient(thetext, priv)
 			{
 				if (priv === "priv")
 				{
-					grad += "<font color=#" + tohex[rr] + tohex[gg] + tohex[bb] + ">" + thetext.charAt(i) + "</font>";
+					letter = document.createElement('span');
+					letter.style.color = '#' + tohex[rr] + tohex[gg] + tohex[bb];
+					letter.appendChild(document.createTextNode(thetext.charAt(i)));
+					preview.appendChild(letter);
 				}
 				else
 				{
@@ -253,14 +258,15 @@ function gradient(thetext, priv)
 			else
 			{
 				grad+=' ';
+				preview.appendChild(document.createTextNode(' '));
 			}
 		}
 	}
 	else
 	{
-		grad = thetext;
+		return thetext;
 	}
-	return grad;
+	return (priv === "priv") ? preview : grad;
 }
 
 function gradient_preview(submit)
@@ -324,20 +330,15 @@ function gradient_preview(submit)
 	gradient_update('grad_preview', gradient(theSelection, "priv"));
 }
 
-function gradient_update(el, str)
+/** Show the coloured letters, or plain text when there is no gradient to preview **/
+function gradient_update(el, content)
 {
-	var gradient_new_El;
-	var gradient_old_El = document.getElementById(el);
+	var gradient_El = document.getElementById(el);
 
-	if (gradient_old_El !== null && typeof(str) !== 'undefined')
+	if (gradient_El !== null && typeof(content) !== 'undefined')
 	{
-		/**
-		* Pure innerHTML is slightly faster in IE 
-		*	code from : http://blog.stevenlevithan.com/archives/faster-than-innerhtml
-		**/
-		gradient_new_El = gradient_old_El.cloneNode(false);
-		gradient_new_El.innerHTML = str;
-		gradient_old_El.parentNode.replaceChild(gradient_new_El, gradient_old_El);
+		gradient_El.textContent = '';
+		gradient_El.appendChild(typeof(content) === 'string' ? document.createTextNode(content) : content);
 	}
 }
 

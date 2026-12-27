@@ -2985,42 +2985,21 @@ run : function () {
 
 getElementContent : function() {
 	hs.init();
-	var attribs = window.opera || hs.ie6SSL ? { src: 'about:blank' } : null;
-	
-	this.iframe = hs.createElement('iframe', attribs, 
-		{ position: 'absolute', top: '-9999px' }, hs.container);
-		
 	this.loadHTML();
 },
 
 loadHTML : function() {
-	var s = this.cachedGet || this.xhr.responseText,
-		regBody;
+	var s = this.cachedGet || this.xhr.responseText;
 	if (this.pre) hs.cachedGets[this.src] = s;
-	if (!hs.ie || hs.uaVersion >= 5.5) {
-		s = s.replace(new RegExp('<link[^>]*>', 'gi'), '')
-			.replace(new RegExp('<script[^>]*>.*?</script>', 'gi'), '');
-		if (this.iframe) {
-			var doc = this.iframe.contentDocument;
-			if (!doc && this.iframe.contentWindow) doc = this.iframe.contentWindow.document;
-			if (!doc) { // Opera
-				var pThis = this;
-				setTimeout(function() {	pThis.loadHTML(); }, 25);
-				return;
-			}
-			doc.open();
-			doc.write(s);
-			doc.close();
-			try { s = doc.getElementById(this.id).innerHTML; } catch (e) {
-				try { s = this.iframe.document.getElementById(this.id).innerHTML; } catch (e) {} // opera
-			}
-			hs.discardElement(this.iframe);
-		} else {
-			regBody = /(<body[^>]*>|<\/body>)/ig;
-			if (regBody.test(s)) s = s.split(regBody)[hs.ieLt9 ? 1 : 2];
-			
-		}
-	}
+
+	// Parse in an inert document, so nothing loads or runs while scripts are removed
+	var doc = new DOMParser().parseFromString(s, 'text/html'),
+		unwanted = doc.querySelectorAll('script, link'),
+		el = this.id ? doc.getElementById(this.id) : null;
+	for (var i = 0; i < unwanted.length; i++) unwanted[i].parentNode.removeChild(unwanted[i]);
+
+	if (el) s = el.innerHTML;
+	else s = (/<body[\s>]/i.test(s) ? '' : doc.head.innerHTML) + doc.body.innerHTML;
 	hs.getElementByClass(this.content, 'DIV', 'highslide-body').innerHTML = s;
 	this.onLoad();
 	for (var x in this) this[x] = null;
