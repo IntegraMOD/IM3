@@ -49,7 +49,7 @@ var Prototype = {
     })()
   },
 
-  ScriptFragment: '<script[^>]*>([\\S\\s]*?)<\/script>',
+  ScriptFragment: '<script[^>]*>([\\S\\s]*?)<\/script(?:[\\s/][^>]*)?>',
   JSONFilter: /^\/\*-secure-([\s\S]*)\*\/\s*$/,
 
   emptyFunction: function() { },
@@ -604,7 +604,12 @@ Object.extend(String.prototype, (function() {
   }
 
   function stripScripts() {
-    return this.replace(new RegExp(Prototype.ScriptFragment, 'img'), '');
+    var text = String(this), previous;
+    do {
+      previous = text;
+      text = text.replace(new RegExp(Prototype.ScriptFragment, 'img'), '');
+    } while (text !== previous);
+    return text;
   }
 
   function extractScripts() {
@@ -685,14 +690,16 @@ Object.extend(String.prototype, (function() {
   }
 
   function inspect(useDoubleQuotes) {
-    var escapedString = this.replace(/[\x00-\x1f\\]/g, function(character) {
+    var quote = useDoubleQuotes ? '"' : "'";
+    return quote + this.replace(/[\x00-\x1f\\"']/g, function(character) {
+      if (character === '"' || character === "'") {
+        return character === quote ? '\\' + character : character;
+      }
       if (character in String.specialChar) {
         return String.specialChar[character];
       }
       return '\\u00' + character.charCodeAt().toPaddedString(2, 16);
-    });
-    if (useDoubleQuotes) return '"' + escapedString.replace(/"/g, '\\"') + '"';
-    return "'" + escapedString.replace(/'/g, '\\\'') + "'";
+    }) + quote;
   }
 
   function unfilterJSON(filter) {
