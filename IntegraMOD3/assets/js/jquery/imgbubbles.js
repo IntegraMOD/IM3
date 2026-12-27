@@ -23,7 +23,7 @@ jQuery.fn.imgbubbles=function(options){
 				ncoords: ncoords
 			})
 			if ($img.attr('alt')){ //if tooltip for image defined
-				var $tip=$('<div class="tooltip" style="z-index:1001" />').html($img.attr('alt')).css('visibility', 'hidden').appendTo($img.offsetParent())
+				var $tip=$('<div class="tooltip" style="z-index:1001" />').text($img.attr('alt')).css('visibility', 'hidden').appendTo($img.offsetParent())
 				var tipd={width:$tip.outerWidth(), height:$tip.outerHeight()} //tip dimensions
 				$tip.data("specs", {
 					d: tipd,

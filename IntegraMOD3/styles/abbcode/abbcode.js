@@ -251,6 +251,17 @@ function MyGetElementsByClassName(classname)
 }
 
 /**
+* Set the spoiler link label as plain text
+*/
+function abbc3_spoiler_label( link, text )
+{
+	var label = document.createElement('strong');
+	label.textContent = text;
+	link.textContent = '';
+	link.appendChild( label );
+}
+
+/**
 * Funtion toggle spoiler
 */
 function abbc3_spoiler( el, hide_text, show_text )
@@ -258,12 +269,12 @@ function abbc3_spoiler( el, hide_text, show_text )
 	if ( el.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display !== '')
 	{
 		el.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display = ''; 
-		el.getElementsByTagName('a')[0].innerHTML = '<strong>' + hide_text + '</strong>'; 
+		abbc3_spoiler_label( el.getElementsByTagName('a')[0], hide_text );
 	}
 	else
 	{
 		el.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display = 'none';
-		el.getElementsByTagName('a')[0].innerHTML = '<strong>' + show_text + '</strong>';
+		abbc3_spoiler_label( el.getElementsByTagName('a')[0], show_text );
 	}
 	el.blur();
 }
@@ -311,13 +322,18 @@ function download( str, count, first )
 {
 	var a = document.getElementsByName( str );
 	var n = a.length;
-	var timeout;
+	var timeout, link;
 
 	for (var i = count; i < n; i++)
 	{
 		if( a[i].checked )
 		{
-			window.location=a[i].value;
+			link = a[i].value;
+			if ( /^(ed2k|https?|ftp):\/\//i.test( link ) )
+			{
+				// Keep escapes that are already in the link
+				window.location = encodeURI( link ).replace( /%25([0-9a-f]{2})/gi, '%$1' );
+			}
 			if (first)
 			{
 				timeout = 6000;
@@ -327,7 +343,7 @@ function download( str, count, first )
 				timeout = 500;
 			}
 			i++;
-			window.setTimeout( "download('"+str+"', "+i+", 0)", timeout );
+			window.setTimeout( function() { download( str, i, 0 ); }, timeout );
 			break;
 		}
 	}

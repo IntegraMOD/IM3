@@ -157,6 +157,18 @@ else if ($type !== 'page-name' && (!$type || $id < 1 || $id > 16777215 || strpos
 	im3_seo_router_404();
 }
 
+// These addresses have no trailing slash. With one, the browser treats the page as
+// a directory and every relative stylesheet, script and link misses.
+$browser_path = (string) parse_url($uri, PHP_URL_PATH);
+$method = isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : 'GET';
+
+if (($type === 'p' || $type === 'page' || $type === 'page-name') && substr($browser_path, -1) === '/' && ($method === 'GET' || $method === 'HEAD'))
+{
+	$query = isset($_SERVER['QUERY_STRING']) ? (string) $_SERVER['QUERY_STRING'] : '';
+	header('Location: /' . trim($browser_path, '/') . (($query !== '') ? '?' . $query : ''), true, 301);
+	exit;
+}
+
 // A bare name such as /chat is handed to page.php, which 404s names that are not pages.
 // No lookup happens here, so the database class is only loaded once.
 

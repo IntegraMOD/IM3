@@ -15,6 +15,26 @@ const readMetaContent = (name, fallback = '') => {
     return element ? element.getAttribute('content') || fallback : fallback;
 };
 
+// Returns an absolute http(s) URL, or '' for anything else (javascript:, data:, malformed).
+const resolveSafeUrl = (value, sameOriginOnly = false) => {
+    if (!value) {
+        return '';
+    }
+
+    try {
+        const url = new URL(value, document.baseURI);
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+            return '';
+        }
+        if (sameOriginOnly && url.origin !== window.location.origin) {
+            return '';
+        }
+        return url.href;
+    } catch (e) {
+        return '';
+    }
+};
+
 globalThis.jump_page = globalThis.jump_page || readMetaContent('integra-jump-page');
 globalThis.on_page = globalThis.on_page || readMetaContent('integra-on-page');
 globalThis.per_page = globalThis.per_page || readMetaContent('integra-per-page');
@@ -107,7 +127,16 @@ document.addEventListener('click', function(e) {
 
 const loadScriptOnce = (src) => {
     return new Promise((resolve, reject) => {
-        const existing = document.querySelector(`script[src="${src}"]`);
+        const safeSrc = resolveSafeUrl(src, true);
+        if (!safeSrc) {
+            reject(new Error(`Blocked script: ${src}`));
+            return;
+        }
+
+        const existing = Array.from(document.scripts).find(item => {
+            const itemSrc = item.getAttribute('src');
+            return itemSrc === src || itemSrc === safeSrc;
+        });
         if (existing) {
             if (existing.dataset.loaded === 'true') {
                 resolve();
@@ -120,7 +149,7 @@ const loadScriptOnce = (src) => {
         }
 
         const script = document.createElement('script');
-        script.src = src;
+        script.src = safeSrc;
         script.async = false;
         script.addEventListener('load', () => {
             script.dataset.loaded = 'true';
@@ -241,7 +270,7 @@ const initializePageActions = () => {
 
     document.querySelectorAll('[data-nav-url]').forEach(button => {
         button.addEventListener('click', function() {
-            const url = this.getAttribute('data-nav-url');
+            const url = resolveSafeUrl(this.getAttribute('data-nav-url'));
             if (url) {
                 window.location.href = url;
             }
@@ -260,7 +289,10 @@ const initializePageActions = () => {
                 url += '&y=' + permanentToggle.checked;
             }
 
-            document.location.href = url;
+            const safeUrl = resolveSafeUrl(url);
+            if (safeUrl) {
+                document.location.href = safeUrl;
+            }
         });
     });
 
@@ -1509,13 +1541,13 @@ window.addEventListener('load', () => {
         }
     };
 
-    const ajaxCheckingMarkup = (form, label) => {
-        const legacyIcon = form.getAttribute('data-ajax-checking-img') || '';
-        if (legacyIcon !== '') {
-            return `${legacyIcon}&nbsp;${label}`;
-        }
-
-        return `<span class="ajax-check-result"><svg class="css-icon" aria-hidden="true" focusable="false"><use href="#icon-spinner"></use></svg>&nbsp;${label}</span>`;
+    const showAjaxChecking = (target, label) => {
+        const result = document.createElement('span');
+        result.className = 'ajax-check-result';
+        result.innerHTML = '<svg class="css-icon" aria-hidden="true" focusable="false"><use href="#icon-spinner"></use></svg>&nbsp;';
+        result.appendChild(document.createTextNode(label || ''));
+        target.textContent = '';
+        target.appendChild(result);
     };
 
     const runAjaxCheck = (actionEl) => {
@@ -1547,7 +1579,7 @@ window.addEventListener('load', () => {
             }
             const checkTarget = document.getElementById('usernamecheck');
             if (checkTarget) {
-                checkTarget.innerHTML = ajaxCheckingMarkup(form, form.getAttribute('data-ajax-checking-username') || '');
+                showAjaxChecking(checkTarget, form.getAttribute('data-ajax-checking-username'));
             }
         } else if (mode === 'passwordcheck') {
             if (!passwordField || !passwordConfirmField || passwordField.value === '' || passwordConfirmField.value === '') {
@@ -1555,7 +1587,7 @@ window.addEventListener('load', () => {
             }
             const checkTarget = document.getElementById('passwordcheck');
             if (checkTarget) {
-                checkTarget.innerHTML = ajaxCheckingMarkup(form, form.getAttribute('data-ajax-checking-password') || '');
+                showAjaxChecking(checkTarget, form.getAttribute('data-ajax-checking-password'));
             }
         } else if (mode === 'emailcheck') {
             if (!emailField || !emailConfirmField || emailField.value === '' || emailConfirmField.value === '') {
@@ -1563,7 +1595,7 @@ window.addEventListener('load', () => {
             }
             const checkTarget = document.getElementById('emailcheck');
             if (checkTarget) {
-                checkTarget.innerHTML = ajaxCheckingMarkup(form, form.getAttribute('data-ajax-checking-email') || '');
+                showAjaxChecking(checkTarget, form.getAttribute('data-ajax-checking-email'));
             }
         } else {
             return;
@@ -2042,10 +2074,10 @@ window.addEventListener('load', () => {
 
     const blogConfig = document.getElementById('blog-config');
     if (blogConfig) {
-        const greyStar = blogConfig.getAttribute('data-grey-star') || '';
-        const greenStar = blogConfig.getAttribute('data-green-star') || '';
-        const redStar = blogConfig.getAttribute('data-red-star') || '';
-        const orangeStar = blogConfig.getAttribute('data-orange-star') || '';
+        const greyStar = resolveSafeUrl(blogConfig.getAttribute('data-grey-star'));
+        const greenStar = resolveSafeUrl(blogConfig.getAttribute('data-green-star'));
+        const redStar = resolveSafeUrl(blogConfig.getAttribute('data-red-star'));
+        const orangeStar = resolveSafeUrl(blogConfig.getAttribute('data-orange-star'));
         const maxRating = parseInt(blogConfig.getAttribute('data-max-rating'), 10) || 0;
         const minRating = parseInt(blogConfig.getAttribute('data-min-rating'), 10) || 0;
 

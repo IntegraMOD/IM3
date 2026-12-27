@@ -67,7 +67,12 @@
                         + '</div>';
                 }
 
-                body.innerHTML = html || '<p>' + (trigger.getAttribute('data-list-empty') || '') + '</p>';
+                body.innerHTML = html || '<p></p>';
+
+                if (!html)
+                {
+                    body.firstChild.textContent = trigger.getAttribute('data-list-empty') || '';
+                }
             })
             .catch(function ()
             {

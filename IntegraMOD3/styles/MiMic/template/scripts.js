@@ -113,7 +113,7 @@ $(function () {
 
 	// Generate side-bar "sections" mini-panel content by parsing headings
 	var $sectionsPanel = $('.mini-panel.js-sections'),
-		sectionsHTML = '';
+		$sectionsList = $('<ul class="menu"></ul>');
 
 	if ($sectionsPanel.length) {
 		var hasH2 = false,
@@ -137,13 +137,12 @@ $(function () {
 			}
 
 			if (id) {
-				sectionsHTML += '<li>' + indent + '<a href="#' + id + '">' + $this.text() + '</a></li>';
+				$('<li></li>').text(indent).append($('<a></a>').attr('href', '#' + id).text($this.text())).appendTo($sectionsList);
 			}
 		});
 
-		if(sectionsHTML) {
-			sectionsHTML = '<div class="inner"><h3>Page Sections</h3><ul class="menu">' + sectionsHTML + '</ul></div>';
-			$sectionsPanel.html(sectionsHTML).toggle(true);
+		if ($sectionsList.children().length) {
+			$sectionsPanel.empty().append($('<div class="inner"><h3>Page Sections</h3></div>').append($sectionsList)).toggle(true);
 		}
 	}
 

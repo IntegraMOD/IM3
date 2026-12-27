@@ -87,7 +87,7 @@ if (!defined('IN_PHPBB'))
 
 		$template->assign_vars( array(
 			'W_TITLE'	=> $mod_name,
-			'W_IMAGE'	=> ($mod_image) ? $mod_image : '',
+			'W_IMAGE'	=> ($mod_image && is_file($phpbb_root_path . 'images/' . $mod_image)) ? $mod_image : '',
 			'W_LINK'	=> $mod_link,
 			'W_MESSAGE'	=>  htmlspecialchars_decode($mod_details),
 

@@ -123,7 +123,7 @@ function im3_mod_undo_dir()
 		}
 
 		@file_put_contents($dir . 'index.htm', '');
-		@file_put_contents($dir . '.htaccess', "<Limit GET POST PUT>\nOrder Allow,Deny\nDeny from All\n</Limit>\n");
+		@file_put_contents($dir . '.htaccess', "<Files *>\n\t<IfModule mod_authz_core.c>\n\t\tRequire all denied\n\t</IfModule>\n\t<IfModule !mod_authz_core.c>\n\t\tOrder Allow,Deny\n\t\tDeny from All\n\t</IfModule>\n</Files>\n");
 	}
 
 	return $dir;

@@ -239,7 +239,7 @@ class template
 		{
 			$contents = ob_get_clean();
 			$root = im3_seo_web_root();
-			$contents = str_replace(array('href="./', 'src="./', "href='./", "src='./"), array('href="' . $root, 'src="' . $root, "href='" . $root, "src='" . $root), $contents);
+			$contents = str_replace(array('href="./', 'src="./', 'action="./', "href='./", "src='./", "action='./"), array('href="' . $root, 'src="' . $root, 'action="' . $root, "href='" . $root, "src='" . $root, "action='" . $root), $contents);
 			echo $contents;
 		}
 

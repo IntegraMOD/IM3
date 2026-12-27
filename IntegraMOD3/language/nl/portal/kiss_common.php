@@ -407,10 +407,10 @@ $lang = array_merge($lang, array(
 	'WIDE_VERSION'			=> 'Wide Version',
 
 	// Use this version to display debug info //
-	//'WELCOME_MESSAGE'	=> "Welcome back [you]...<br /><br /><strong>{SITENAME} </strong> is powered by <strong>phpBB</strong> {VERSION} and <strong> the Kiss Portal Engine </strong>{PORTAL_VERSION}."
+	//'WELCOME_MESSAGE'	=> "Welcome back [you]...<br /><br /><strong>{SITENAME} </strong> is powered by <strong>IntegraMOD</strong> {IMOD_VERSION} and <strong> the Kiss Portal Engine </strong>{PORTAL_VERSION}."
 
 	// Translators don’t edit "[you]" in next line, it's code... //
-	'WELCOME_MESSAGE'	=> "Welcome back [you]...<br /><br /><strong>{SITENAME} </strong> is powered by <strong>phpBB3</strong> and <strong> the Kiss Portal Engine </strong>.",
+	'WELCOME_MESSAGE'	=> "Welcome back [you]...<br /><br /><strong>{SITENAME} </strong> is powered by <strong>IntegraMOD</strong> and <strong> the Kiss Portal Engine </strong>.",
 	'WELCOME_TO_MOD'	=> 'Welcome to',
 
 	'YOUTUBE'				=> 'Youtube',

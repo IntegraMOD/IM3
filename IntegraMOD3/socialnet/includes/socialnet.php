@@ -154,11 +154,18 @@ include_once($socialnet_root_path . 'includes/functions.' . $phpEx);
  
         $board_url = generate_board_url() . '/';
         $socialnet_web_path = ((defined('PHPBB_USE_BOARD_URL_PATH') && PHPBB_USE_BOARD_URL_PATH) ? $board_url : $phpbb_root_path) . 'socialnet/';
+        $socialnet_ajax_path = $socialnet_root_path;
+
+        // "./" is wrong for the browser on a trailing-slash pretty URL.
+        if (!empty($GLOBALS['im3_seo_route']['type']) && function_exists('im3_seo_web_root')) {
+            $socialnet_web_path = $socialnet_ajax_path = im3_seo_web_root() . 'socialnet/';
+        }
+
  
         $template->assign_vars(array_merge(array(
             'B_SOCIALNET_ENABLED'                 => true,
             'S_SN_CURRENT_USER_ID'                 => $user->data['user_id'],
-            'SOCIALNET_ROOT_PATH'                 => $socialnet_root_path,
+            'SOCIALNET_ROOT_PATH'                 => $socialnet_ajax_path,
             'SOCIALNET_JS_PATH'                     => $socialnet_web_path . 'js/',
             'T_SOCIALNET_JS_PATH'                 => $socialnet_web_path . 'js',
             'T_SOCIALNET_STYLE_PATH'             => $socialnet_web_path . 'styles',

@@ -4,26 +4,18 @@
     var TRIGGER = '[data-infinite-scroll]';
     var loading = false;
 
-    function decodeUrl(value) {
-        if (!value) {
-            return '';
-        }
-
-        var textarea = document.createElement('textarea');
-        textarea.innerHTML = value;
-        return textarea.value;
-    }
-
+    // Fetched rows are inserted into the page, so only same-origin http(s) URLs are accepted.
     function resolveUrl(value) {
-        value = decodeUrl(value);
         if (!value) {
             return '';
         }
 
         try {
-            return new URL(value, document.baseURI).href;
+            var url = new URL(value.replace(/&amp;/g, '&'), document.baseURI);
+            var isHttp = url.protocol === 'http:' || url.protocol === 'https:';
+            return isHttp && url.origin === window.location.origin ? url.href : '';
         } catch (error) {
-            return value;
+            return '';
         }
     }
 
@@ -110,12 +102,10 @@
             var upcoming = incoming ? nextUrl(incoming) : '';
 
             if (upcoming) {
-                var incomingLink = incoming.querySelector('a[rel="next"]');
-                var rawNext = incomingLink ? (incomingLink.getAttribute('href') || '') : upcoming;
-                trigger.setAttribute('data-next-url', rawNext);
+                trigger.setAttribute('data-next-url', upcoming);
                 var link = trigger.querySelector('a[rel="next"]');
                 if (link) {
-                    link.setAttribute('href', rawNext);
+                    link.setAttribute('href', upcoming);
                 }
             } else {
                 trigger.setAttribute('data-infinite-done', '1');

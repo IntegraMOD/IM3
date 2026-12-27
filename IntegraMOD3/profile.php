@@ -197,6 +197,8 @@ if ($sn_follow_enabled)
 $template->assign_vars(array(
 	'S_IN_ACTIVITY'			 => true,
 	'USER_ID'				 => $user_id,
+	// page_header() overwrites USER_ID with the viewer's own id
+	'SN_UP_USER_ID'			 => $user_id,
 	'S_OWN_PROFILE'			 => ($user_id === (int) $user->data['user_id']) ? true : false,
 	'USERNAME_FULL'			 => $socialnet->get_username_string(1, 'full', $user_id, $member['username'], $member['user_colour']),
 	'USERNAME'				 => $socialnet->get_username_string(1, 'username', $user_id, $member['username'], $member['user_colour']),
@@ -299,7 +301,8 @@ if (in_array('approval', $socialnet->existing) && !($user_id === (int) $user->da
 {
 	foreach ($socialnet->groups as $gid => $g_data)
 	{
-		if ($gid == 0)
+		// '---' is the internal placeholder every user gets, not a real group
+		if ($gid == 0 || $g_data['name'] === '---')
 		{
 			continue;
 		}

@@ -652,7 +652,7 @@ phpbb.search.handleResponse = function(res, $input, fromCache, callback) {
 	}
 
 	var searchID = $input.attr('data-results'),
-		$container = $(searchID);
+		$container = $(document).find(searchID);
 
 	if (this.cache.get(searchID).callback) {
 		callback = this.cache.get(searchID).callback;
@@ -1047,6 +1047,26 @@ phpbb.addAjaxCallback('alt_text', function() {
 });
 
 /**
+ * Get an absolute http(s) URL, or an empty string for anything else
+ * (javascript:, data:, malformed).
+ *
+ * @param {string} value URL to check.
+ * @returns {string} Absolute URL or empty string.
+ */
+phpbb.getSafeUrl = function(value) {
+	if (!value) {
+		return '';
+	}
+
+	try {
+		var url = new URL(value, document.baseURI);
+		return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '';
+	} catch (e) {
+		return '';
+	}
+};
+
+/**
  * This callback is based on the alt_text callback.
  *
  * It replaces the current text with the text in the alt-text data attribute,
@@ -1072,9 +1092,11 @@ phpbb.addAjaxCallback('toggle_link', function() {
 		var $this = $(this);
 
 		// Toggle link url
-		toggleUrl = $this.attr('data-toggle-url');
-		$this.attr('data-toggle-url', $this.attr('href'));
-		$this.attr('href', toggleUrl);
+		toggleUrl = phpbb.getSafeUrl($this.attr('data-toggle-url'));
+		if (toggleUrl) {
+			$this.attr('data-toggle-url', $this.attr('href'));
+			$this.attr('href', toggleUrl);
+		}
 
 		// Toggle class of link parent
 		toggleClass = $this.attr('data-toggle-class');
@@ -1591,8 +1613,8 @@ phpbb.colorPalette = function(dir, width, height) {
 */
 phpbb.registerPalette = function(el) {
 	var	orientation	= el.attr('data-color-palette') || el.attr('data-orientation'), // data-orientation kept for backwards compat.
-		height		= el.attr('data-height'),
-		width		= el.attr('data-width'),
+		height		= parseInt(el.attr('data-height'), 10),
+		width		= parseInt(el.attr('data-width'), 10),
 		target		= el.attr('data-target'),
 		bbcode		= el.attr('data-bbcode');
 
@@ -1612,7 +1634,7 @@ phpbb.registerPalette = function(el) {
 		if (bbcode) {
 			bbfontstyle('[color=#' + color + ']', '[/color]');
 		} else {
-			$(target).val(color);
+			$(document).find(target).val(color);
 		}
 		e.preventDefault();
 	});

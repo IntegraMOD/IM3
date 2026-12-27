@@ -21,27 +21,6 @@ $current_lang   = $user->data['user_lang'];
 $new_lang       = request_var('lang', '');
 $make_permanent = request_var('y', 0);
 
-// Initialize guest language if they are anonymous
-if ($user->data['user_id'] == ANONYMOUS)
-{
-	$cookie_name = $config['cookie_name'] . '_lang';
-	$cookie_lang = request_var($cookie_name, '', false, true);
-	$guest_lang = $cookie_lang ? $cookie_lang : $config['default_lang'];
-
-	if ($guest_lang !== $user->data['user_lang'])
-	{
-		$user->data['user_lang'] = $guest_lang;
-		$user->lang_name = $guest_lang;
-		$user->session_lang = $guest_lang;
-
-		// reload language system cleanly
-		$user->lang = array();
-		$user->setup();
-		$user->add_lang('portal/kiss_common');
-		$user->add_lang('mods/socialnet');
-	}
-}
-
 foreach ($k_blocks as &$blk)
 {
 	if ($blk['html_file_name'] == 'block_language_select.html')
@@ -50,44 +29,14 @@ foreach ($k_blocks as &$blk)
 	}
 }
 
-/*
- * APPLY LANGUAGE IMMEDIATELY + RELOAD LANG FILES
- */
-if ($new_lang && is_dir($phpbb_root_path . 'language/' . $new_lang))
-{
-	if ($new_lang !== $user->data['user_lang'])
-	{
-		// apply immediately to user + session
-		$user->data['user_lang'] = $new_lang;
-		$user->lang_name = $new_lang;
-		$user->session_lang = $new_lang;
-
-		// reload language system cleanly
-		$user->lang = array();
-		$user->setup();
-		$user->add_lang('portal/kiss_common');
-		$user->add_lang('mods/socialnet');
-
-		if ($user->data['user_id'] != ANONYMOUS)
-		{
-			// persist (always)
-			$sql = 'UPDATE ' . USERS_TABLE . "
-				SET user_lang = '" . $db->sql_escape($new_lang) . "'
-				WHERE user_id = " . (int) $user->data['user_id'];
-			$db->sql_query($sql);
-		}
-		else
-		{
-			// persist in cookie for guests
-			$user->set_cookie('lang', $new_lang, time() + 31536000);
-		}
-	}
-}
-
 $lang_count  = 0;
 $lang_select = '';
 
 $page_name = !empty($user->page['page_name']) ? $user->page['page_name'] : 'index.php';
+if (!empty($user->page['page_dir']) && strpos($user->page['page_dir'], '..') === false)
+{
+	$page_name = $user->page['page_dir'] . '/' . $page_name;
+}
 
 $queryParams = array();
 if (!empty($user->page['query_string']))
@@ -103,6 +52,31 @@ $appends = '';
 if (!empty($queryParams))
 {
 	$appends = http_build_query($queryParams, '', '&amp;');
+}
+
+/*
+ * SAVE THE CHOSEN LANGUAGE, THEN RELOAD THE PAGE IN IT
+ */
+if ($new_lang !== $user->data['user_lang'] && preg_match('#^[a-z0-9_-]+$#i', $new_lang) && file_exists($phpbb_root_path . 'language/' . $new_lang . '/common.' . $phpEx))
+{
+	if ($user->data['user_id'] != ANONYMOUS)
+	{
+		$sql = 'UPDATE ' . USERS_TABLE . "
+			SET user_lang = '" . $db->sql_escape($new_lang) . "'
+			WHERE user_id = " . (int) $user->data['user_id'];
+		$db->sql_query($sql);
+	}
+	else
+	{
+		$user->set_cookie('lang', $new_lang, time() + 31536000);
+	}
+
+	// The page header is already built in the old language, so start the page again.
+	// Never redirect a submitted form.
+	if (isset($_GET['lang']) && empty($_POST))
+	{
+		redirect(append_sid("{$phpbb_root_path}{$page_name}", $appends));
+	}
 }
 
 /*

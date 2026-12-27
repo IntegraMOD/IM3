@@ -2778,13 +2778,15 @@ function redirect($url, $return = false, $disable_cd_check = false)
 	}
 	else
 	{
-		// Relative uri
-		$pathinfo = pathinfo($url);
+		// Relative uri - a slash in the query string must not be taken for part of the directory
+		$url_path = preg_replace('/[?#].*$/s', '', $url);
+		$pathinfo = pathinfo(($url_path != '') ? $url_path : '.');
 
 		if (!$disable_cd_check && !file_exists($pathinfo['dirname'] . '/'))
 		{
 			$url = str_replace('../', '', $url);
-			$pathinfo = pathinfo($url);
+			$url_path = preg_replace('/[?#].*$/s', '', $url);
+			$pathinfo = pathinfo(($url_path != '') ? $url_path : '.');
 
 			if (!file_exists($pathinfo['dirname'] . '/'))
 			{
@@ -5856,7 +5858,7 @@ function page_header($page_title = '', $display_online_list = true, $item_id = 0
    		'AJAXLIKE_ENABLE'				=> $ajaxlike_enable,
    		'AJAXLIKE_NOTIFY_ENABLE'		=> $ajaxlike_notify,
 		'AJAXLIKE_NOTIFY_INTERVAL'		=> $ajaxlike_notify_interval,
-		'AJAXLIKE_NOTIFY_CALLBACK'		=> append_sid("{$phpbb_root_path}viewtopic.$phpEx"),
+		'AJAXLIKE_NOTIFY_CALLBACK'		=> append_sid("{$web_path}viewtopic.$phpEx"),
         'S_HAS_NEW_LIKES'				=> ($like_count > 0) ? true : false,
 		// ajaxlike
 	

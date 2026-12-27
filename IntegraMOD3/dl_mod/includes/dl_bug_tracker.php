@@ -677,6 +677,9 @@ if (($action == 'add' && $user->data['is_registered']) || ($action == 'edit' && 
 		'REPORT_DB'			=> ($preview) ? $report_db : '',
 		'REPORT_FORUM'		=> ($preview) ? $report_forum : '',
 
+		// L_NEW_POST is the header new-posts badge and cannot be used as an attribute or title
+		'L_DL_BUG_REPORT_NEW'	=> $user->lang['NEW_POST'],
+
 		'S_BBCODE_ALLOWED'	=> $bbcode_status,
 		'S_BBCODE_IMG'		=> $img_status,
 		'S_BBCODE_URL'		=> $url_status,
@@ -806,6 +809,7 @@ if (!$action)
 		'S_FORM_OWN_ACTION'			=> append_sid("{$phpbb_root_path}downloads.$phpEx", "view=bug_tracker&amp;df_id=$df_id&amp;bt_show=own"),
 		'S_FORM_ASSIGN_ACTION'		=> append_sid("{$phpbb_root_path}downloads.$phpEx", "view=bug_tracker&amp;df_id=$df_id&amp;bt_show=assign"),
 		'S_HIDDEN_FIELDS'			=> build_hidden_fields($s_hidden_fields),
+		'L_DL_BUG_REPORT_NEW'		=> $user->lang['NEW_POST'],
 
 		'U_DOWNLOAD'				=> append_sid("{$phpbb_root_path}downloads.$phpEx"),
 		'U_BUG_TRACKER'				=> append_sid("{$phpbb_root_path}downloads.$phpEx", "view=bug_tracker"))

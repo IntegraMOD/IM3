@@ -130,29 +130,26 @@ if (!class_exists('socialnet_approval')) {
             switch ($sub) {
                 case 'create':
  
-                    $sql = "SELECT MAX(fms_gid) AS max_id FROM " . SN_FMS_GROUPS_TABLE . " WHERE user_id = {$user->data['user_id']}";
-                    $rs = $db->sql_query($sql);
-                    $max_id = (int) $db->sql_fetchfield('max_id');
-                    $gid = $max_id + 1;
- 
+                    // fms_gid is unique across all users, so the database has to assign it
                     $sql_ary = array(
-                        'fms_gid'         => $gid,
-                        'user_id'         => $user->data['user_id'],
-                        'fms_name'         => $db->sql_escape($tid),
+                        'user_id'         => (int) $user->data['user_id'],
+                        'fms_name'         => $tid,
                         'fms_clean'         => utf8_clean_string($tid),
                         'fms_collapse'     => 0,
                     );
                     $db->sql_return_on_error(true);
- 
+
                     $sql = "INSERT INTO " . SN_FMS_GROUPS_TABLE . $db->sql_build_array('INSERT', $sql_ary);
-                    $db->sql_query($sql);
-                    $is_error =  $db->sql_error_sql;
+                    $created = $db->sql_query($sql);
+                    $gid = ($created) ? (int) $db->sql_nextid() : 0;
                     $db->sql_return_on_error(false);
-                    if ($is_error != '') {
-                        unset($sql_ary['fms_gid']);
-                        $sql = "SELECT fms_gid FROM " . SN_FMS_GROUPS_TABLE ." WHERE " .$db->sql_build_array('SELECT', $sql_ary);
+
+                    if (!$created) {
+                        // The user already has a group with this name
+                        $sql = "SELECT fms_gid FROM " . SN_FMS_GROUPS_TABLE . " WHERE user_id = " . (int) $user->data['user_id'] . " AND fms_clean = '" . $db->sql_escape($sql_ary['fms_clean']) . "'";
                         $rs = $db->sql_query($sql);
-                        $gid = $db->sql_fetchfield('fms_gid');
+                        $gid = (int) $db->sql_fetchfield('fms_gid');
+                        $db->sql_freeresult($rs);
                     }
  
                     // no break
@@ -164,7 +161,7 @@ if (!class_exists('socialnet_approval')) {
  
                 case 'remove':
  
-                    $sql = "DELETE FROM " . SN_FMS_USERS_GROUP_TABLE . " WHERE fms_gid = {$gid} AND user_id = {$uid}";
+                    $sql = "DELETE FROM " . SN_FMS_USERS_GROUP_TABLE . " WHERE fms_gid = {$gid} AND user_id = {$uid} AND owner_id = {$user->data['user_id']}";
  
                     break;
  

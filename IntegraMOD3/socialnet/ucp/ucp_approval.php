@@ -468,14 +468,10 @@ class ucp_approval
 
             if (!empty($data['add'])) {
                 // CREATE GROUP
-                $sql = "SELECT MAX(fms_gid) AS max_id FROM " . SN_FMS_GROUPS_TABLE . " WHERE user_id = {$user->data['user_id']}";
-                $rs = $db->sql_query($sql);
-                $max_id = (int) $db->sql_fetchfield('max_id');
-
                 $db->sql_return_on_error(true);
 
+                // fms_gid is unique across all users, so the database has to assign it
                 $sql_ary = array(
-                    'fms_gid'		 => $max_id + 1,
                     'user_id'		 => $user->data['user_id'],
                     'fms_name'		 => $data['add'],
                     'fms_clean'		 => utf8_clean_string($data['add']),
@@ -487,6 +483,7 @@ class ucp_approval
                 if (!$db->sql_query($sql)) {
                     $error[] = sprintf($user->lang['ERROR_GROUP_ALREADY_EXISTS'], $data['add']);
                 }
+                $db->sql_return_on_error(false);
                 $socialnet->reload_groups();
             } else {
                 $error[] = $user->lang['ERROR_GROUP_EMPTY_NAME'];
@@ -496,7 +493,8 @@ class ucp_approval
 
         $sql = "SELECT fms_g.*, COUNT(fms_u.user_id) AS count
 				      FROM " . SN_FMS_GROUPS_TABLE . " AS fms_g LEFT OUTER JOIN " . SN_FMS_USERS_GROUP_TABLE . " AS fms_u ON fms_g.fms_gid = fms_u.fms_gid AND fms_g.user_id = fms_u.owner_id
-				        WHERE fms_g.user_id = {$user->data['user_id']} AND fms_g.fms_gid > 0
+				        WHERE fms_g.user_id = {$user->data['user_id']} AND fms_g.fms_gid > 0 AND fms_g.fms_name <> '---'
+
 				          GROUP BY fms_g.fms_gid, fms_g.fms_name, fms_g.fms_clean, fms_g.fms_collapse
 				          ORDER BY fms_g.fms_name ASC";
         $rs = $db->sql_query($sql);

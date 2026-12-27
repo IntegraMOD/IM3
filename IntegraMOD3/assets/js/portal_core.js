@@ -58,6 +58,16 @@ const initializeLegacyPortalClock = () => {
 
 onPortalReady(initializeLegacyPortalClock);
 
+// Returns an absolute http(s) URL, or '' for anything else (javascript:, data:, malformed).
+const resolvePortalUrl = (value) => {
+    try {
+        const url = new URL(value, document.baseURI);
+        return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+    } catch (e) {
+        return '';
+    }
+};
+
 const initializeLanguageSelectFlags = () => {
     document.querySelectorAll('[data-lang-select]').forEach(select => {
         const block = select.closest('.language-select-block');
@@ -77,10 +87,11 @@ const initializeLanguageSelectFlags = () => {
         const fillFlagLabel = (target, option) => {
             target.textContent = '';
             const flag = option.getAttribute('data-flag');
-            if (flag) {
+            const flagUrl = flag ? resolvePortalUrl(flagPath + flag) : '';
+            if (flagUrl) {
                 const img = document.createElement('img');
                 img.className = 'language-select-flag';
-                img.src = flagPath + flag;
+                img.src = flagUrl;
                 img.alt = '';
                 img.width = 24;
                 img.height = 16;
@@ -118,7 +129,10 @@ const initializeLanguageSelectFlags = () => {
             if (permanentToggle) {
                 url += '&y=' + (permanentToggle.checked ? 1 : 0);
             }
-            document.location.href = url;
+            const safeUrl = resolvePortalUrl(url);
+            if (safeUrl) {
+                document.location.href = safeUrl;
+            }
         };
 
         list.textContent = '';

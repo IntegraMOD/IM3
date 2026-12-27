@@ -109,6 +109,43 @@ function enable_tooltips_select(id, headline, sub_id)
 }
 
 /**
+* Append text to an element, keeping only the plain formatting tags used by the
+* language files (br, samp, strong, em, b, i). Anything else is shown as text.
+*/
+function append_formatted_text(element, text)
+{
+	var tags = ['samp', 'strong', 'em', 'b', 'i'];
+	var parts, match, current, node, i;
+
+	parts = text.split(/(<br\s*\/?>|<\/?(?:samp|strong|em|b|i)>)/i);
+	current = element;
+
+	for (i = 0; i < parts.length; i++)
+	{
+		match = /^<(\/?)(br|samp|strong|em|b|i)\s*\/?>$/i.exec(parts[i]);
+
+		if (!match)
+		{
+			current.appendChild(document.createTextNode(parts[i]));
+		}
+		else if (match[2].toLowerCase() == 'br')
+		{
+			current.appendChild(document.createElement('br'));
+		}
+		else if (!match[1])
+		{
+			node = document.createElement(tags[tags.indexOf(match[2].toLowerCase())]);
+			current.appendChild(node);
+			current = node;
+		}
+		else if (current != element)
+		{
+			current = current.parentNode;
+		}
+	}
+}
+
+/**
 * Prepare elements to replace
 */
 function prepare(element)
@@ -130,7 +167,7 @@ function prepare(element)
 	tooltip.appendChild(title);
 
 	desc = create_element('span', 'bottom');
-	desc.innerHTML = text;
+	append_formatted_text(desc, text);
 	tooltip.appendChild(desc);
 
 	set_opacity(tooltip);

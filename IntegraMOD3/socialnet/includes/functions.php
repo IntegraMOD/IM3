@@ -248,7 +248,7 @@ public function __construct()
 	$rows = $db->sql_fetchrowset($rs);
 	$db->sql_freeresult($rs);
 	 
-	$imagesPath = "./styles/{$user->theme['imageset_path']}/imageset/socialnet/";
+	$imagesPath = snFunctions_absolutePathString("{$phpbb_root_path}styles/{$user->theme['imageset_path']}/imageset/socialnet/");
 	$online_users = array();
 	for ($j = 0; $j < count($rows) && isset($rows[$j]); $j++) {
 	$row = $rows[$j];

@@ -161,12 +161,13 @@
 					}
 					self.tabReportUser = $('#sn-up-profileTabs').tabs('length');
 					var tabTitle = $(this).text();
-					$('#sn-up-profileTabs').tabs('add', '#sn-up-profileTabs-reportUser', tabTitle).tabs('url', self.tabReportUser, $(this).attr('href')).tabs('select', self.tabReportUser);
+					// tabs('add') inserts the label as HTML, so it must be escaped.
+					$('#sn-up-profileTabs').tabs('add', '#sn-up-profileTabs-reportUser', $('<span></span>').text(tabTitle).html()).tabs('url', self.tabReportUser, $(this).attr('href')).tabs('select', self.tabReportUser);
 					var tabReportUser = $('#sn-up-profileTabs .ui-tabs-nav li a[href$=reportUser]');
 					tabReportUser.find('span').css({
 						'float': $sn.rtl ? 'right' : 'left'
 					});
-					tabReportUser.prepend('<span class="ui-icon ui-icon-alert">' + tabTitle + '</span>');
+					tabReportUser.prepend($('<span class="ui-icon ui-icon-alert"></span>').text(tabTitle));
 					tabReportUser.append('<span class="ui-icon ui-icon-secondary ui-icon-close sn-action-tabClose"></span>');
 					$('#sn-up-profileTabs').tabs('select', self.tabReportUser);
 					tabReportUser.prev('.ui-icon.ui-icon-close').css('cursor', 'pointer').click(function() {

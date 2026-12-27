@@ -581,6 +581,7 @@ $lang = array_merge($lang, array(
     'DIGEST_BLOCK_IMAGES'                       => 'Bloquer les images',
     'DIGEST_BLOCK_IMAGES_EXPLAIN'               => 'Empêche toutes les images d’apparaître dans les résumés, y compris les images en pièces jointes. Si la bande passante est un problème, vous devriez activer cette option.',
     'DIGEST_CHANGE_SUBSCRIPTION'                => 'Modifier l’abonnement',
+    'DIGEST_CONNECT_SOCKET_ERROR'               => 'Impossible de se connecter au site web de Digests. L’erreur signalée est :<br />%s',
     'DIGEST_CURRENT_VERSION_INFO'               => 'Vous utilisez la version <strong>%s</strong>.',
     'DIGEST_CUSTOM_STYLESHEET_PATH'             => 'Chemin de la feuille de style personnalisée',
     'DIGEST_CUSTOM_STYLESHEET_PATH_EXPLAIN'     => 'Ce paramètre ne s’applique que si la case "Activer la feuille de style personnalisée" est cochée. Si elle est activée, cette feuille de style sera appliquée à tous les résumés au format HTML. Le chemin doit être un chemin relatif depuis votre dossier de styles phpBB et devrait normalement se trouver dans le sous-dossier theme. Remarque : vous êtes responsable de la création de cette feuille de style et de son placement dans un fichier portant le nom saisi ici à l’emplacement approprié sur votre serveur. Exemple : prosilver/theme/digest_stylesheet.css. Pour plus d’informations sur la création de feuilles de style, cliquez <a href="http://www.w3schools.com/css/">ici</a>.',

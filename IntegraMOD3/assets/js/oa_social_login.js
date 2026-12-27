@@ -14,7 +14,17 @@
     var _oneall = window._oneall = window._oneall || [];
     var libraryLoaded = false;
 
-    function loadLibrary(src) {
+    function resolveLibraryUrl(value) {
+        try {
+            var url = new URL(value);
+            return url.protocol === 'https:' && /\.api\.oneall\.com$/.test(url.hostname) ? url.href : '';
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function loadLibrary(value) {
+        var src = resolveLibraryUrl(value);
         if (libraryLoaded || !src) {
             return;
         }

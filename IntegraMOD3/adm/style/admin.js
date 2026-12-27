@@ -126,7 +126,7 @@ function parse_document(container)
 
 				if ((text.length && text !== '-') || cell.children().length) {
 					if (headers[column] != '') {
-						cell.prepend('<dfn style="display: none;">' + headers[column] + '</dfn>');
+						cell.prepend($('<dfn style="display: none;"></dfn>').text(headers[column]));
 					}
 				}
 				else {

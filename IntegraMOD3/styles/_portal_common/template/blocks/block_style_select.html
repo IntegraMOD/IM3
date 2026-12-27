@@ -4,12 +4,12 @@
 		<!-- IF S_USER_LOGGED_IN -->
 		<form method="post" id="style_select" action="{S_SELECT_ACTION}">
 			<!-- IF S_SHOW_PERM -->
-			<select id="style_select" onchange="document.location.href = this.options[this.selectedIndex].value + '&amp;y=' + y.checked;">
+			<select id="style_select" onchange="var u = new window.URL(this.options[this.selectedIndex].value + '&amp;y=' + y.checked, document.baseURI); if (/^https?:$/.test(u.protocol)) document.location.href = u.href;">
 				{STYLE_SELECT}
 			</select>
 			<div style="padding-top: 4px; text-align:center;">{L_PERMANENT} <input type="checkbox" title="{L_MAKE_PERMANENT}" class="radio" id="y" name="y" value="" /></div>
 			<!-- ELSE -->
-			<select id="style_select" onchange="document.location.href = this.options[this.selectedIndex].value;">
+			<select id="style_select" onchange="var u = new window.URL(this.options[this.selectedIndex].value, document.baseURI); if (/^https?:$/.test(u.protocol)) document.location.href = u.href;">
 				{STYLE_SELECT}
 			</select>
 			<!-- ENDIF -->

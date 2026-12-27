@@ -194,7 +194,7 @@
 										<li class="ui-menu-item">
 											<a href="javascript:void(0)" class="ui-corner-all"
 											data-emote="{sn_up_emote.EMOTE_ID}"
-											data-user="{USER_ID}">
+											data-user="{SN_UP_USER_ID}">
 											{sn_up_emote.EMOTE_NAME}
 											<!-- IF sn_up_emote.EMOTE_IMAGE != '' -->
 												<img src="{SN_UP_EMOTE_FOLDER}{sn_up_emote.EMOTE_IMAGE}" alt="{sn_up_emote.EMOTE_NAME}" style="vertical-align: middle; float: right;" />
@@ -217,7 +217,7 @@
 								<li class="ui-menu-item">
 									<a href="javascript:void(0)" class="ui-corner-all"
 									data-group="{sn_fms_group.GID}"
-									data-user="{USER_ID}">
+									data-user="{SN_UP_USER_ID}">
 									<span class="ui-icon <!-- IF sn_fms_group.B_USER_IN_GROUP -->ui-icon-check<!-- ELSE -->ui-icon-no<!-- ENDIF -->"></span>
 									{sn_fms_group.S_GROUP_NAME}
 								</a>
@@ -228,7 +228,7 @@
 								<svg class="css-icon" aria-hidden="true"><use href="#icon-reply"></use></svg>
 								<input id="sn-fms-grpCreateText"
 								data-group="0"
-								data-user="{USER_ID}"
+								data-user="{SN_UP_USER_ID}"
 								type="text"
 								value="{L_SN_CREATE_NEW_GROUP}" />
 							</a>

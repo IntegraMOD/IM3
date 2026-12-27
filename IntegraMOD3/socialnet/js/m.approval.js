@@ -358,34 +358,47 @@
 			}
 
 			$(document).on('click', '.sn-fms-groups a:not( #sn-fms-grpCreate )', function() {
-				var gid = $sn.getAttr($(this), 'gid');
-				var uid = $sn.getAttr($(this), 'uid');
+				var gid = $sn.getAttr($(this), 'gid') || $sn.getAttr($(this), 'group');
+				var uid = $sn.getAttr($(this), 'uid') || $sn.getAttr($(this), 'user');
 				var $chld = $(this).children('.ui-icon');
 				var sub = $chld.hasClass('ui-icon-check') ? 'remove' : 'add';
-				self._groupChange(sub, gid, uid);
+				var data = self._groupChange(sub, gid, uid);
+				if (!data || data.error) {
+					return false;
+				}
 				$chld.toggleClass('ui-icon-check ui-icon-no');
 				return false;
 			});
 
-			$('.sn-fms-grpCreate .ui-icon').click(function() {
+			$('.sn-fms-grpCreate .ui-icon, .sn-fms-grpCreate .css-icon').click(function() {
 				var $text = $('#sn-fms-grpCreateText');
 
-				var gid = $sn.getAttr($text, 'gid');
-				var uid = $sn.getAttr($text, 'uid');
-				var g_t = $text.val();
-				data = self._groupChange('create', gid, uid, g_t);
+				var gid = $sn.getAttr($text, 'gid') || $sn.getAttr($text, 'group') || 0;
+				var uid = $sn.getAttr($text, 'uid') || $sn.getAttr($text, 'user');
+				var g_t = $.trim($text.val());
+				if (g_t == '') {
+					return false;
+				}
+				var data = self._groupChange('create', gid, uid, g_t);
+				if (!data || data.error) {
+					return false;
+				}
 
-				if ($('a[class*="gid:' + data.gid + '"]').length > 0) {
-					$('a[class*="gid:' + data.gid + '"]').children('.ui-icon').toggleClass('ui-icon-no ui-icon-check');
-					$(this).val('');
-					return;
+				var $existing = $('.sn-fms-groups a').filter(function() {
+					return ($sn.getAttr($(this), 'gid') || $sn.getAttr($(this), 'group')) == data.gid;
+				});
+				if ($existing.length > 0) {
+					$existing.children('.ui-icon').removeClass('ui-icon-no').addClass('ui-icon-check');
+					$text.val('');
+					return false;
 				}
 
 				var ll = $('<li></li>').attr('role', 'menu-item').addClass('ui-menu-item');
 				$('li.sn-fms-grpCreate').before(ll);
-				var la = $('<a href="#" class="{gid:' + data.gid + ',uid:' + data.uid + '} ui-corner-all"><span class="ui-icon ui-icon-check"></span>' + g_t + '</a>').hover(function() {
+				var la = $('<a href="#"><span class="ui-icon ui-icon-check"></span></a>').attr({ 'class': 'ui-corner-all', 'data-gid': data.gid, 'data-uid': data.uid }).hover(function() {
 					$(this).toggleClass('ui-state-focus');
 				});
+				la.append(document.createTextNode(g_t));
 				$(ll).append(la);
 				$text.val('');
 
@@ -400,7 +413,8 @@
 				if (!$sn.isKey(e, $sn.im.opts.sendSequence)) {
 					return;
 				}
-				$('.sn-fms-grpCreate .ui-icon').trigger('click');
+				$('.sn-fms-grpCreate').find('.ui-icon, .css-icon').first().trigger('click');
+				return false;
 
 			}).bind('focusin focusout', function() {
 				$(this).parents('a#sn-fms-grpCreate').toggleClass('ui-state-active');

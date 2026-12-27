@@ -624,6 +624,7 @@ $lang = array_merge($lang, array(
 	'DIGEST_BLOCK_IMAGES'									=> 'Block images',
 	'DIGEST_BLOCK_IMAGES_EXPLAIN'							=> 'Prohibits all images from appearing in digests, including images as attachments. If bandwidth is a concern, you may want to enable this feature.',
 	'DIGEST_CHANGE_SUBSCRIPTION'							=> 'Change subscription',
+	'DIGEST_CONNECT_SOCKET_ERROR'							=> 'Unable to connect to the Digests website. The error reported was:<br />%s',
 	'DIGEST_CURRENT_VERSION_INFO'							=> 'You are running version <strong>%s</strong>.',
 	'DIGEST_CUSTOM_STYLESHEET_PATH'							=> 'Custom stylesheet path',
 	'DIGEST_CUSTOM_STYLESHEET_PATH_EXPLAIN'					=> 'This setting only applies if the Enable custom stylesheet box is enabled. If it is enabled, this stylesheet will be applied to all HTML digests. The path should be a relative path from your phpBB styles directory and should normally be in the theme subfolder. Note: you are responsible for creating this stylesheet and placing it in a file with the name entered here on the appropriate location on your server. Example: prosilver/theme/digest_stylesheet.css. For information on creating stylesheets, click <a href="http://www.w3schools.com/css/">here</a>.',

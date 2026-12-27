@@ -683,6 +683,11 @@ function im3_seo_web_root()
 	{
 		$path = ($match[1] === '') ? '/' : $match[1] . '/';
 	}
+	else if (preg_match('#^(.*/)[^/]+\.php$#', $path, $match))
+	{
+		// Classic address, for example /im3work/viewtopic.php
+		$path = $match[1];
+	}
 	else
 	{
 		$path = '/';
@@ -779,7 +784,9 @@ function im3_seo_finalize($kind, $id, $title, $start = 0, $forum_id = 0)
 		return;
 	}
 
-	redirect($absolute);
+	// Hand over the path only. redirect() adds the configured protocol, host and port,
+	// which can differ from the raw request (proxy, forced server settings).
+	redirect('/' . ltrim(im3_seo_web_root() . $path, '/') . ((sizeof($query)) ? '?' . implode('&', $query) : ''));
 }
 
 /**

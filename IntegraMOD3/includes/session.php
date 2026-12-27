@@ -1744,6 +1744,15 @@ class user extends session
 		else
 		{
 			$this->lang_name = basename($config['default_lang']);
+
+			// Guests keep the language they picked in the language select block (stored in a cookie)
+			$guest_lang = request_var($config['cookie_name'] . '_lang', '', false, true);
+			if (preg_match('#^[a-z0-9_-]+$#i', $guest_lang) && file_exists($this->lang_path . $guest_lang . "/common.$phpEx"))
+			{
+				$this->lang_name = $guest_lang;
+			}
+			$this->data['user_lang'] = $this->lang_name;
+
 			$this->date_format = $config['default_dateformat'];
 			$this->timezone = $config['board_timezone'] * 3600;
 			$this->dst = $config['board_dst'] * 3600;

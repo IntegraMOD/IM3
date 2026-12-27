@@ -621,6 +621,7 @@ $lang = array_merge($lang, array(
     'DIGEST_BLOCK_IMAGES'                       => 'Afbeeldingen blokkeren',
     'DIGEST_BLOCK_IMAGES_EXPLAIN'               => 'Voorkomt dat afbeeldingen in samenvattingen verschijnen, inclusief afbeeldingen als bijlagen. Als bandbreedte een probleem is, wil je deze functie wellicht inschakelen.',
     'DIGEST_CHANGE_SUBSCRIPTION'                => 'Abonnement wijzigen',
+    'DIGEST_CONNECT_SOCKET_ERROR'               => 'Kan geen verbinding maken met de Digests-website. De gemelde fout was:<br />%s',
     'DIGEST_CURRENT_VERSION_INFO'               => 'Je gebruikt versie <strong>%s</strong>.',
     'DIGEST_CUSTOM_STYLESHEET_PATH'             => 'Aangepast stylesheet-pad',
     'DIGEST_CUSTOM_STYLESHEET_PATH_EXPLAIN'     => 'Deze instelling is alleen van toepassing als het vakje "Aangepast stylesheet inschakelen" is aangevinkt. Als dit is ingeschakeld, wordt dit stylesheet toegepast op alle HTML-samenvattingen. Het pad moet een relatief pad zijn vanaf je phpBB styles-map en moet zich normaal gesproken in de submap theme bevinden. Let op: je bent zelf verantwoordelijk voor het maken van dit stylesheet en het plaatsen ervan in een bestand met de hier ingevoerde naam op de juiste locatie op je server. Voorbeeld: prosilver/theme/digest_stylesheet.css. Klik <a href="http://www.w3schools.com/css/">hier</a> voor informatie over het maken van stylesheets.',

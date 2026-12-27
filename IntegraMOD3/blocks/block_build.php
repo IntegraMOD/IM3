@@ -148,6 +148,12 @@ if ($this_page[0] != 'index' && $this_page[0] != 'portal')
 	$board_url = generate_board_url() . '/';
 	$web_path = (defined('PHPBB_USE_BOARD_URL_PATH') && PHPBB_USE_BOARD_URL_PATH) ? $board_url : $phpbb_root_path;
 
+	// Same rule as page_header(): "./" is wrong on a trailing-slash pretty URL.
+	if (!empty($GLOBALS['im3_seo_route']['type']) && function_exists('im3_seo_web_root'))
+	{
+		$web_path = im3_seo_web_root();
+	}
+
 	// Which timezone?
 	$tz = ($user->data['user_id'] != ANONYMOUS) ? strval(doubleval($user->data['user_timezone'])) : strval(doubleval($config['board_timezone']));
 
@@ -180,7 +186,7 @@ if ($this_page[0] != 'index' && $this_page[0] != 'portal')
 		'SID'				=> $SID,
 		'_SID'				=> $_SID,
 		'SESSION_ID'		=> $user->session_id,
-		'ROOT_PATH'			=> $phpbb_root_path,
+		'ROOT_PATH'			=> $web_path,
 		'BOARD_URL'			=> $board_url,
 
 		'L_LOGIN_LOGOUT'	=> $l_login_logout,
