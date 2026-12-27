@@ -621,8 +621,14 @@ Object.extend(String.prototype, (function() {
   }
 
   // Quoted values are matched whole; an unclosed quote runs to the next ">".
+  // Repeats because removing a tag can join the text around it into a new one.
   function stripTags() {
-    return this.replace(/<\w+(?:\s(?!>)(?:"[^"]*"|'[^']*'|[^>"'])*(?:["'][^>]*)?|\/)?>|<\/\w+>/gi, '');
+    var text = String(this), previous;
+    do {
+      previous = text;
+      text = text.replace(/<\w+(?:\s(?!>)(?:"[^"]*"|'[^']*'|[^>"'])*(?:["'][^>]*)?|\/)?>|<\/\w+>/gi, '');
+    } while (text !== previous);
+    return text;
   }
 
   function stripScripts() {
