@@ -24,40 +24,40 @@ if (empty($lang) || !is_array($lang))
 
 // Merge the following language entries into the lang array
 $lang = array_merge($lang, array(
-	'AVERAGE_OF_RATING'				=> 'Average of %s rating',
-	'AVERAGE_OF_RATINGS'			=> 'Average of %s ratings',
+	'AVERAGE_OF_RATING'				=> 'Moyenne de %s évaluation',
+	'AVERAGE_OF_RATINGS'			=> 'Moyenne de %s évaluations',
 
-	'CLICK_HERE_SHOW_POST'			=> 'Click here to show the post.',
-	'CNT_COMMENTS'					=> '%s Comments',
-	'COMMENTS'						=> 'Comments',
+	'CLICK_HERE_SHOW_POST'			=> 'Cliquez ici pour afficher le message.',
+	'CNT_COMMENTS'					=> '%s commentaires',
+	'COMMENTS'						=> 'Commentaires',
 
-	'DELETED_REPLY_SHOW'			=> 'This comment has been soft deleted.  Click here to show the comment.',
+	'DELETED_REPLY_SHOW'			=> 'Ce commentaire a été supprimé de façon réversible. Cliquez ici pour l’afficher.',
 
-	'LAST_VISIT_BLOGS'				=> 'Blog entries since last visit',
+	'LAST_VISIT_BLOGS'				=> 'Entrées de blog depuis votre dernière visite',
 
-	'MY_RATING'						=> 'My Rating',
+	'MY_RATING'						=> 'Mon évaluation',
 
-	'NO_DELETED_BLOGS'				=> 'There are no deleted blog entries by this user.',
-	'NO_DELETED_BLOGS_SORT_DAYS'	=> 'No deleted blog entries were posted by this user in the last %s.',
+	'NO_DELETED_BLOGS'				=> 'Il n’y a aucune entrée de blog supprimée de cet utilisateur.',
+	'NO_DELETED_BLOGS_SORT_DAYS'	=> 'Aucune entrée de blog supprimée de cet utilisateur sur la période suivante : %s.',
 
-	'ONE_COMMENT'					=> '1 Comment',
+	'ONE_COMMENT'					=> '1 commentaire',
 
-	'POSTED_BY_FOE'					=> 'This post was made by %s who is currently on your ignore list.',
+	'POSTED_BY_FOE'					=> 'Ce message a été publié par %s, qui est actuellement dans votre liste d’utilisateurs ignorés.',
 
-	'RANDOM_BLOG'					=> 'Random Blog Entry',
-	'RATE_ME'						=> '%1$s out of %2$s',
-	'RECENT_COMMENTS'				=> 'Recent Comments',
-	'REMOVE_RATING'					=> 'Reset Rating',
-	'REPLY_SHOW_NO_JS'				=> 'You must enable Javascript to view this post.',
-	'REPORTED'						=> 'This message has been reported.  Click here to close the report.',
-	'REPORTED_SHORT'				=> 'Reported',
+	'RANDOM_BLOG'					=> 'Entrée de blog au hasard',
+	'RATE_ME'						=> '%1$s sur %2$s',
+	'RECENT_COMMENTS'				=> 'Commentaires récents',
+	'REMOVE_RATING'					=> 'Réinitialiser l’évaluation',
+	'REPLY_SHOW_NO_JS'				=> 'Vous devez activer Javascript pour voir ce message.',
+	'REPORTED'						=> 'Ce message a été signalé. Cliquez ici pour fermer le signalement.',
+	'REPORTED_SHORT'				=> 'Signalé',
 
-	'SUBCATEGORIES'					=> 'Subcategories',
-	'SUBCATEGORY'					=> 'Subcategory',
+	'SUBCATEGORIES'					=> 'Sous-catégories',
+	'SUBCATEGORY'					=> 'Sous-catégorie',
 
-	'TOTAL_NUMBER_OF_BLOGS'			=> 'Total Entries',
-	'TOTAL_NUMBER_OF_REPLIES'		=> 'Total Comments',
+	'TOTAL_NUMBER_OF_BLOGS'			=> 'Total des entrées',
+	'TOTAL_NUMBER_OF_REPLIES'		=> 'Total des commentaires',
 
-	'UNAPPROVED'					=> 'This message needs approval.  Click here to approve this message.',
+	'UNAPPROVED'					=> 'Ce message doit être approuvé. Cliquez ici pour l’approuver.',
 ));
 

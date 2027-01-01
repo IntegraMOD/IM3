@@ -26,26 +26,26 @@ if (empty($lang) || !is_array($lang))
 
 // Merge the following language entries into the lang array
 $lang = array_merge($lang, array(
-	'ALREADY_SUBSCRIBED'		=> 'You are already subscribed.',
+	'ALREADY_SUBSCRIBED'		=> 'Ya está suscrito.',
 
-	'BLOG_USER_NOT_PROVIDED'	=> 'You must provide the user_id or blog_id of the item you would like to subscribe to.',
+	'BLOG_USER_NOT_PROVIDED'	=> 'Debe indicar el user_id o blog_id del elemento al que desea suscribirse.',
 
-	'NOT_ALLOWED_CHANGE_VOTE'	=> 'You are not allowed to change your vote.',
-	'NOT_SUBSCRIBED'			=> 'You are not subscribed.',
+	'NOT_ALLOWED_CHANGE_VOTE'	=> 'No tiene permiso para cambiar su voto.',
+	'NOT_SUBSCRIBED'			=> 'No está suscrito.',
 
-	'RESYNC_BLOG'				=> 'Synchronise Blog',
-	'RESYNC_BLOG_CONFIRM'		=> 'Are you sure you want to resynchronise all of the blog data?  This may take a while.',
-	'RESYNC_BLOG_SUCCESS'		=> 'The User Blog Mod has been successfully resynchronised.',
+	'RESYNC_BLOG'				=> 'Sincronizar blog',
+	'RESYNC_BLOG_CONFIRM'		=> '¿Está seguro de que quiere resincronizar todos los datos de los blogs? Esto puede tardar un rato.',
+	'RESYNC_BLOG_SUCCESS'		=> 'User Blog Mod se ha resincronizado correctamente.',
 
-	'SEARCH_BLOG_ONLY'			=> 'Search Blogs Only',
-	'SEARCH_BLOG_TITLE_ONLY'	=> 'Search Titles Only',
-	'SEARCH_TITLE_MSG'			=> 'Search Titles and Message',
-	'SUBSCRIBE_BLOG_CONFIRM'	=> 'How would you like to recieve notices when a new reply is added to this blog?',
-	'SUBSCRIBE_BLOG_TITLE'		=> 'Blog subscription',
-	'SUBSCRIPTION_ADDED'		=> 'Subscription has been added successfully.',
-	'SUBSCRIPTION_REMOVED'		=> 'Your subscription has been removed successfully',
+	'SEARCH_BLOG_ONLY'			=> 'Buscar solo en los blogs',
+	'SEARCH_BLOG_TITLE_ONLY'	=> 'Buscar solo en los títulos',
+	'SEARCH_TITLE_MSG'			=> 'Buscar en los títulos y el mensaje',
+	'SUBSCRIBE_BLOG_CONFIRM'	=> '¿Cómo desea recibir avisos cuando se añada una nueva respuesta a este blog?',
+	'SUBSCRIBE_BLOG_TITLE'		=> 'Suscripción al blog',
+	'SUBSCRIPTION_ADDED'		=> 'La suscripción se ha añadido correctamente.',
+	'SUBSCRIPTION_REMOVED'		=> 'Su suscripción se ha cancelado correctamente',
 
-	'UNSUBSCRIBE_BLOG_CONFIRM'	=> 'Are you sure you would like to remove your subscription from this blog?',
-	'UNSUBSCRIBE_USER_CONFIRM'	=> 'Are you sure you would like to remove your subscription from this user?',
+	'UNSUBSCRIBE_BLOG_CONFIRM'	=> '¿Está seguro de que quiere cancelar su suscripción a este blog?',
+	'UNSUBSCRIBE_USER_CONFIRM'	=> '¿Está seguro de que quiere cancelar su suscripción a este usuario?',
 ));
 

@@ -26,9 +26,9 @@ if (empty($lang) || !is_array($lang))
 
 // Merge the following language entries into the lang array
 $lang = array_merge($lang, array(
-	'MCP_BLOG_DISAPPROVED_BLOGS_EXPLAIN'	=> 'Here you can view a list of blog entries that need approval.',
-	'MCP_BLOG_DISAPPROVED_REPLIES_EXPLAIN'	=> 'Here you can view a list of comments that need approval.',
-	'MCP_BLOG_REPORTED_BLOGS_EXPLAIN'		=> 'Here you can view a list of reported blog entries.',
-	'MCP_BLOG_REPORTED_REPLIES_EXPLAIN'		=> 'Here you can view a list of reported comments.',
+	'MCP_BLOG_DISAPPROVED_BLOGS_EXPLAIN'	=> 'Aquí puede ver una lista de las entradas de blog que necesitan aprobación.',
+	'MCP_BLOG_DISAPPROVED_REPLIES_EXPLAIN'	=> 'Aquí puede ver una lista de los comentarios que necesitan aprobación.',
+	'MCP_BLOG_REPORTED_BLOGS_EXPLAIN'		=> 'Aquí puede ver una lista de las entradas de blog reportadas.',
+	'MCP_BLOG_REPORTED_REPLIES_EXPLAIN'		=> 'Aquí puede ver una lista de los comentarios reportados.',
 ));
 

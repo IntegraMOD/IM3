@@ -479,7 +479,6 @@ $lang = array_merge($lang, array(
 	'IN_PROGRESS'      => 'In Progress',
 	'INTRODUCTION'     => 'Introduction',
 	'IRC'              => 'IRC',
-	'KB'               => 'Knowledge Base',
 	'LATEST_VERSION'   => 'Latest version',
 	'LEFT'             => 'Left',
 	'LIMITS'           => 'Limits',

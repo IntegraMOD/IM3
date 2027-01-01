@@ -25,10 +25,10 @@ if (empty($lang) || !is_array($lang))
 // Merge the following language entries into the lang array
 $lang = array_merge($lang, array(
 	'MCP_BLOG'						=> 'Blog',
-	'MCP_BLOG_DISAPPROVED_BLOGS'	=> 'Unapproved Blogs',
-	'MCP_BLOG_DISAPPROVED_REPLIES'	=> 'Unapproved Comments',
-	'MCP_BLOG_REPORTED_BLOGS'		=> 'Reported Blogs',
-	'MCP_BLOG_REPORTED_REPLIES'		=> 'Reported Comments',
+	'MCP_BLOG_DISAPPROVED_BLOGS'	=> 'Blogs non approuvés',
+	'MCP_BLOG_DISAPPROVED_REPLIES'	=> 'Commentaires non approuvés',
+	'MCP_BLOG_REPORTED_BLOGS'		=> 'Blogs signalés',
+	'MCP_BLOG_REPORTED_REPLIES'		=> 'Commentaires signalés',
 ));
 
 ?>

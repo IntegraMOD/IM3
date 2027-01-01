@@ -26,11 +26,11 @@ if (empty($lang) || !is_array($lang))
 
 // Merge the following language entries into the lang array
 $lang = array_merge($lang, array(
-	'ADDING_BLOG_ENTRY'		=> 'Posting a new Blog Entry',
-	'ADDING_BLOG_REPLY'		=> 'Commenting on a Blog Entry',
+	'ADDING_BLOG_ENTRY'		=> 'Publicando una nueva entrada de blog',
+	'ADDING_BLOG_REPLY'		=> 'Comentando una entrada de blog',
 
-	'VIEWING_BLOGS'			=> 'Viewing Blogs',
-	'VIEWING_BLOG_ENTRY'	=> 'Viewing Blog Entry',
-	'VIEWING_USERS_BLOG'	=> 'Viewing %s\'s Blog',
+	'VIEWING_BLOGS'			=> 'Viendo los blogs',
+	'VIEWING_BLOG_ENTRY'	=> 'Viendo una entrada de blog',
+	'VIEWING_USERS_BLOG'	=> 'Viendo el blog de %s',
 ));
 

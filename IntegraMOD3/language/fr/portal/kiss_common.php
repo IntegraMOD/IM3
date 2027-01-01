@@ -405,7 +405,7 @@ $lang = array_merge($lang, array(
 	//'WELCOME_MESSAGE'	=> "Welcome back [you]...<br /><br /><strong>{SITENAME} </strong> is powered by <strong>IntegraMOD</strong> {IMOD_VERSION} and <strong> the Kiss Portal Engine </strong>{PORTAL_VERSION}."
 
 	// Translators don’t edit "[you]" in next line, it's code... //
-	'WELCOME_MESSAGE'	=> "Bon retour [you]...<br /><br /><strong>{SITENAME} </strong> est propulsé par <strong>phpBB3</strong> et <strong> le Kiss Portal Engine </strong>.",
+	'WELCOME_MESSAGE'	=> "Bon retour [you]...<br /><br /><strong>{SITENAME} </strong> est propulsé par <strong>IntegraMOD</strong> et <strong> le Kiss Portal Engine </strong>.",
 	'WELCOME_TO_MOD'	=> 'Bienvenue dans',
 
 	'YOUTUBE'				=> 'Youtube',
@@ -475,7 +475,6 @@ $lang = array_merge($lang, array(
 	'IN_PROGRESS'      => 'En cours',
 	'INTRODUCTION'     => 'Introduction',
 	'IRC'              => 'IRC',
-	'KB'               => 'Base de connaissances',
 	'LATEST_VERSION'   => 'Dernière version',
 	'LEFT'             => 'Gauche',
 	'LIMITS'           => 'Limites',
@@ -490,7 +489,7 @@ $lang = array_merge($lang, array(
 	'NORMAL'           => 'Normal',
 	'NOT_INSTALLED'    => 'Non installé',
 	'NOT_SET'          => 'Non défini',
-	'ON'               => 'sur',
+	'ON'               => 'le',
 	'OPTION'           => 'Option',
 	'ORDER'            => 'Ordre',
 	'PLEASE_CONFIRM'   => 'Veuillez confirmer.',
@@ -513,7 +512,7 @@ $lang = array_merge($lang, array(
 	'SELECT_LANG'      => 'Sélectionner la langue',
 	'SHOW'             => 'Afficher',
 	'SHOWN'            => 'affiché.',
-	'SMILIES'          => 'Smilies',
+	'SMILIES'          => 'Smileys',
 	'SORT'             => 'Trier',
 	'SORT_ASCENDING'   => 'Croissant',
 	'SORT_DESCENDING'  => 'Décroissant',

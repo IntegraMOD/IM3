@@ -207,7 +207,6 @@ $lang = array_merge($lang, array(
 	'SGP_Blog'         => 'Blog intégré SGP',
 	'DOWNLOADS'        => 'Téléchargements',
 	'FORUM'            => 'Forum',
-	'KB'               => 'Base de connaissances',
 	'LINKS'            => 'Liens',
 	'MEMBERS'          => 'Membres',
 	'PORTAL'           => 'Portail',

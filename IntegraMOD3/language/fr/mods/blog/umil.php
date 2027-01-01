@@ -24,17 +24,17 @@ if (empty($lang) || !is_array($lang))
 
 // Merge the following language entries into the lang array
 $lang = array_merge($lang, array(
-	'ADDING_FIRST_BLOG'					=> 'Adding the first Blog Entry',
+	'ADDING_FIRST_BLOG'					=> 'Ajout de la première entrée de blog',
 
-	'FIXING_MAX_POLL_OPTIONS'			=> 'Fixing Max Poll Options',
-	'FIXING_MISSING_STYLES'				=> 'Resetting any styles which no longer exist.',
+	'FIXING_MAX_POLL_OPTIONS'			=> 'Correction du nombre maximal d’options des sondages',
+	'FIXING_MISSING_STYLES'				=> 'Réinitialisation des styles qui n’existent plus.',
 
-	'INSTALLING_ARCHIVE_PLUGIN'			=> 'Installing Archive Plugin',
+	'INSTALLING_ARCHIVE_PLUGIN'			=> 'Installation du plugin d’archives',
 
-	'SETTING_DEFAULT_PERMISSIONS'		=> 'Setting Default Permissions',
-	'SUCCESSFULLY_UPDATED_UMIL_RETURN'	=> 'You have successfully updated to 1.0.7.  Because of the new install system for 1.0.8 and beyond, you must finish the update process by going <a href="%s">here</a>.',
+	'SETTING_DEFAULT_PERMISSIONS'		=> 'Définition des permissions par défaut',
+	'SUCCESSFULLY_UPDATED_UMIL_RETURN'	=> 'Vous êtes passé(e) à la version 1.0.7. En raison du nouveau système d’installation de la version 1.0.8 et des suivantes, vous devez terminer la mise à jour en vous rendant <a href="%s">ici</a>.',
 
 	'USER_BLOG_MOD'						=> 'User Blog Mod',
-	'USE_OLD_UPDATE_SCRIPT'				=> 'Versions prior to 0.9.0 can not be updated using this method, you must use the old update script first, then come back to this to do any further updates.<br />The old update script is located <a href="%s">here</a>.',
+	'USE_OLD_UPDATE_SCRIPT'				=> 'Les versions antérieures à la 0.9.0 ne peuvent pas être mises à jour avec cette méthode. Vous devez d’abord utiliser l’ancien script de mise à jour, puis revenir ici pour les mises à jour suivantes.<br />L’ancien script de mise à jour se trouve <a href="%s">ici</a>.',
 ));
 

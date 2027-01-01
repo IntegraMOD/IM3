@@ -26,40 +26,40 @@ if (empty($lang) || !is_array($lang))
 
 // Merge the following language entries into the lang array
 $lang = array_merge($lang, array(
-	'AVERAGE_OF_RATING'				=> 'Average of %s rating',
-	'AVERAGE_OF_RATINGS'			=> 'Average of %s ratings',
+	'AVERAGE_OF_RATING'				=> 'Media de %s valoración',
+	'AVERAGE_OF_RATINGS'			=> 'Media de %s valoraciones',
 
-	'CLICK_HERE_SHOW_POST'			=> 'Click here to show the post.',
-	'CNT_COMMENTS'					=> '%s Comments',
-	'COMMENTS'						=> 'Comments',
+	'CLICK_HERE_SHOW_POST'			=> 'Haga clic aquí para mostrar el mensaje.',
+	'CNT_COMMENTS'					=> '%s comentarios',
+	'COMMENTS'						=> 'Comentarios',
 
-	'DELETED_REPLY_SHOW'			=> 'This comment has been soft deleted.  Click here to show the comment.',
+	'DELETED_REPLY_SHOW'			=> 'Este comentario ha sido borrado de forma reversible. Haga clic aquí para mostrarlo.',
 
-	'LAST_VISIT_BLOGS'				=> 'Blog entries since last visit',
+	'LAST_VISIT_BLOGS'				=> 'Entradas de blog desde su última visita',
 
-	'MY_RATING'						=> 'My Rating',
+	'MY_RATING'						=> 'Mi valoración',
 
-	'NO_DELETED_BLOGS'				=> 'There are no deleted blog entries by this user.',
-	'NO_DELETED_BLOGS_SORT_DAYS'	=> 'No deleted blog entries were posted by this user in the last %s.',
+	'NO_DELETED_BLOGS'				=> 'No hay entradas de blog borradas de este usuario.',
+	'NO_DELETED_BLOGS_SORT_DAYS'	=> 'No hay entradas de blog borradas de este usuario en el último periodo de %s.',
 
-	'ONE_COMMENT'					=> '1 Comment',
+	'ONE_COMMENT'					=> '1 comentario',
 
-	'POSTED_BY_FOE'					=> 'This post was made by %s who is currently on your ignore list.',
+	'POSTED_BY_FOE'					=> 'Este mensaje lo ha escrito %s, que actualmente está en su lista de ignorados.',
 
-	'RANDOM_BLOG'					=> 'Random Blog Entry',
-	'RATE_ME'						=> '%1$s out of %2$s',
-	'RECENT_COMMENTS'				=> 'Recent Comments',
-	'REMOVE_RATING'					=> 'Reset Rating',
-	'REPLY_SHOW_NO_JS'				=> 'You must enable Javascript to view this post.',
-	'REPORTED'						=> 'This message has been reported.  Click here to close the report.',
-	'REPORTED_SHORT'				=> 'Reported',
+	'RANDOM_BLOG'					=> 'Entrada de blog al azar',
+	'RATE_ME'						=> '%1$s de %2$s',
+	'RECENT_COMMENTS'				=> 'Comentarios recientes',
+	'REMOVE_RATING'					=> 'Restablecer valoración',
+	'REPLY_SHOW_NO_JS'				=> 'Debe activar Javascript para ver este mensaje.',
+	'REPORTED'						=> 'Este mensaje ha sido reportado. Haga clic aquí para cerrar el informe.',
+	'REPORTED_SHORT'				=> 'Reportado',
 
-	'SUBCATEGORIES'					=> 'Subcategories',
-	'SUBCATEGORY'					=> 'Subcategory',
+	'SUBCATEGORIES'					=> 'Subcategorías',
+	'SUBCATEGORY'					=> 'Subcategoría',
 
-	'TOTAL_NUMBER_OF_BLOGS'			=> 'Total Entries',
-	'TOTAL_NUMBER_OF_REPLIES'		=> 'Total Comments',
+	'TOTAL_NUMBER_OF_BLOGS'			=> 'Total de entradas',
+	'TOTAL_NUMBER_OF_REPLIES'		=> 'Total de comentarios',
 
-	'UNAPPROVED'					=> 'This message needs approval.  Click here to approve this message.',
+	'UNAPPROVED'					=> 'Este mensaje necesita aprobación. Haga clic aquí para aprobarlo.',
 ));
 

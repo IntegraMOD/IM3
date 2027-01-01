@@ -26,28 +26,28 @@ if (empty($lang) || !is_array($lang))
 
 // Merge the following language entries into the lang array
 $lang = array_merge($lang, array(
-	'BLOG_CSS'								=> 'Blog CSS',
-	'BLOG_CSS_EXPLAIN'						=> 'Here you may enter any CSS code you would like to format and change the style of your own blog to make it look the way you want.',
-	'BLOG_INSTANT_REDIRECT'					=> 'Instant Redirect',
-	'BLOG_INSTANT_REDIRECT_EXPLAIN'			=> 'This will set the User Blog Mod to instantly redirect to the next page instead of displaying the Information page.',
-	'BLOG_STYLE'							=> 'Blog Style',
-	'BLOG_STYLE_EXPLAIN'					=> 'Select the style you want displayed for your blog.<br />If the style has a * after the name you may enter your own CSS to customize it further (if you have permission).',
+	'BLOG_CSS'								=> 'CSS del blog',
+	'BLOG_CSS_EXPLAIN'						=> 'Aquí puede introducir el código CSS que desee para dar formato a su blog y cambiar su estilo a su gusto.',
+	'BLOG_INSTANT_REDIRECT'					=> 'Redirección inmediata',
+	'BLOG_INSTANT_REDIRECT_EXPLAIN'			=> 'User Blog Mod le redirigirá inmediatamente a la página siguiente en lugar de mostrar la página de información.',
+	'BLOG_STYLE'							=> 'Estilo del blog',
+	'BLOG_STYLE_EXPLAIN'					=> 'Seleccione el estilo con el que desea mostrar su blog.<br />Si el estilo tiene un * después del nombre, puede introducir su propio CSS para personalizarlo aún más (si tiene permiso).',
 
-	'NONE'									=> 'None',
-	'NO_PERMISSIONS'						=> 'Can not read or reply to your blog entriess.',
+	'NONE'									=> 'Ninguno',
+	'NO_PERMISSIONS'						=> 'No puede leer ni responder a las entradas de su blog.',
 
-	'REPLY_PERMISSIONS'						=> 'Can read and reply to your blog entries.',
-	'RESYNC_PERMISSIONS'					=> 'Resync Permissions',
-	'RESYNC_PERMISSIONS_EXPLAIN'			=> 'Check this if you want to resync all blog entries to have the permissions set above.',
+	'REPLY_PERMISSIONS'						=> 'Puede leer y responder a las entradas de su blog.',
+	'RESYNC_PERMISSIONS'					=> 'Resincronizar permisos',
+	'RESYNC_PERMISSIONS_EXPLAIN'			=> 'Marque esta opción si desea aplicar los permisos indicados arriba a todas las entradas del blog.',
 
-	'SUBSCRIPTION_DEFAULT'					=> 'Default Subscription:',
-	'SUBSCRIPTION_DEFAULT_EXPLAIN'			=> 'Select which subscription types you would like to recieve by default when someone comments on a blog entry you posted or commented on.  You can set this on each post you make as well.',
+	'SUBSCRIPTION_DEFAULT'					=> 'Suscripción por defecto:',
+	'SUBSCRIPTION_DEFAULT_EXPLAIN'			=> 'Seleccione los tipos de suscripción que desea usar por defecto cuando alguien comente una entrada de blog que usted haya publicado o comentado. También puede indicarlo en cada mensaje que publique.',
 
-	'UCP_BLOG_PERMISSIONS_EXPLAIN'			=> 'Here you can change the permission settings for your Blog.<br />Note that the global board permissions override all permissions set here.',
+	'UCP_BLOG_PERMISSIONS_EXPLAIN'			=> 'Aquí puede cambiar los permisos de su blog.<br />Tenga en cuenta que los permisos globales del Sitio prevalecen sobre todos los permisos indicados aquí.',
 	'UCP_BLOG_SETTINGS_EXPLAIN'				=> '',
-	'UCP_BLOG_TITLE_DESCRIPTION_EXPLAIN'	=> 'Here you can set the title and description for your blog.',
-	'USER_PERMISSIONS_DISABLED'				=> 'The User Permissions System has been disabled by the Administrators.',
+	'UCP_BLOG_TITLE_DESCRIPTION_EXPLAIN'	=> 'Aquí puede indicar el título y la descripción de su blog.',
+	'USER_PERMISSIONS_DISABLED'				=> 'Los administradores han desactivado el sistema de permisos de usuario.',
 
-	'VIEW_PERMISSIONS'						=> 'Can read your blog entries.',
+	'VIEW_PERMISSIONS'						=> 'Puede leer las entradas de su blog.',
 ));
 

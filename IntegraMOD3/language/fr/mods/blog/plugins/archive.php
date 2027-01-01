@@ -26,6 +26,6 @@ if (empty($lang) || !is_array($lang))
 $lang = array_merge($lang, array(
 	'ARCHIVES'					=> 'Archives',
 
-	'BLOG_ARCHIVES_DESCRIPTION'	=> 'Adds Archive list to User Blogs',
+	'BLOG_ARCHIVES_DESCRIPTION'	=> 'Ajoute une liste d’archives aux blogs des utilisateurs',
 ));
 

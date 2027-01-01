@@ -26,14 +26,14 @@ if (empty($lang) || !is_array($lang))
 
 // Merge the following language entries into the lang array
 $lang = array_merge($lang, array(
-	'BLOG_FRIENDS_DESCRIPTION'	=> 'Adds Friends list to User Blogs',
-	'BLOG_FRIENDS_TITLE'		=> 'Friends',
+	'BLOG_FRIENDS_DESCRIPTION'	=> 'Añade una lista de amigos a los blogs de usuarios',
+	'BLOG_FRIENDS_TITLE'		=> 'Amigos',
 
-	'FRIENDS'					=> 'Friends',
-	'FRIENDS_OFFLINE'			=> 'Friends Offline',
-	'FRIENDS_ONLINE'			=> 'Friends Online',
+	'FRIENDS'					=> 'Amigos',
+	'FRIENDS_OFFLINE'			=> 'Amigos desconectados',
+	'FRIENDS_ONLINE'			=> 'Amigos conectados',
 
-	'NO_FRIENDS_OFFLINE'		=> 'No Friends Offline',
-	'NO_FRIENDS_ONLINE'			=> 'No Friends Online',
+	'NO_FRIENDS_OFFLINE'		=> 'No hay amigos desconectados',
+	'NO_FRIENDS_ONLINE'			=> 'No hay amigos conectados',
 ));
 

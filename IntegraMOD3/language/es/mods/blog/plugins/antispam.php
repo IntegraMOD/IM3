@@ -26,8 +26,8 @@ if (empty($lang) || !is_array($lang))
 
 // Merge the following language entries into the lang array
 $lang = array_merge($lang, array(
-	'BLOG_ANTISPAM'				=> 'Anti-Spam ACP plugin',
-	'BLOG_ANTISPAM_EXPLAIN'		=> 'Anti-Spam ACP plugin for the User Blog Mod.<br /><br /><strong>This plugin requires that the <a href="http://www.lithiumstudios.org/forum/viewtopic.php?f=31&t=941">Anti-Spam ACP</a> modification is installed.</strong>',
+	'BLOG_ANTISPAM'				=> 'Plugin Anti-Spam ACP',
+	'BLOG_ANTISPAM_EXPLAIN'		=> 'Plugin Anti-Spam ACP para User Blog Mod.<br /><br /><strong>Este plugin requiere que la modificación <a href="http://www.lithiumstudios.org/forum/viewtopic.php?f=31&t=941">Anti-Spam ACP</a> esté instalada.</strong>',
 
 ));
 
