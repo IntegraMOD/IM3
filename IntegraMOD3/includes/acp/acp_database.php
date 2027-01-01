@@ -154,6 +154,12 @@ class acp_database
 										$extractor->flush('TRUNCATE TABLE ' . $table_name . "/\n");
 									break;
 
+									case 'mysqli':
+									case 'mysql4':
+									case 'mysql':
+										$extractor->flush('TRUNCATE TABLE ' . $extractor->quote_identifier($table_name) . ";\n");
+									break;
+
 									default:
 										$extractor->flush('TRUNCATE TABLE ' . $table_name . ";\n");
 									break;
@@ -627,6 +633,14 @@ class base_extractor
 */
 class mysql_extractor extends base_extractor
 {
+	/**
+	* Quote a table or column name so reserved words survive a restore
+	*/
+	function quote_identifier($name)
+	{
+		return '`' . str_replace('`', '``', $name) . '`';
+	}
+
 	function write_start($table_prefix)
 	{
 		$sql_data = "#\n";
@@ -680,8 +694,8 @@ class mysql_extractor extends base_extractor
 	function write_data_mysqli($table_name)
 	{
 		global $db;
-		$sql = "SELECT *
-			FROM $table_name";
+		$sql = 'SELECT *
+			FROM ' . $this->quote_identifier($table_name);
 		$result = mysqli_query($db->db_connect_id, $sql, MYSQLI_USE_RESULT);
 		if ($result != false)
 		{
@@ -693,13 +707,13 @@ class mysql_extractor extends base_extractor
 
 			for ($j = 0; $j < $fields_cnt; $j++)
 			{
-				$field_set[] = $field[$j]->name;
+				$field_set[] = $this->quote_identifier($field[$j]->name);
 			}
 
 			$search			= array("\\", "'", "\x00", "\x0a", "\x0d", "\x1a", '"');
 			$replace		= array("\\\\", "\\'", '\0', '\n', '\r', '\Z', '\\"');
 			$fields			= implode(', ', $field_set);
-			$sql_data		= 'INSERT INTO ' . $table_name . ' (' . $fields . ') VALUES ';
+			$sql_data		= 'INSERT INTO ' . $this->quote_identifier($table_name) . ' (' . $fields . ') VALUES ';
 			$first_set		= true;
 			$query_len		= 0;
 			$max_len		= get_usable_memory();
@@ -759,8 +773,8 @@ class mysql_extractor extends base_extractor
 	function write_data_mysql($table_name)
 	{
 		global $db;
-		$sql = "SELECT *
-			FROM $table_name";
+		$sql = 'SELECT *
+			FROM ' . $this->quote_identifier($table_name);
 		$result = mysql_unbuffered_query($sql, $db->db_connect_id);
 
 		if ($result != false)
@@ -777,13 +791,13 @@ class mysql_extractor extends base_extractor
 
 			for ($j = 0; $j < $fields_cnt; $j++)
 			{
-				$field_set[] = $field[$j]->name;
+				$field_set[] = $this->quote_identifier($field[$j]->name);
 			}
 
 			$search			= array("\\", "'", "\x00", "\x0a", "\x0d", "\x1a", '"');
 			$replace		= array("\\\\", "\\'", '\0', '\n', '\r', '\Z', '\\"');
 			$fields			= implode(', ', $field_set);
-			$sql_data		= 'INSERT INTO ' . $table_name . ' (' . $fields . ') VALUES ';
+			$sql_data		= 'INSERT INTO ' . $this->quote_identifier($table_name) . ' (' . $fields . ') VALUES ';
 			$first_set		= true;
 			$query_len		= 0;
 			$max_len		= get_usable_memory();
@@ -844,12 +858,12 @@ class mysql_extractor extends base_extractor
 	{
 		global $db;
 
-		$sql = 'SHOW CREATE TABLE ' . $table_name;
+		$sql = 'SHOW CREATE TABLE ' . $this->quote_identifier($table_name);
 		$result = $db->sql_query($sql);
 		$row = $db->sql_fetchrow($result);
 
 		$sql_data = '# Table: ' . $table_name . "\n";
-		$sql_data .= "DROP TABLE IF EXISTS $table_name;\n";
+		$sql_data .= 'DROP TABLE IF EXISTS ' . $this->quote_identifier($table_name) . ";\n";
 		$this->flush($sql_data . $row['Create Table'] . ";\n\n");
 
 		$db->sql_freeresult($result);
