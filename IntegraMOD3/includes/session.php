@@ -1032,16 +1032,9 @@ if ($session_count <= 1 || empty($this->data['user_form_salt']))
 	$db->sql_query($sql);
 }
 
-				// Delay updating last visit to preserve unread posts
-				$update_threshold = 86400; // 24 hours (adjust as needed)
-
-				if (($this->time_now - (int) $this->data['session_last_visit']) > $update_threshold)
-				{
-					$sql = 'UPDATE ' . USERS_TABLE . '
-						SET user_lastvisit = ' . (int) $this->data['session_time'] . '
-						WHERE user_id = ' . (int) $this->data['user_id'];
-					$db->sql_query($sql);
-				}
+				// Do not update user_lastvisit here. The "new posts" count and search both use it as
+				// the end of the previous visit, so it has to stay put for the whole session.
+				// session_kill() and session_gc() move it forward once the session is over.
 			}
 			else if ($bot)
 			{
