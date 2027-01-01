@@ -1003,39 +1003,38 @@ class session
 
 			if (!$bot && (int) $this->data['user_id'] !== ANONYMOUS)
 			{
-				// Cap session scan window
-				$session_scan_window = 3600;
+// Cap session scan window
+$session_scan_window = 3600;
 
-				// Only check if MORE than one session exists (no COUNT)
-				$sql = 'SELECT session_id
-						FROM ' . SESSIONS_TABLE . '
-						WHERE session_user_id = ' . (int) $this->data['user_id'] . '
-						AND session_time >= ' . (int) ($this->time_now - $session_scan_window) . '
-						LIMIT 2';
+// Only check if MORE than one session exists (no COUNT)
+$sql = 'SELECT session_id
+		FROM ' . SESSIONS_TABLE . '
+		WHERE session_user_id = ' . (int) $this->data['user_id'] . '
+		AND session_time >= ' . (int) ($this->time_now - $session_scan_window) . '
+		LIMIT 2';
 
-				$result = $db->sql_query($sql);
+$result = $db->sql_query($sql);
 
-				$session_count = 0;
-				while ($db->sql_fetchrow($result))
-				{
-					$session_count++;
-				}
-				$db->sql_freeresult($result);
+$session_count = 0;
+while ($db->sql_fetchrow($result))
+{
+	$session_count++;
+}
+$db->sql_freeresult($result);
 
-				if ($session_count <= 1 || empty($this->data['user_form_salt']))
-				{
-					$this->data['user_form_salt'] = unique_id();
+if ($session_count <= 1 || empty($this->data['user_form_salt']))
+{
+	$this->data['user_form_salt'] = unique_id();
 
-					$sql = 'UPDATE ' . USERS_TABLE . '
-						SET user_form_salt = \'' . $db->sql_escape($this->data['user_form_salt']) . '\'
-						WHERE user_id = ' . (int) $this->data['user_id'];
-					$db->sql_query($sql);
-				}
+	$sql = 'UPDATE ' . USERS_TABLE . '
+		SET user_form_salt = \'' . $db->sql_escape($this->data['user_form_salt']) . '\'
+		WHERE user_id = ' . (int) $this->data['user_id'];
+	$db->sql_query($sql);
+}
 
 				// Do not update user_lastvisit here. The "new posts" count and search both use it as
 				// the end of the previous visit, so it has to stay put for the whole session.
 				// session_kill() and session_gc() move it forward once the session is over.
-				
 			}
 			else if ($bot)
 			{
