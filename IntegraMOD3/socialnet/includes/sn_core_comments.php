@@ -14,10 +14,11 @@ if (!defined('SOCIALNET_INSTALLED') || !defined('IN_PHPBB')) {
  
 class sn_core_comments
 {
+    public $p_master = null;
     public $modulesName = array();
     public $modulesID = array();
     public $time = 0;
- 
+
     public $commentTemplate = 'socialnet/block_comments.html';
  
     /**

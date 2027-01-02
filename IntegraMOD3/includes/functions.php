@@ -5470,10 +5470,10 @@ function page_header($page_title = '', $display_online_list = true, $item_id = 0
 			{
 			}
 		}
-		$db->sql_freeresult($result);
+		$		db->sql_freeresult($result);
 	}
 
-	if ($user->data['is_registered'])
+	if (!empty($user->data['is_registered']))
 	{
 		$sql = 'SELECT count(d.id) as total FROM ' . DOWNLOADS_TABLE . ' d, ' . DL_CAT_TABLE . ' c
 			WHERE c.id = d.cat
@@ -5591,7 +5591,7 @@ function page_header($page_title = '', $display_online_list = true, $item_id = 0
 			$meeting_ids = (sizeof($meetings_access_ids) == 1) ? $meetings_access_ids[0] : implode(',', $meetings_access_ids);
 			$sql_meeting_access = ' WHERE meeting_id IN ('.$meeting_ids.') AND meeting_time > '.time();
 		}
-		else if ($auth->acl_get('a_') && $user->data['is_registered'])
+		else if ($auth->acl_get('a_') && !empty($user->data['is_registered']))
 		{
 			$sql_meeting_access = ' WHERE meeting_time > '.time();
 		}
@@ -5716,7 +5716,7 @@ function page_header($page_title = '', $display_online_list = true, $item_id = 0
     // + new posts since last visit & you post number & unread blogs
     $unread_blog_count = 0;
 
-    if ($user->data['is_registered'])
+    if (!empty($user->data['is_registered']))
     {
         $ex_fid_ary = array_unique(array_merge(array_keys($auth->acl_getf('!f_read', true)), array_keys($auth->acl_getf('!f_search', true))));
         
@@ -6027,7 +6027,7 @@ function page_header($page_title = '', $display_online_list = true, $item_id = 0
 		'S_ENABLE_FEEDS_TOPICS_ACTIVE'	=> ($config['feed_topics_active']) ? true : false,
 		'S_ENABLE_FEEDS_NEWS'		=> ($s_feed_news) ? true : false,
 
-		'S_LOAD_UNREADS'			=> ($config['load_unreads_search'] && ($config['load_anon_lastread'] || $user->data['is_registered'])) ? true : false,
+		'S_LOAD_UNREADS'			=> ($config['load_unreads_search'] && ($config['load_anon_lastread'] || !empty($user->data['is_registered']))) ? true : false,
 
 		'S_SEARCH_HIDDEN_FIELDS'	=> build_hidden_fields($s_search_hidden_fields),
 

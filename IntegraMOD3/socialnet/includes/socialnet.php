@@ -32,8 +32,12 @@ include_once($socialnet_root_path . 'includes/functions.' . $phpEx);
 
 	class socialnet extends snFunctions
 {
-    //var $notify = null, $comments = null, $addons = null, $activity = null;
-    public $periods = array(
+	public $notify = null;
+	public $comments = null;
+	public $addons = null;
+	public $entry = null;
+	public $entry_gets = null;
+	public $periods = array(
         "SECOND",
         "MINUTE",
         "HOUR",

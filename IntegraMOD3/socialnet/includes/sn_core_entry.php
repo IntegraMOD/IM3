@@ -18,6 +18,7 @@ class sn_core_entry extends sn_core_entry_gets
 
     public $types = array();
     public $friend = array();
+    public $friends = array();
     public $friends_entry = array();
 
     public function __construct(&$p_master)

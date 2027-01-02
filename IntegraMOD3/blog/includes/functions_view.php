@@ -395,6 +395,13 @@ function add_blog_links($user_id, $block, $user_data = null, $grab_from_db = fal
 		}
 	}
 
+	// Callers such as blog/header.php pass false when the row must be loaded.
+	// PHP 8.1+ deprecates writing an offset onto false/null.
+	if (!is_array($user_data))
+	{
+		$user_data = array();
+	}
+
 	// if the blog_count or username isn't set, grab that data from the db.
 	if (!isset($user_data['blog_count']) || !isset($user_data['username']))
 	{
@@ -403,8 +410,12 @@ function add_blog_links($user_id, $block, $user_data = null, $grab_from_db = fal
 		{
 			$sql = 'SELECT username, blog_count FROM ' . USERS_TABLE . ' WHERE user_id = ' . intval($user_id);
 			$result = $db->sql_query($sql);
-			$user_data = $db->sql_fetchrow($result);
+			$row = $db->sql_fetchrow($result);
 			$db->sql_freeresult($result);
+			if (is_array($row))
+			{
+				$user_data = $row;
+			}
 		}
 	}
 

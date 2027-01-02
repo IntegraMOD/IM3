@@ -27,6 +27,8 @@ if (!defined('SOCIALNET_INSTALLED') || !defined('IN_PHPBB')) {
  */
 class sn_core_addons
 {
+    public $p_master = null;
+
     /**
   * Constructor
   *
