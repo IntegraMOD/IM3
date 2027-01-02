@@ -15,6 +15,9 @@ if (!defined('IN_PHPBB'))
 	exit;
 }
 
+// This file is also included from inside functions, where $table_prefix is not in scope
+global $table_prefix;
+
 if (!defined('SN_FOLLOWERS_TABLE'))
 {
 	define('SN_FOLLOWERS_TABLE', $table_prefix . 'sn_followers');
@@ -45,7 +48,8 @@ function sn_follow_available()
 		return $available;
 	}
 
-	if (empty($config['sn_follow_installed']))
+	// Version 1 could be recorded after creating the table without its prefix, so re-check those boards once
+	if (empty($config['sn_follow_installed']) || (int) $config['sn_follow_installed'] < 2)
 	{
 		sn_follow_install();
 	}
@@ -89,7 +93,7 @@ function sn_follow_install()
 		$db_tools->sql_column_add(SN_USERS_TABLE, 'sn_allow_followers', array('BOOL', 1));
 	}
 
-	set_config('sn_follow_installed', 1);
+	set_config('sn_follow_installed', 2);
 }
 
 /**

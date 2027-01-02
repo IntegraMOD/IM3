@@ -968,9 +968,7 @@ function send_twilio_sms($sid, $token, $from, $to, $message)
     curl_setopt($ch, CURLOPT_USERPWD, $sid . ':' . $token);
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // Legacy server support
 
-    $response = curl_exec($ch);
-    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+    $http_code = push_curl_exec($ch, 'twilio');
 
     return ($http_code >= 200 && $http_code < 300);
 }
@@ -999,11 +997,44 @@ function send_onesignal_sms($app_id, $rest_key, $to, $message)
     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // Legacy server support
 
-    $response = curl_exec($ch);
-    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
+    $http_code = push_curl_exec($ch, 'onesignal');
 
     return ($http_code >= 200 && $http_code < 300);
+}
+
+/**
+ * Run a push/SMS request with a time limit, so a slow provider cannot hold up the page.
+ * After a connection failure or timeout the provider is skipped for the rest of this page load.
+ *
+ * @param resource|CurlHandle $ch       Prepared cURL handle, closed by this function
+ * @param string              $provider Provider name
+ *
+ * @return int HTTP status code, 0 when the provider could not be reached
+ */
+function push_curl_exec($ch, $provider)
+{
+    static $unreachable = array();
+
+    $http_code = 0;
+
+    if (empty($unreachable[$provider]))
+    {
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 5);
+
+        if (curl_exec($ch) === false)
+        {
+            $unreachable[$provider] = true;
+        }
+        else
+        {
+            $http_code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        }
+    }
+
+    curl_close($ch);
+
+    return $http_code;
 }
 
 /**
@@ -1029,9 +1060,7 @@ function onesignal_send_request($payload, $rest_key)
 	curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
 	curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); // For legacy PHP 5.6 compatibility
 
-	$response = curl_exec($ch);
-	$http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-	curl_close($ch);
+	$http_code = push_curl_exec($ch, 'onesignal');
 
 	// OneSignal returns 200 on success
 	return ($http_code == 200);
